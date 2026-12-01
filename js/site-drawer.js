@@ -85,6 +85,28 @@
       }
       return;
     }
+    var langBtn = event.target.closest("[data-drawer-lang]");
+    if (langBtn && drawer.contains(langBtn)) {
+      event.preventDefault();
+      var lang = langBtn.getAttribute("data-drawer-lang");
+      var root = langBtn.closest(".drawer-panel") || mount;
+      root.querySelectorAll("[data-lang-panel]").forEach(function (panel) {
+        panel.hidden = panel.getAttribute("data-lang-panel") !== lang;
+      });
+      root.querySelectorAll("[data-lang-title]").forEach(function (title) {
+        var on = title.getAttribute("data-lang-title") === lang;
+        title.hidden = !on;
+        if (on) title.id = "site-drawer-title";
+        else title.removeAttribute("id");
+      });
+      root.querySelectorAll("[data-drawer-lang]").forEach(function (btn) {
+        var on = btn.getAttribute("data-drawer-lang") === lang;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
+      return;
+    }
     var close = event.target.closest("[data-drawer-close]");
     if (close) {
       event.preventDefault();
