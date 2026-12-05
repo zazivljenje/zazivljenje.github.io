@@ -8,7 +8,7 @@ X-WR-CALDESC:Odprti razpisi z roki in opomniki (3 dni prej). Koledar se posodobi
 X-WR-TIMEZONE:Europe/Ljubljana
 BEGIN:VEVENT
 UID:pomoci-jssmol-oskrbovana-6-deadline@zazivljenje.com
-DTSTAMP:20261205T131358Z
+DTSTAMP:20261205T133246Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Rok: Ljubljana — oskrbovana najemna stanovanja (6. odprti razpis)
@@ -22,57 +22,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pomoci-jssmol-oskrbovana-6-reminder@zazivljenje.com
-DTSTAMP:20261205T131358Z
+DTSTAMP:20261205T133246Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Opomnik (3 dni): Ljubljana — oskrbovana najemna stanovanja (6. odprti razpis)
 DESCRIPTION:JSS MOL tekoče oddaja oskrbovana stanovanja v najem osebam od 65. leta (Trnovo\, Murgle\, Šiška in kasneje sproščena stanovanja). Najem za nedoločen čas po neprofitni najemnini. Oddajte vlogo na obrazcu JSS MOL (spletna stran ali recepcija\, Zarnikova ulica 3). https://www.jssmol.si/javne-objave/razpisi/6-odprti-javni-razpis-za-dodelitev-namenskih-najemnih-oskrbovanih-stanovanj-v-najem
 URL:https://www.jssmol.si/javne-objave/razpisi/6-odprti-javni-razpis-za-dodelitev-namenskih-najemnih-oskrbovanih-stanovanj-v-najem
-END:VEVENT
-BEGIN:VEVENT
-UID:pomoci-lendava-komunalni-prispevek-2026-deadline@zazivljenje.com
-DTSTAMP:20261205T131358Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
-SUMMARY:Rok: Lendava — subvencija komunalnega prispevka za mlade
-DESCRIPTION:Sofinanciranje dela komunalnega prispevka pri gradnji\, obnovi ali rekonstrukciji za mlade / mlade družine. Osebno ali priporočeno na Občino Lendava (kontakt Marko Zelko). https://www.lendava.si/razpis/1217084
-URL:https://www.lendava.si/razpis/1217084
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Opomnik: rok razpisa čez 3 dni — Lendava — subvencija komunalnega prispevka za mlade
-TRIGGER:-P3D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:pomoci-lendava-komunalni-prispevek-2026-reminder@zazivljenje.com
-DTSTAMP:20261205T131358Z
-DTSTART;VALUE=DATE:20261127
-DTEND;VALUE=DATE:20261128
-SUMMARY:Opomnik (3 dni): Lendava — subvencija komunalnega prispevka za mlade
-DESCRIPTION:Sofinanciranje dela komunalnega prispevka pri gradnji\, obnovi ali rekonstrukciji za mlade / mlade družine. Osebno ali priporočeno na Občino Lendava (kontakt Marko Zelko). https://www.lendava.si/razpis/1217084
-URL:https://www.lendava.si/razpis/1217084
-END:VEVENT
-BEGIN:VEVENT
-UID:pomoci-novo-mesto-gradnja-rekonstrukcija-2026-deadline@zazivljenje.com
-DTSTAMP:20261205T131358Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
-SUMMARY:Rok: Novo mesto — sofinanciranje gradnje/rekonstrukcije za mlade investitorje
-DESCRIPTION:JSS MONM sofinancira rekonstrukcijo ali gradnjo stanovanj mladim\, ki prvič rešujejo stanovanjsko vprašanje v MONM. Oddajte vlogo z obrazci na JSS MONM (https://www.jss-monm.si/). https://www.jss-monm.si/razpisi/javni-poziv-za-sofinanciranje-rekonstrukcije-in-gradnje-stanovanj-mladim-investitorjem-na-obmocju-novega-mesta-v-letu-2026/
-URL:https://www.jss-monm.si/razpisi/javni-poziv-za-sofinanciranje-rekonstrukcije-in-gradnje-stanovanj-mladim-investitorjem-na-obmocju-novega-mesta-v-letu-2026/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Opomnik: rok razpisa čez 3 dni — Novo mesto — sofinanciranje gradnje/rekonstrukcije za mlade investitorje
-TRIGGER:-P3D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:pomoci-novo-mesto-gradnja-rekonstrukcija-2026-reminder@zazivljenje.com
-DTSTAMP:20261205T131358Z
-DTSTART;VALUE=DATE:20261127
-DTEND;VALUE=DATE:20261128
-SUMMARY:Opomnik (3 dni): Novo mesto — sofinanciranje gradnje/rekonstrukcije za mlade investitorje
-DESCRIPTION:JSS MONM sofinancira rekonstrukcijo ali gradnjo stanovanj mladim\, ki prvič rešujejo stanovanjsko vprašanje v MONM. Oddajte vlogo z obrazci na JSS MONM (https://www.jss-monm.si/). https://www.jss-monm.si/razpisi/javni-poziv-za-sofinanciranje-rekonstrukcije-in-gradnje-stanovanj-mladim-investitorjem-na-obmocju-novega-mesta-v-letu-2026/
-URL:https://www.jss-monm.si/razpisi/javni-poziv-za-sofinanciranje-rekonstrukcije-in-gradnje-stanovanj-mladim-investitorjem-na-obmocju-novega-mesta-v-letu-2026/
 END:VEVENT
 END:VCALENDAR
