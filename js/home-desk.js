@@ -215,10 +215,6 @@
     chosen.forEach(function (item) { list.appendChild(rankItem(item)); });
   }
 
-  function iso(date) {
-    return date.toISOString().replace(/\.\d{3}Z$/, "Z");
-  }
-
   function eligible(path) {
     return /\/novice\/|\/pricevanja-za-zivljenje\/|\/podkasti\/|\/kratki-filmi\//.test(path);
   }
@@ -260,10 +256,14 @@
   var tracker = document.querySelector("script[data-key][data-endpoint]");
   var list = document.getElementById("home-popular");
   if (!tracker || !list) return;
-  var to = new Date();
-  var from = new Date(to.getTime() - 24 * 60 * 60 * 1000);
-  var query = "from=" + encodeURIComponent(iso(from)) + "&to=" + encodeURIComponent(iso(to));
-  var url = "https://test.blacksheepmeedia.com/api/site-analytics/overview?" + query;
+  var endpoint = tracker.getAttribute("data-endpoint") || "";
+  var root;
+  try {
+    root = new URL(endpoint).origin;
+  } catch (e) {
+    root = "https://test.blacksheepmeedia.com";
+  }
+  var url = root + "/v1/top-links?window=24h&limit=5";
   fetch(url, {
     method: "GET",
     credentials: "omit",
@@ -272,10 +272,10 @@
       "X-Write-Key": tracker.getAttribute("data-key") || ""
     }
   }).then(function (res) {
-    if (!res.ok) throw new Error("overview");
+    if (!res.ok) throw new Error("top-links");
     return res.json();
   }).then(function (body) {
-    if (!body || !Array.isArray(body.pages)) return;
-    applyVisits(body.pages);
+    if (!body || !Array.isArray(body.links)) return;
+    applyVisits(body.links);
   }).catch(function () {});
 })();
