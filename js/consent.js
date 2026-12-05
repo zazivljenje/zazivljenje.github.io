@@ -11,6 +11,18 @@
   if (!script || !banner || !measureBox || !memoryBox) return;
 
   var loaded = { measure: false, memory: false, desk: false };
+  var lines = [
+    "Vendar ne tisti za čaj 🍪",
+    "Brez čokolade – brez kalorij 🍫",
+    "Virtualni, ampak ne brez okusa 😋",
+    "Za dobro vsebino ob dobri, topli kavi ☕"
+  ];
+
+  function pickLine() {
+    var aside = banner.querySelector(".zz-consent__aside");
+    if (!aside || !lines.length) return;
+    aside.textContent = lines[Math.floor(Math.random() * lines.length)];
+  }
 
   function read() {
     try {
@@ -74,6 +86,7 @@
   }
 
   function show(saved) {
+    pickLine();
     measureBox.checked = !!(saved && saved.measure);
     memoryBox.checked = !!(saved && saved.memory);
     banner.hidden = false;
