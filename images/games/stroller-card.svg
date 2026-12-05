@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="200" viewBox="0 0 320 200">
+  <title>Voziček hop! — po sončni parkovni poti</title>
+  <defs>
+    <g id="fir">
+      <path d="M0 0c-.5 4-2.7 9.8-5.3 13.6l2 .4-4.1 7.3 2.9-.3-4.3 7.7q8.2-2.1 16.4-.7l-4.5-8 2.6.3-4.1-7.3 2.2.6z"/>
+      <path d="M-.1 24.7l-.3 9.1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </g>
+    <g id="sprig" fill="none" stroke="#307e72" stroke-linecap="round" stroke-width="1.6">
+      <path d="M0 0q1-6-.7-12m.9 6.9q3.5-2.6 4.1-5.7M0-3.7q-3.9-1.6-5.6-4.8"/>
+    </g>
+    <g id="daisy">
+      <path d="M0 0q2-9-.1-14m.5 10 4-4" fill="none" stroke="#356e64" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M-.4-14.9c-5.3-1.4-3.9-4.4-.7-2.5.8-4.9 3.6-4.5 2.7.2 4.2-2 5.3.8 1.4 2.6 2.8 2.4.3 4.3-2.1 1.5-3.2 3.2-5.6 1-1.3-1.8z" fill="#fff1bc"/>
+      <circle cx="1" cy="-15.2" r="1.5" fill="#e99d45"/>
+    </g>
+    <!-- Self-contained vector master copied from the sprite's first cel. -->
+  <g id="tyre">
+      <circle r="16.5" fill="#173e46"/>
+      <circle r="12.4" fill="#bfdfd0"/>
+      <circle r="9.9" fill="#fff0c9"/>
+      <path d="M-12.5-6.7a14.1 14.1 0 0 1 11-7.5" fill="none" stroke="#48737a" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <g id="spokes" fill="none" stroke="#538d88" stroke-width="1.9" stroke-linecap="round">
+      <path d="M0 0-2-10.6M0 0 9.5-5.3M0 0 7.8 7.8M0 0-5.1 9.8M0 0-10.7-1.6"/>
+      <circle r="3.1" fill="#f3a949" stroke="#173e46" stroke-width="1.4"/>
+    </g>
+    <g id="buggy" stroke="#173e46" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M122 114l35-5-7 17-22 2z" fill="#316570" stroke-width="2.8"/>
+      <path d="M129 124l17-2m-11-3 15-2" fill="none" stroke="#609795" stroke-width="1.8"/>
+      <path d="M99 62l10 4 17 35 50.8 40.8m-50.4-4.3 14.5-33 24.7-3" fill="none" stroke-width="6.1"/>
+      <path d="M99 62l10 4 17 35 50.8 40.8m-50.4-4.3 14.5-33 24.7-3" fill="none" stroke="#9cc5b9" stroke-width="2.7"/>
+      <path d="M96.5 61l10 3.8M100.6 67.7l9 3.1" fill="none" stroke-width="5.6"/>
+      <path d="M108.5 70l4 2 15 34" fill="none" stroke-width="3.2"/>
+      <path d="M111.8 86.8q-8-16.3 6.7-22.1 17.6-7.5 33.5 6.5l-1.6 5.2q-10.9 1.8-15.6 16.3z" fill="#20585e" stroke-width="2.8"/>
+      <path d="M110.7 85.3c-6.1-9.2-3.4-16.7 4.8-20.5 11.6-5.3 24.1-2.9 36.9 6.5-15.4-.3-25.7 5.6-30.7 17.9z" fill="#50b9ac" stroke-width="2.7"/>
+      <path d="M111.6 80.4c3-10.2 11.5-15.8 23.7-15.7m-17 20.7c4.1-9.7 13.4-16.3 24-17.3" fill="none" stroke="#247f7f" stroke-width="1.7"/>
+      <path d="M114 72.4q4.5-5.3 10.1-6.5" fill="none" stroke="#a9e3cb" stroke-width="2.3"/>
+      <path d="M121 88c5.9-10.6 16.8-16.7 31.4-16.7" fill="none" stroke="#ffdfa1" stroke-width="3.4"/>
+      <!-- Baby: separate cap, cheek, nose, tiny waving arm and striped romper. -->
+      <path d="M138 96q.5-9 10.2-11.4 8.6-.3 12.9 11.3l-2.3 6-20.7.7z" fill="#f6ad4e" stroke-width="2"/>
+      <path d="M153 93l4.7.1 4.7-5.7q-1-3.5.8-4.2l2.2 1.6q2.1-2.3 3.1.1.8 3.1-2.9 5.1-2.5 11.6-11.3 9.9z" fill="#ffc899" stroke-width="1.8"/>
+      <path d="M136.4 80.2q.6-7.5 9.9-8.5c5.6-.6 10 2.5 10.9 7.7l2.3 2.9-2.1 1.5c-.9 6.2-6.4 9.8-12.6 7.7-4.2-1.4-7.9-5.4-8.4-11.3z" fill="#ffd1a2" stroke-width="2.1"/>
+      <path d="M136.4 83.3q-2.7-6.4 1.3-11.1c4.3-4.4 13.2-4.4 17.4 1.8l1 2.6c-6.4-1.3-14.2 1.7-17.2 7.4z" fill="#f3ac43" stroke-width="2"/>
+      <path d="M136.7 82.4q6.3-8.1 18.9-7.4" fill="none" stroke="#ffedb9" stroke-width="2.8"/>
+      <path d="M142.3 73.1q1.6-2.1 4.6-2.7" fill="none" stroke="#fff1bc" stroke-width="1.3"/>
+      <path d="M151 79.6q1.6-1.2 2.6-.3" fill="none" stroke-width="1.2"/>
+      <ellipse cx="153.8" cy="81.5" rx="1" ry="1.4" fill="#173e46" stroke="none"/>
+      <ellipse cx="149" cy="85.9" rx="2.6" ry="1.6" fill="#ed967a" stroke="none"/>
+      <path d="M152.5 86.9q1.6.7 2.8-.6" fill="none" stroke-width="1.1"/>
+      <path d="M114.3 87q2.3-3.8 6.6-2.4l15.1 8.6c8.3 4.4 22.8 4.1 31.5.6 4.1-1.5 7.1-.1 6.8 3.2-1.6 11.2-15.7 19.5-27.5 20.5-17 1.3-27.7-10.4-32.5-30.5z" fill="#29938e" stroke-width="3"/>
+      <path d="M119.8 86.5l14.9 8.3c9.2 5.2 23.5 4.5 35.8.6" fill="none" stroke="#a7e4c9" stroke-width="3.2"/>
+      <path d="M120 97.4c7.3 14.2 19.8 18.6 31.6 15.9 6.2-1.6 10.2-3.6 14.6-7" fill="none" stroke="#247777" stroke-width="2.1"/>
+      <path d="M132.6 92.4c4.7-.5 9.1 1.4 14.8 3.4l-3.6 13-9.7-2.4z" fill="#ed795f" stroke-width="1.8"/>
+      <path d="M135.2 99.1l9.5 2.9m-9 1.9 7.8 2.1" fill="none" stroke="#ffe0a6" stroke-width="1.5"/>
+      <circle cx="127.1" cy="104.9" r="3.1" fill="#ffd27d" stroke-width="1.7"/>
+      <path d="M170.5 110.6l6.3-.7" stroke-width="3.2"/>
+    </g>
+    <g id="shoe" stroke="#173e46" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-3.6-6.8l6.2.1-.3 6.3-6.5.1z" fill="#fff1cd" stroke-width="1.8"/>
+      <path d="M-3.2-4l5.1.4" fill="none" stroke="#439f98" stroke-width="1.6"/>
+      <path d="M-4.4-1.7q2.7 1.9 5.5.8l1.2-1.6c2.6 1.2 4.8 3.9 9 4.4 2.6.3 4.2 1.7 4.1 3.7-3.3 2-14.7 1-20.8-.6z" fill="#f17e60" stroke-width="2"/>
+      <path d="M-4.6 3.6q10.7 2.6 18.2 1.7" fill="none" stroke="#fff2cf" stroke-width="2"/>
+      <path d="M3 .2l-1.3 1.3m4.2.1L4.8 2.7" fill="none" stroke="#fff2cf" stroke-width="1.2"/>
+    </g>
+    <g id="shoe-far" stroke="#173e46" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-3.6-6.8l6.2.1-.3 6.3-6.5.1z" fill="#e1d6ae" stroke-width="1.8"/>
+      <path d="M-4.2-1.6q3.5 1.7 5.4.6l1-1.3q4 3.7 9 4.4 4.3.6 4.1 3.7c-5.6 1.6-14.6.9-20.9-.5z" fill="#cf7857" stroke-width="2"/>
+      <path d="M-4.6 3.7q10 2.3 18.2 1.6" fill="none" stroke="#f8d7a1" stroke-width="1.8"/>
+    </g>
+    <g id="legs-a" stroke="#173e46" stroke-width="2.8" stroke-linejoin="round">
+      <path d="M49 89l10 7c-3.5 8.7-12 21.3-18.7 28-2.5 2.6-6.7 2.2-9 .7L18.9 116l5-6.4 12.1 6.9z" fill="#28636a"/>
+      <use xlink:href="#shoe-far" transform="translate(20.3 111.2) rotate(110)"/>
+      <path d="M53.2 87.6c7.2.3 18.4 12.2 25.9 21 3.1 3.6 4.3 6.8 4.6 10.7l3 24-7.3 1.5c-2.5-8-5.5-20-6.6-26.9-9-5-19.8-12.2-26.2-19.4z" fill="#358d87"/>
+      <path d="M56.5 94q12 8.2 20.3 19.3" fill="none" stroke="#80c7af" stroke-width="2.8" stroke-linecap="round"/>
+      <use xlink:href="#shoe" transform="translate(83.1 146.4) rotate(-5)"/>
+    </g>
+    <g id="tail" stroke="#173e46" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M57.6 20.9c-6-7.7-13.1-8-22.5-2.3-8.7 5.2-14.3 5.4-21.2 1.4 1.4 5.5 5.5 10.3 12.4 11.4-3 .8-6.8.4-10.4-1 6.5 8.1 17 7.8 25.5 1.9 6.6-4.6 9.6-8.2 15.9-6.5z" fill="#583d43" stroke-width="2.8"/>
+      <path d="M19.7 24.1c13.5 6 22.8-10.2 32.4-3.5-8.1-.1-14 8.6-22.9 8.6" fill="#ad6b58" stroke="none"/>
+      <path d="M55.5 18.9q-3.8 2.1-4.1 7.6l4.2 1.4 3.9-7.1z" fill="#f3bb62" stroke-width="1.8"/>
+    </g>
+    <g id="athlete" stroke="#173e46" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Far sleeve and arm reach the upper grip. -->
+      <path d="M70.1 47.4q5.5.2 8.6 6.1l9.1 10.4 9.1-4.5q2.9-2.9 5.1-2.1l3 1.2q1.8 1.8-.1 3.4l-4.3 1.4-12.8 7.5q-3.2 1.5-5.5-1.3L68.1 56.9z" fill="#d99070" stroke-width="2.4"/>
+      <!-- Short running jacket: curved side seam, contrasting cuff, little racing stripe. -->
+      <path d="M59.7 42.8q5.2-2.6 12.1 1.5 8.3 5.2 6.9 14.4c-2.7 9.4-10.2 18.4-15.8 30.8-2.7 5-7.9 7.1-13.6 5.5L38 89.8q3.5-7.8 7.1-18.5c3.2-10.5 6.9-24 14.6-28.5z" fill="#ef8065" stroke-width="3"/>
+      <path d="M54.9 51.8q3.3-6.2 8.2-6.9M50.2 63.6l1.8-5.7" fill="none" stroke="#ffc297" stroke-width="2.8"/>
+      <path d="M42 81.1c7.1-1 15.1-2.1 23.8-8.6l-4.3 9.1c-6.9 3.5-13.9 5.2-21.6 4.8z" fill="#ffe5ab" stroke="none"/>
+      <path d="M38.8 89.1q12.6 2.4 24.8-1.2l-1.3 7.2-7.1 7.3-11.7-5.3-3.5 1.3-5.2-3z" fill="#28696c" stroke-width="2.6"/>
+      <path d="M39.6 90q13.4 2.5 22.1-1.3" fill="none" stroke="#a5d6b7" stroke-width="2.1"/>
+      <!-- Neck and head in profile. -->
+      <path d="M61.1 34.8l10.1.8-2.4 9.8 1.5 2.3q-7.1 2.8-12.2-3.7z" fill="#e6a079" stroke-width="2.2"/>
+      <path d="M56.2 24.4c-1.5-8.3 5.5-14.6 13.9-13.1 8.4.5 12.2 6.1 11.8 14l2.9 4.7q1.1 2.2-2.9 2.5c.2 4.1-1.1 7.4-5.3 8.2-7.9 1.5-15.1-4-17.7-8.4z" fill="#f5ba8e" stroke-width="2.5"/>
+      <path d="M56.7 31c-5.1-4.2-4.9-12.3-.3-18.1 4.2-5.4 12.3-7.2 19.1-4.7 2.3.8 4 2.1 5.7 2.2q-.2 2.1-2 2.7l4 1.6q-3.2 4-9.9 4.1c-2.8 6.1-8.1 8.9-12 9.4l.1 6.1z" fill="#583d43" stroke-width="2.6"/>
+      <path d="M57.9 19q5.1-9.2 15.8-7.5" fill="none" stroke="#ab6a59" stroke-width="2.3"/>
+      <path d="M68.6 17.8q-3 6.5-8.3 8.3" fill="none" stroke="#a96756" stroke-width="1.5"/>
+      <path d="M63.7 26.4q-3.5-2.1-4.4.8-.6 4.7 4.1 5.1" fill="#f5ba8e" stroke-width="1.5"/>
+      <circle cx="62.6" cy="32.6" r="1.7" fill="#ffd880" stroke-width="1"/>
+      <path d="M75.1 22.8q2.9-2.1 4.8-.4" fill="none" stroke-width="1.7"/>
+      <path d="M75.9 26q1.6-1.4 3.8-.7l.8-.9" fill="none" stroke-width="1.2"/>
+      <ellipse cx="78.6" cy="26.4" rx="1.15" ry="1.55" fill="#173e46" stroke="none"/>
+      <ellipse cx="73.9" cy="31.8" rx="3.3" ry="1.8" fill="#e68d76" stroke="none"/>
+      <path d="M75.7 34.8q2.7 1.1 5.2-.8" fill="none" stroke-width="1.45"/>
+      <path d="M59.4 43.8q5.9 5.5 11.3 3.1" fill="none" stroke="#ffddb0" stroke-width="2.1"/>
+      <!-- Near hand wraps around the second end of the handlebar. -->
+      <path d="M68.8 51.8q4.6-1.1 7.4 4.5l8.4 13.1 13.3-4.6 1.4-2.5q1.1-1.8 2.2-.9l.5 2.1 3 .1q2.2-.1 2.5 1.6l.1 1.8q-.1 2.4-2.7 2.8l-4.2-.2-15.4 7.8q-3.8 1.6-6.4-1.8L65.2 59.9z" fill="#f5ba8e" stroke-width="2.4"/>
+      <path d="M69.5 51.1q5.8-2.6 9.3 7.4l-9.5 5.4-4.1-5.2q-2.6-5 4.3-7.6z" fill="#ef8065" stroke-width="2.3"/>
+      <path d="M68.5 61.5l8.9-5.2" fill="none" stroke="#ffe3a6" stroke-width="2.3"/>
+      <path d="M101.9 66.2l3.8.2m-3.2 1.8 2.7.2" fill="none" stroke="#ad695b" stroke-width="1"/>
+    </g>
+  </defs>
+  <path fill="#fbe0af" d="M0 0h320v200H0z"/>
+  <!-- The sun halo is broken into long, screen-printed arcs. -->
+  <g fill="none" stroke="#f1ad77" stroke-linecap="round">
+    <path d="M196.3 55.8a57 57 0 0 1 17.5-40.9m5.4-4.8a57 57 0 0 1 29.9-12.4m39.7 10.6a57 57 0 0 1 17.1 18.8" stroke-width="1.7"/>
+    <path d="M202.3 46.5a51.2 51.2 0 0 1 91.6-23.9" stroke-width="1" opacity=".8"/>
+  </g>
+  <circle cx="253" cy="55" r="43" fill="#ffecb3"/>
+  <path d="M213.4 69q22.3 2.4 48.8-.4m-43.9 7.2q23.2.9 44.8-1.5m-38.4 7.1 28.1-1" fill="none" stroke="#f8d49a" stroke-width="1.6" stroke-linecap="round"/>
+  <g fill="#fff3cd">
+    <path d="M8.6 31c2.6-4.1 7.7-5.5 12.1-4.4 3.9-7.5 12.7-10 19.7-4.2 8.2-2.2 14 2.1 15.9 6.1 5-.6 7.7.7 10.1 3.2z"/>
+    <path d="M149.3 25.9c4.2-2.9 8.5-3.5 12.2-2.8 3.1-6.1 9.9-8.8 16.1-4.9 3.9-1.3 8.8.8 11.1 4.9 7.1 0 9.3 1.1 12.4 3z"/>
+    <path d="M267.2 54.8c4.9-3.6 9.6-4.6 14.3-3.2 4.1-6 10-7.7 15.7-3.2 3.6-1.2 8.1.4 10.3 4.4 5.7.1 8.9 1.3 10.6 2.9z"/>
+  </g>
+  <g fill="none" stroke="#709788" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M171.5 40.2q4-1.3 7.2 1.7 2.4-5.4 6.2-6.2m6.8 5.7q2.5-1.2 5 .4 1.7-3.4 4.1-4.1" stroke-width="1.6"/>
+  </g>
+  <!-- Low-contrast distant layers leave a clean sky behind the faces. -->
+  <path d="M0 76Q30 59 59 72c27 11 45 12 68 3 35-13 57-19 85-7 27 9 44 14 72-1 16-8 27-9 36-8v48H0z" fill="#ced4ac"/>
+  <path d="M0 89c31-17 63-14 85-4 44 19 73 4 104-2 34-7 49 1 73-3 27-5 41-15 58-14v50H0z" fill="#adc8a3"/>
+  <path d="M0 98c48-3 65-10 88-5 36 8 55 18 98 7 56-15 103-15 134-21v47H0z" fill="#91b59a"/>
+  <path d="M0 108q91-19 143 1 42 13 96-.7l81-17.5V155H0z" fill="#b9c9a0"/>
+  <g color="#739e87" fill="#739e87">
+    <use xlink:href="#fir" transform="translate(271 74) scale(.64)"/><use xlink:href="#fir" transform="translate(280 68) scale(.87)"/>
+    <use xlink:href="#fir" transform="translate(265 81) scale(.47)"/><use xlink:href="#fir" transform="translate(299 74) scale(.57)"/>
+  </g>
+  <!-- A winding path, then the open foreground track. -->
+  <path d="M320 99c-31 6-62 7.4-76 15.6-14.6 8.5 9.6 12.3 27.1 16.2 23.5 5.2 14.4 11.7-14.8 15.8L0 161v39h320v-65.4c-9.3-4.8-26.7-8.3-43.2-12.1-14-3.2-20.2-6.7-10.2-10.8 15.2-6.2 36.2-7.9 53.4-11.4z" fill="#e5b983"/>
+  <path d="M320 100.6c-17.9 3.3-42 5.6-55.6 11.6" fill="none" stroke="#f8d79e" stroke-width="2.1"/>
+  <path d="M320 138c-53.6 4.4-95.7 6.6-141.6 10.4-65.6 5.4-121.7 9.4-178.4 18.4V200h320z" fill="#f3cf96"/>
+  <path d="M320 143.8c-82.6 6.9-154.4 11.7-242.1 20.4M15 171.7l35-4.2" fill="none" stroke="#ffdea6" stroke-linecap="round" stroke-width="2.4"/>
+  <!-- Two cropped park trees frame the movement instead of competing with the runner. -->
+  <path d="M0 54c5.8-4.8 14.9-3.7 15.4 2.9 8.5-2.8 17.2 4.9 15.8 13.1 7.1 2.2 8.1 9.1 5.5 14.5 7.1 6.1 1.7 17.3-8 16.8-3.5 8.1-14.5 8.1-20.2 3.1L0 106z" fill="#6fa78f"/>
+  <path d="M4.6 139l7.5-55.8m-4.7 39.1 17.7-25.6M11 96l-5.7-11.1" fill="none" stroke="#498673" stroke-width="2.9" stroke-linecap="round"/>
+  <path d="M0 123c11.7-6.7 16.9-4.5 20.2.3 7.8-4.5 16.4-.1 14.9 7.4 9.2-4.1 16.2 1.5 14.8 8.3 9.4-2.2 16.3 1.7 18.8 7.6L0 157z" fill="#74a28b"/>
+  <path d="M0 143.5q23.7-9.2 43.8-3.3m-17.1 4.6 19.1-1.8" fill="none" stroke="#a1bb94" stroke-linecap="round" stroke-width="2.3"/>
+  <path d="M320 37c-6-.6-10.3 4.9-10.1 10-6.5 2-8.4 8.6-6.5 13.3-7.6 4.7-6.1 13.2-2.2 16-3.6 7.4 5 15.9 11.4 12.6 2.8 3.2 5.2 4.4 7.4 3.8z" fill="#71a28d"/>
+  <path d="M319.6 64.4L314 105m3.3-21.1-8.7-9m7.1 18.9 5.4-5.8" fill="none" stroke="#558875" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Long low contact shadows, dry-brush streaks and a few scattered stones. -->
+  <path d="M79.9 178.4c-14.1 1.7-5.3 3.4 18.8 3.4 44.4.1 102.1-1.9 147.1-4.5 16.6-.9 14.1-2.9-2.9-3.2-60.6-.7-121.8-.6-163 4.3z" fill="#c49872" opacity=".67"/>
+  <path d="M162.1 177.8l30.8-.8m35.8-1.4 20.3-.7m-144.2 3.2 23.1-.4" fill="none" stroke="#ad8567" stroke-width="1.8" stroke-linecap="round"/>
+  <g fill="none" stroke="#d7a975" stroke-linecap="round">
+    <path d="M20 180.5l18.6-1.9m222.7-20.3 19.7-1.8m5.1-.8 4.8-.3m-138 31.7 46.4-4.1m9.2-.8 11.2-.8" stroke-width="1.8"/>
+    <path d="M51.2 186.2l3.7-.5m212.5-14.5 6.1-.6m-15.5 2.9 2.4-.2m-126.8 10.1 4.6-.4" stroke-width="1.3"/>
+  </g>
+  <g id="park-runner" transform="translate(37 1) scale(1.145)">
+    <use xlink:href="#legs-a"/>
+    <use xlink:href="#tyre" transform="translate(126.5 137.5)"/>
+    <use xlink:href="#spokes" transform="translate(126.5 137.5)"/>
+    <use xlink:href="#tyre" transform="translate(177 142) scale(.7272727)"/>
+    <use xlink:href="#spokes" transform="translate(177 142) scale(.7272727)"/>
+    <use xlink:href="#buggy"/>
+    <use xlink:href="#tail" transform="rotate(3 55 23)"/>
+    <use xlink:href="#athlete"/>
+  </g>
+  <!-- Near verge, hand-cut leaves and small daisies. -->
+  <path d="M0 186.6c19.2 4.4 30.8 3.5 45.1 1.5-2.9 1.7-5.5 3.3-8.3 4.3 14.1-1.5 28.8-1.3 40.6-.2l-12.4 3.5c18.7-1.5 50.2-.2 69.7 4.3H0z" fill="#8faf90"/>
+  <path d="M320 160.7c-9.8 5.5-21.6 9.1-38.5 14.7l11.7.2c-21.1 8-46.5 10.9-63.7 17.4l15.3-1.1-26.3 8.1H320z" fill="#79a68a"/>
+  <path d="M320 177c-8.9-1.7-17.1.4-23.8 5.4 6-.6 8.2-.4 10.3.4-15.5 2.3-30 6.9-36.5 11.1l10.8-1.3-17.3 7.4H320z" fill="#528d79"/>
+  <use xlink:href="#sprig" transform="translate(7 191) rotate(-23)"/><use xlink:href="#sprig" transform="translate(22 194) scale(.75)"/>
+  <use xlink:href="#sprig" transform="translate(308 184) rotate(23) scale(1.2)"/><use xlink:href="#sprig" transform="translate(281 194) rotate(-23) scale(.8)"/>
+  <use xlink:href="#daisy" transform="translate(300 188) rotate(-13) scale(.91)"/><use xlink:href="#daisy" transform="translate(313 179) rotate(13) scale(.75)"/>
+  <use xlink:href="#daisy" transform="translate(18 193) rotate(7) scale(.63)"/>
+</svg>

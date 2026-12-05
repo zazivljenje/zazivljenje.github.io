@@ -10,7 +10,7 @@
 <meta name="description" content="Vsak torek ob 20.00 v središču Ljubljane. Debata pro et contra; vodi Peter Merše. Sezona 2026–27, 5 evrov.">
 <meta name="author" content="Za življenje!">
 <link rel="canonical" href="https://zazivljenje.com/rubrike/dogodki/dogodek-2027-08-31-debatni-klub-usidrani/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.20ae6e5e24985173177d0644ed9478813fc12b55b2aee47b56a85ff15104a5ce.css" integrity="sha256-IK5uXiSYUXMXfQZE7ZR4gT/BK1WyruR7Vqhf8VEEpc4=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.685758573f25283968ef5ea9217b8967ffaf182d3b3c95bd26c7a224641d1270.css" integrity="sha256-aFdYVz8lKDlo716pIXuJZ/&#43;vGC07PJW9JseiJGQdEnA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://zazivljenje.com/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://zazivljenje.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://zazivljenje.com/favicon-32x32.png">
@@ -81,7 +81,7 @@
 <meta property="og:image" content="https://zazivljenje.com/images/events/debatni-klub-usidrani.png">
 <meta property="og:image:secure_url" content="https://zazivljenje.com/images/events/debatni-klub-usidrani.png">
 <meta property="og:image:alt" content="Debatni klub Usidrani"><meta property="article:published_time" content="2027-08-31T20:00:00&#43;02:00">
-<meta property="article:modified_time" content="2026-12-05T22:36:26&#43;01:00">
+<meta property="article:modified_time" content="2026-12-06T00:08:25&#43;01:00">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://zazivljenje.com/images/events/debatni-klub-usidrani.png">
@@ -291,6 +291,15 @@
 <template id="drawer-play-crossword" data-drawer-size="play">
   <div class="drawer-panel play-panel" data-play-root="crossword"></div>
 </template>
+<template id="drawer-play-stork" data-drawer-size="play">
+  <div class="drawer-panel play-panel" data-play-root="stork" data-flight-sheet="/images/games/stork-flight.webp"></div>
+</template>
+<template id="drawer-play-vozicek-hop" data-drawer-size="play">
+  <div class="drawer-panel play-panel">
+    <stroller-run>Pripravljamo igro Voziček hop! …</stroller-run>
+  </div>
+  <script type="module" src="/igre/vozicek-hop/game.mjs"></script>
+</template>
 <template id="drawer-play-recipe">
   <div class="drawer-panel play-panel" data-play-root="recipe"></div>
 </template>
@@ -385,6 +394,7 @@
 <script src="/js/sw-register.js" defer></script>
 <script src="/js/catalog.sealed.js" defer></script>
 <script src="/js/catalog-play.js?v=qwertz" defer></script>
+<script src="/js/stork-delivery.js?v=10" defer></script>
 
 
 <script>
