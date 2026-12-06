@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+<title>Božična zračna pošta nad zasneženo vasjo</title>
+<defs>
+<path id="glint" d="M0-5 1.1-1 4.4 0 1.1 1.1 0 5-1.1 1-4.4 0-1.1-1z" fill="#ffe2a1"/>
+<path id="fir" d="m0 0-4 9 2 .1-5 7 3.2-.5L-9 24l7.5-1v4H1l.6-4.5L9 22l-5.8-7 3.2.2L2 8.5l2 .5z"/>
+<g id="cottage">
+<path d="M-13 1 0-11 13-1V15H-13z" fill="#517c82"/>
+<path d="m-16 0 13-15 17 2 12 13-13 2L0-10-12 3z" fill="#286471"/>
+<path d="m-17 0 13-16 18 2L25-2 14-4l-3 1-13-10L-12 2z" fill="#e1ebe3"/>
+<path d="M-8 4h4v5h-4zm8-1h4v5H0z" fill="#ffcf82"/>
+</g>
+</defs>
+<path fill="#162544" d="M0 0h320v200H0z"/>
+<!-- Printed moon and an archipelago of small winter stars -->
+<g fill="none" stroke="#71888c" stroke-linecap="round">
+<path d="M238 33a29 29 0 0 1 22-24m8-.6 4 .5m17 37a26 26 0 0 1-11 11"/>
+<path d="M233 28a34 34 0 0 1 12-17m42 45 4-5" opacity=".6"/>
+</g>
+<circle cx="265" cy="33" r="20" fill="#f8d99a"/>
+<path d="M251 19c-6 10-2 21 9 27q7 4 15 1a18 18 0 0 1-24-28z" fill="#e8bd80"/>
+<path d="M253 23q2-4 5-5m18 18 2-1.5" stroke="#ffedbd" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+<use href="#glint" x="22" y="34"/><use href="#glint" x="115" y="12"/><use href="#glint" x="233" y="76"/><use href="#glint" x="304" y="16"/>
+<path d="M9 67h1m27-52h1m59 22h1m43-12h1m-13 63h1m33-77h1m53 3h1m10 22h1m14 21h1m53 10h1m12-25h1m-27 41h1" fill="none" stroke="#b3d2cb" stroke-width="2" stroke-linecap="round"/>
+<!-- Peaks are cut from two cool inks; lower ridges turn toward the village. -->
+<path d="m0 108 31-20 19 14 29-20 24 20 24-9 17 9 33-18 17 6 19-16 19 12 19-15 9 4 28-23 32 19v83H0z" fill="#435677"/>
+<path d="m11 101 20-13 14 11-14-6-4 4-3-1zm42-1 26-18 17 15-12-5-3 2-4-4zm149-16 11-10 15 10-13-6-4 4-3-1zm61-11 25-21 25 15-19-7-4 3-4-5-9 11-2-2z" fill="#8ca1af"/>
+<path d="M0 123q37-23 70-12c35 11 67 5 96-3 40-12 68-8 101-18 20-7 34-10 53-10v67H0z" fill="#62818e"/>
+<path d="M0 129q35-16 63-10c44 9 77 9 112 0 43-12 93-14 145-23v57H0z" fill="#bad3cd"/>
+<g fill="#4a737c">
+<use href="#fir" transform="translate(5 97) scale(.8)"/><use href="#fir" transform="translate(16 100) scale(.67)"/><use href="#fir" transform="translate(32 109) scale(.46)"/><use href="#fir" transform="translate(175 102) scale(.52)"/><use href="#fir" transform="translate(184 100) scale(.56)"/><use href="#fir" transform="translate(295 86) scale(.61)"/><use href="#fir" transform="translate(306 80) scale(.72)"/><use href="#fir" transform="translate(318 85) scale(.59)"/>
+</g>
+<path d="M0 134q41-9 93-2c43 6 57 8 103-2 59-13 90-18 124-17v87H0z" fill="#dce8df"/>
+<use href="#cottage" transform="translate(20 129) scale(.73)"/><use href="#cottage" transform="translate(52 124) scale(.56)"/><use href="#cottage" transform="translate(280 118) scale(.73)"/><use href="#cottage" transform="translate(304 124) scale(.64)"/>
+<!-- Bell tower and its little copper onion dome -->
+<path d="M201 132v-24h14v24l16 4v13h-42v-11z" fill="#c99974"/>
+<path d="M200 107q-4-5 1-10c4-3 6-5 7-10 0 5 4 7 7 10q5 5 1 10z" fill="#39767c"/>
+<path d="M208 84v6m-2-4h4" stroke="#f8dca6" stroke-width="1.3"/>
+<path d="M200 108h16m-14-8q0-2 3-4" stroke="#eef1de" stroke-width="2" stroke-linecap="round"/>
+<path d="M206 117q0-6 4-5v7h-4z" fill="#ffda91"/>
+<path d="m185 137 20-13 20 1 13 13-13 1-20-10-16 10z" fill="#3c7280"/>
+<path d="m184 136 21-14 21 2 11 11-10-3-4 1-18-8-16 13z" fill="#f1f0dd"/>
+<path d="M205 137h4v7h-4zm11 1h4v7h-4z" fill="#ffe09b"/>
+<path d="M320 137q-41-6-85 8c-27 8-63 7-64 14-1 6 32 7 27 13-4 5-32 6-50 13-11 4-18 8-26 15h49q6-10 27-16c27-7 43-14 28-21-9-5-23-4-27-6 15-5 32-6 47-11 30-10 54-10 74-8z" fill="#aac7c9"/>
+<!-- The delivery chalet: the chimney mouth is visible from above. -->
+<path d="m36 173 33-28 33 8 37 25-2 19-92 3z" fill="#93565a"/>
+<path d="m69 149 29 20 1 30-54 1-2-27z" fill="#bc7666"/>
+<path d="m100 161-1-24 10-2 2 29z" fill="#b46b5f"/>
+<path d="m97 137 2-5 13-1 1 5-14 3z" fill="#f5ead9"/>
+<path d="m100 134 10-1-1 2-9 1z" fill="#593e4c"/>
+<path d="m26 173 41-36 37 5 45 32-46 6-34-27-38 25z" fill="#2a6671"/>
+<path d="m26 171 40-36 33 5 2 8 10-1 1-5 37 30-22-5-7 2-10-6-8 1-34-22-33 32z" fill="#f4efdf"/>
+<path d="m40 167 26-24m46 24 22 5m-32-14 6 2" fill="none" stroke="#b3d2cf" stroke-width="1.8" stroke-linecap="round"/>
+<path d="m59 177 11-1v12l-11 1zm20-1 10-1v12l-10 1zm31 6 9-1v9l-9 1zm15-2 8-1v9l-8 1z" fill="#ffdc8d"/>
+<path d="M64 177v11m-5-5 11-1m14-6v10m-5-5 10-1" stroke="#a65c52" stroke-width="1.4"/>
+<path d="M0 171c15 5 24 16 43 20 28 7 49-2 71 0 16 2 23 5 38 9H0zm320-17c-15-2-27 0-42 7-14 7-30 13-50 14 9 1 18 1 27 0-23 6-36 14-42 25h107z" fill="#bad4d1"/>
+<path d="M8 178q9 0 17 5m123-32 10-1m83 38q12-6 28-8m3-1 5-.8m18-22 12-1M78 196l19-1" fill="none" stroke="#f3f1df" stroke-width="1.7" stroke-linecap="round"/>
+<path d="m222 196 6-3 5 .3-5 2zm54-21 7-3 4 1-7 2zm-258 14 5-.3 4 2-6-.2z" fill="#91b9ba"/>
+<g fill="#285866">
+<use href="#fir" transform="translate(3 126) scale(2.2)"/><use href="#fir" transform="translate(20 149) scale(1.25)"/><use href="#fir" transform="translate(280 131) scale(1.28)"/><use href="#fir" transform="translate(310 112) scale(2.38)"/>
+</g>
+<path d="m0 143 3-12 4 12-4-2zm15 19 5-11 3 10-4-2zm259-15 6-14 5 13-5-4zm27-11 9-20 6 18-7-5zm-6 19 13-17-2 10 13 4-13-1z" fill="#c0d8d1"/>
+<!-- A gilt trail, then the tumbling parcel on a short arc to the flue. -->
+<g fill="none" stroke="#eec279" stroke-linecap="round">
+<path d="M0 92q17-1 34-12m-25 16q17-2 29-10" stroke-width="1.5"/>
+<path d="M71 100c4 11 21 2 29 13q3 4 4 16" stroke-width="1.6" stroke-dasharray="2 4"/>
+</g>
+<g transform="translate(101 117) rotate(-13)" stroke-linejoin="round">
+<path d="m-8-4 11-3 7 3v10L-2 9l-6-4z" fill="#c54755" stroke="#6c4352" stroke-width="1.3"/>
+<path d="m-8-4 10-4 8 4-12 4z" fill="#ee7b6c"/>
+<path d="m-4-6 9 4v9l-3 1v-9l-9-4z" fill="#ffe0a2"/>
+<path d="M1-5q-10-1-8-5 3-3 8 5-1-9 3-8 5 2-3 8z" fill="none" stroke="#ffce80" stroke-width="1.8"/>
+</g>
+<!-- Abbreviated, independently drawn vignette of the game sprite -->
+<g transform="translate(31 15) rotate(-4 100 48)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 68q12 7 9 13m34-15q-6 9 3 12M4 81q23 7 65-1c13-2 21-9 24-17" fill="none" stroke="#f8c46b" stroke-width="3.6"/>
+<path d="M7 51q-3-11 9-18l-3-6 7 3 4-6 3 6 4-1-4 7q9 7 7 18z" fill="#c2824c" stroke="#653e43" stroke-width="1.7"/>
+<path d="m17 35 9 1" stroke="#f8cf82" stroke-width="2"/>
+<path d="M26 56q-1-18 14-23c12-2 19 8 26 10l9-10 5 6-10 12q-4 5-11-1l-4 12z" fill="#d34355" stroke="#733446" stroke-width="1.9"/>
+<path d="m71 37 4-5 6 6-4 5z" fill="#fff1d7"/>
+<path d="m75 34 1-5q1-3 3-1l1 2 4-2q3 0 3 3t-3 4l-5 3z" fill="#50a59b" stroke="#254b58" stroke-width="1.4"/>
+<path d="M33 25q0-13 13-13 13 1 12 14c7 0 8 6 0 8q-2 11-14 8-12-3-11-17z" fill="#ffc59b"/>
+<path d="M34 25q-2 10 8 9 4-7 12-3 4 2 9 0-2 6-8 6l6 1q-2 8-12 10l2 3q-14-1-19-10l-6 1q5-6 4-10z" fill="#fff1d5"/>
+<path d="M36 39q3 6 11 7l-3 2q-8-2-12-9z" fill="#c1d5cc"/>
+<path d="M48 22q3-2 6-1" fill="none" stroke="#fff1d5" stroke-width="2"/>
+<circle cx="53.5" cy="25" r="1.5" fill="#453342"/><circle cx="46.4" cy="28.3" r="2.5" fill="#f2a089"/>
+<path d="M50 36q2 2 5 .3" fill="none" stroke="#975656" stroke-width="1.4"/>
+<path d="M30 22q-5-10-11-3C22 8 31 4 39 7q9 2 16 12z" fill="#d33e51"/>
+<path d="M30 21q11-8 24-5 4 1 3 5-13 0-24 6-5-1-3-6z" fill="#fff1d7"/><circle cx="19" cy="19" r="4.3" fill="#fff1d7"/>
+<path d="M3 43q7-4 19 6c13 11 32 14 50 6 11-6 10-13 14-17 5-5 11 0 8 5-1 2-4 3-6 1 0 17-11 27-27 30-18 3-34 2-42-4-9-8-6-20-16-23z" fill="#a92b49" stroke="#613348" stroke-width="2"/>
+<path d="M16 58q21 14 46 7 14-3 24-13-5 16-25 21-34 5-41-4z" fill="#81223f"/>
+<path d="M3 44c10-4 16 7 25 11 13 7 31 7 44 0 11-5 11-13 15-16 4-2 8 0 6 4q-1 2-4 1" fill="none" stroke="#f8cc7f" stroke-width="3.7"/>
+<path d="m41 60 2 4 4 2-4 1-2 4-2-4-4-1 4-2z" fill="#ffe2a0"/>
+<path d="M85 31q31 23 75 3" fill="none" stroke="#dfa15b" stroke-width="1.7"/>
+<path d="M132 43q2 5 6 10 3 4-1 8l-11 13-6 2 3-7 8-12-9-8zM159 40l7 12q2 5-1 7l-4 3 5 5-3 3-9-7q-2-2 0-4l5-5-10-10z" fill="#a96755"/>
+<path d="M130 39q-9 4-17-10 10-1 17 10z" fill="#f1c99b"/>
+<path d="M176 22q-9-8-9-18m3 10q-6-1-10-7m16 13q5-8 4-13" fill="none" stroke="#c48b63" stroke-width="2.6"/>
+<path d="M176 23q-6-4-14-5-9-3-13-11m11 11q-3-6-1-12m12 15q-1-7 2-12m-20 6q-7 1-12-3" fill="none" stroke="#f5cb88" stroke-width="3"/>
+<path d="M127 38q6-7 23-7 11-2 21-13 7-7 15 2l6 3q7-1 6 4-3 8-16 6c-6 3-9 11-15 15-8 4-15 2-20 1-4 1-7 8-15 10l-12 3-10 10-6-2 12-14 11-5q-5-7 0-13z" fill="#d69865" stroke="#664149" stroke-width="1.7"/>
+<path d="M162 32q5-6 11-9-3 10 1 9l7-1q-6 4-11 12l-10 5q7-10 2-16z" fill="#f6d5a5"/>
+<path d="M146 44q6 1 11-3l11 10 10 1 12-8q3-1 4 2l-14 12-16-.5q-10-4-18-13.5z" fill="#db9e6d" stroke="#664149" stroke-width="1.5"/>
+<path d="m109 65-5 5 6 2 6-6zm14 4-4 7 7-2 3-5zm66-24 4-3 3 3-4 4zm-27 19 5 3-4 4-4-4z" fill="#503944"/>
+<path d="M174 21q-10-1-14-8 9-1 15 5z" fill="#dfa879" stroke="#65424a" stroke-width="1.2"/>
+<path d="M192 23q7-2 6 2 0 3-4 4-3-2-2-6z" fill="#833649"/><circle cx="181" cy="24" r="1.7" fill="#382e3b"/>
+<path d="M156 30q4 8 13 12l-3 4q-11-5-14-14z" fill="#b4354b"/>
+<path d="M85 33q27 27 73 8" fill="none" stroke="#ffd07a" stroke-width="1.9"/>
+<circle cx="158" cy="41" r="2.8" fill="#ffe2a1"/>
+</g></svg>

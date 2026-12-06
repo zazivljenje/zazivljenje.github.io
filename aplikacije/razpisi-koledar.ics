@@ -8,7 +8,7 @@ X-WR-CALDESC:Odprti razpisi z roki in opomniki (3 dni prej). Koledar se posodobi
 X-WR-TIMEZONE:Europe/Ljubljana
 BEGIN:VEVENT
 UID:pomoci-jssmol-oskrbovana-6-deadline@zazivljenje.com
-DTSTAMP:20261205T230828Z
+DTSTAMP:20261206T110302Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Rok: Ljubljana — oskrbovana najemna stanovanja (6. odprti razpis)
@@ -22,7 +22,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pomoci-jssmol-oskrbovana-6-reminder@zazivljenje.com
-DTSTAMP:20261205T230828Z
+DTSTAMP:20261206T110302Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Opomnik (3 dni): Ljubljana — oskrbovana najemna stanovanja (6. odprti razpis)

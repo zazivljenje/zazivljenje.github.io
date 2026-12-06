@@ -1,0 +1,21 @@
+santa-post { display:block; width:min(100%,48rem); margin:auto; font:600 1rem/1.35 system-ui,sans-serif; }
+santa-post [hidden] { display:none !important; }
+santa-post .post-field { position:relative; isolation:isolate; border-radius:.8rem; overflow:hidden; background:#162744; }
+santa-post canvas { display:block; width:100%; height:auto; aspect-ratio:8/5; touch-action:none; }
+santa-post canvas:focus-visible { outline:2px solid #ffd687; outline-offset:-3px; }
+santa-post button { min-height:44px; margin:0; padding:.46em 1em; border:1px solid #99b4ba; border-radius:2rem;
+  background:#162944f2; color:#f9f4df; font:700 clamp(.85rem,2vw,1.05rem)/1.1 system-ui,sans-serif;
+  cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+santa-post button:focus-visible { outline:3px solid #fff; outline-offset:-4px; }
+santa-post button:disabled { opacity:.63; cursor:default; }
+santa-post .post-intro { position:absolute; inset:auto 0 6%; display:grid; justify-items:center; gap:clamp(4px,.9vw,10px); pointer-events:none; }
+santa-post .post-how { margin:0; padding:.4em .95em; border-radius:.6rem; text-align:center;
+  color:#fff9e8; background:#142943eb; font-size:clamp(.72rem,1.7vw,1rem); }
+santa-post .post-touchhint { display:none; }
+@media (pointer:coarse) {
+  santa-post .post-touchhint { display:inline; }
+  santa-post .post-keyhint { display:none; }
+}
+santa-post .post-start { background:#ffda8b; color:#332a32; border-color:#ffdf9a; pointer-events:auto; }
+santa-post .post-pause { position:absolute; top:1.75%; left:19.5%; min-width:36px; min-height:36px; padding:0; border:0; background:#14263bd4; }
+santa-post .post-sr { position:absolute; margin:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
