@@ -1,0 +1,308 @@
+life-board {
+  --lok-ink: var(--primary, #1f2a2b);
+  --lok-soft: var(--secondary, #6b6b6b);
+  --lok-line: var(--tertiary, #d9d9d9);
+  --lok-well: var(--code-bg, #f2f2f2);
+  --lok-cell: var(--entry, #fff);
+  --lok-accent: #0f5a48;
+  --gap: 10px;
+  --lok-room: 27rem;
+  display: block;
+  position: relative;
+  width: min(100%, 30rem);
+  margin: 0 auto 2rem;
+  color: var(--lok-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+life-board [hidden] { display: none !important; }
+#site-drawer life-board { --lok-room: 25rem; margin-bottom: 0; }
+#site-drawer life-board .lok-title { padding-inline: 2.5rem; }
+
+life-board .lok-title {
+  margin: 0 0 0.7rem;
+  text-align: center;
+  font-size: clamp(1.45rem, 4.6vw, 1.9rem);
+  line-height: 1.1;
+  color: var(--lok-ink);
+}
+life-board .lok-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 1.1rem;
+  margin-bottom: 0.7rem;
+}
+life-board .lok-bar p {
+  margin: 0;
+  color: var(--lok-soft);
+  font-size: 0.95rem;
+}
+life-board .lok-bar strong {
+  margin-left: 0.25rem;
+  color: var(--lok-ink);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+life-board .lok-best strong { font-size: 1.1rem; }
+life-board .lok-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--lok-line);
+  border-radius: 12px;
+  background: var(--lok-cell);
+  color: var(--lok-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.15s, transform 0.1s;
+}
+life-board .lok-btn:hover { border-color: var(--lok-soft); }
+life-board .lok-btn:active { transform: translateY(1px); }
+life-board .lok-btn svg { width: 1.1em; height: 1.1em; flex: none; }
+life-board .lok-btn--main {
+  background: var(--lok-accent);
+  border-color: var(--lok-accent);
+  color: #fff;
+}
+life-board .lok-btn:focus-visible,
+life-board .lok-share a:focus-visible,
+life-board .lok-more:focus-visible {
+  outline: 3px solid var(--lok-accent);
+  outline-offset: 2px;
+}
+
+life-board .lok-stage,
+life-board .lok-arc {
+  width: min(100%, max(17rem, calc(100vh - var(--lok-room))));
+  width: min(100%, max(17rem, calc(100dvh - var(--lok-room))));
+  margin-inline: auto;
+}
+life-board .lok-stage { position: relative; }
+life-board .lok-board {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  background: var(--lok-well);
+  container-type: inline-size;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+life-board .lok-board:focus-visible {
+  box-shadow: 0 0 0 3px var(--theme, #fff), 0 0 0 6px var(--lok-accent);
+}
+life-board .lok-cells,
+life-board .lok-tiles {
+  position: absolute;
+  inset: calc(var(--gap) * 1.25);
+}
+life-board .lok-cells {
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+  gap: var(--gap);
+}
+life-board .lok-cells i {
+  display: block;
+  border-radius: 12px;
+  background: var(--lok-cell);
+}
+life-board .lok-tile {
+  --size: calc((100% - 3 * var(--gap)) / 4);
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--c) * (var(--size) + var(--gap)));
+  top: calc(var(--r) * (var(--size) + var(--gap)));
+  width: var(--size);
+  height: var(--size);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqi;
+  padding: 1.2cqi;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--ink);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.06);
+  text-align: center;
+  font-size: clamp(10px, 3.5cqi, 17px);
+  font-weight: 650;
+  line-height: 1.1;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  transition: left 120ms ease-out, top 120ms ease-out;
+}
+life-board .lok-tile .lok-icon { width: 8.5cqi; height: auto; flex: none; }
+life-board .lok-tile span { text-wrap: balance; }
+life-board .lok-tile.is-gone { z-index: 0; }
+life-board .lok-tile.is-new { animation: lok-spawn 180ms ease-out; }
+life-board .lok-tile.is-merged { z-index: 2; animation: lok-pop 200ms ease-out; }
+@keyframes lok-spawn { from { transform: scale(0.4); opacity: 0; } }
+@keyframes lok-pop { 50% { transform: scale(1.12); } }
+
+life-board .lok-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.4em;
+  margin: 0.6rem 0 0.5rem;
+  text-align: center;
+  color: var(--lok-soft);
+  font-size: 0.98rem;
+}
+life-board .lok-hint.is-stage { color: var(--lok-ink); font-weight: 600; }
+life-board.is-over .lok-hint { visibility: hidden; }
+
+life-board .lok-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 3.6rem);
+  grid-template-areas: ". up ." "left down right";
+  gap: 0.45rem;
+  justify-content: center;
+}
+life-board .lok-pad .lok-btn { padding: 0; }
+life-board .lok-pad [data-dir="up"] { grid-area: up; }
+life-board .lok-pad [data-dir="left"] { grid-area: left; }
+life-board .lok-pad [data-dir="down"] { grid-area: down; }
+life-board .lok-pad [data-dir="right"] { grid-area: right; }
+
+life-board .lok-arc {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: clamp(3px, 1.3vw, 8px);
+  margin-block: 0 0.6rem;
+  padding: 14px 0 0;
+  list-style: none;
+}
+life-board .lok-arc li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--lok-well);
+  color: var(--lok-soft);
+  transform: translateY(calc(var(--lift) * -1px));
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+life-board .lok-arc li::marker { content: none; }
+life-board .lok-arc .lok-icon { width: 62%; height: auto; opacity: 0.35; }
+life-board .lok-arc li.is-on { background: var(--fill); color: var(--ink); }
+life-board .lok-arc li.is-on .lok-icon { opacity: 1; }
+life-board .lok-arc li.is-top { box-shadow: 0 0 0 2px var(--ink); }
+
+life-board .lok-veil {
+  position: absolute;
+  inset: 0 0 auto;
+  min-height: 100%;
+  box-sizing: border-box;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: 18px;
+  text-align: center;
+  background: color-mix(in srgb, var(--theme, #fff) 90%, transparent);
+  backdrop-filter: blur(3px);
+}
+life-board .lok-veil h2 {
+  max-width: 22em;
+  margin: 0;
+  color: var(--lok-ink);
+  font-size: clamp(1.1rem, 4.4vw, 1.45rem);
+  line-height: 1.2;
+}
+life-board .lok-veil p { margin: 0; color: var(--lok-soft); }
+life-board .lok-veil__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--fill);
+  color: var(--ink);
+}
+life-board .lok-veil__icon .lok-icon { width: 62%; height: auto; }
+life-board .lok-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+life-board .lok-share {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+life-board .lok-share a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--lok-line);
+  border-radius: 999px;
+  color: var(--lok-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+life-board .lok-share svg { width: 16px; height: 16px; }
+life-board .lok-more {
+  color: var(--lok-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+life-board .lok-sr,
+life-board .lok-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  life-board { --gap: 7px; }
+  life-board .lok-hint { min-height: 2.7em; }
+  life-board .lok-bar { flex-wrap: nowrap; gap: 0.7rem; }
+  life-board .lok-bar strong { font-size: 1.35rem; }
+  life-board .lok-best strong { font-size: 1rem; }
+  life-board .lok-veil { gap: 0.4rem; padding: 0.7rem; }
+  life-board .lok-veil__icon { width: 42px; height: 42px; border-radius: 11px; }
+  life-board .lok-veil h2 { font-size: 1.05rem; }
+  life-board .lok-veil p { font-size: 0.9rem; }
+  life-board .lok-veil .lok-btn { min-height: 40px; padding: 0.4rem 0.85rem; }
+  life-board .lok-share { gap: 0.25rem; }
+  life-board .lok-share a { gap: 0.25rem; padding: 0.3rem 0.5rem; font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  life-board .lok-tile,
+  life-board .lok-arc li,
+  life-board .lok-btn { transition: none; }
+  life-board .lok-tile.is-new,
+  life-board .lok-tile.is-merged { animation: none; }
+}

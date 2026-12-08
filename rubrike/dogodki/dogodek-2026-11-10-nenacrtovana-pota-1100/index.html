@@ -10,7 +10,7 @@
 <meta name="description" content="Dopoldanska projekcija filma Nenačrtovana pota v torek, 10. novembra 2026, ob 11.00 v dvorani 11 kina Odiseja v Ljubljani.">
 <meta name="author" content="Za življenje!">
 <link rel="canonical" href="https://zazivljenje.com/rubrike/dogodki/dogodek-2026-11-10-nenacrtovana-pota-1100/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.4cb11ac8efb997c56685406684b8d2e2dc17d4f93e5ba59a2410e547bd043b04.css" integrity="sha256-TLEayO&#43;5l8VmhUBmhLjS4twX1Pk&#43;W6WaJBDlR70EOwQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.4c72c0b1e8bf72c2f5017daca4b080a8818e02805809acf0b888b1584493f38e.css" integrity="sha256-THLAsei/csL1AX2spLCAqIGOAoBYCazwuIixWEST844=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://zazivljenje.com/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://zazivljenje.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://zazivljenje.com/favicon-32x32.png">
@@ -161,6 +161,11 @@
                 </a>
             </li>
             <li>
+                <a href="https://zazivljenje.com/igre/" title="Igre">
+                    <span>Igre</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://zazivljenje.com/knjige/" title="Knjige">
                     <span>Knjige</span>
                 </a>
@@ -268,7 +273,23 @@
         ·
         <button type="button" class="footer-consent" id="zz-consent-open">Piškotki</button>
     </p>
-</footer><div id="site-drawer-backdrop" class="site-drawer-backdrop" hidden data-drawer-close></div>
+</footer><script>
+(function () {
+  var map = {
+    "play-word": "/igre/beseda-dneva/",
+    "play-stork": "/igre/storkljina-dostava/",
+    "play-soup": "/igre/juha-crk/",
+    "play-bozicna-posta": "/igre/bozicna-zracna-posta/",
+    "play-sudoku": "/igre/sudoku/",
+    "play-vozicek-hop": "/igre/vozicek-hop/",
+    "play-crossword": "/igre/krizanka/",
+  };
+  var hash = (location.hash || "").replace(/^#/, "");
+  var path = location.pathname.charAt(location.pathname.length - 1) === "/" ? location.pathname : location.pathname + "/";
+  if (hash && map[hash] && map[hash] !== path) location.replace(map[hash]);
+})();
+</script>
+<div id="site-drawer-backdrop" class="site-drawer-backdrop" hidden data-drawer-close></div>
 <aside id="site-drawer" class="site-drawer" hidden role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="site-drawer-title">
   <button class="site-drawer__close" type="button" data-drawer-close aria-label="Zapri">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -277,33 +298,14 @@
 </aside>
 <script src="/js/site-drawer.js?v=langdrawer" defer></script>
 
-<template id="drawer-play-word" data-drawer-size="play">
-  <div class="drawer-panel play-panel" data-play-root="word"></div>
-</template>
-<template id="drawer-play-soup" data-drawer-size="play">
-  <div class="drawer-panel play-panel" data-play-root="soup"></div>
-</template>
-<template id="drawer-play-sudoku" data-drawer-size="play">
-  <div class="drawer-panel play-panel" data-play-root="sudoku"></div>
-</template>
-<template id="drawer-play-crossword" data-drawer-size="play">
-  <div class="drawer-panel play-panel" data-play-root="crossword"></div>
-</template>
-<template id="drawer-play-stork" data-drawer-size="play">
-  <div class="drawer-panel play-panel" data-play-root="stork" data-flight-sheet="/images/games/stork-flight.webp"></div>
-</template>
-<template id="drawer-play-vozicek-hop" data-drawer-size="play">
-  <div class="drawer-panel play-panel">
-    <stroller-run>Pripravljamo igro Voziček hop! …</stroller-run>
-  </div>
-  <script type="module" src="/igre/vozicek-hop/game.mjs"></script>
-</template>
-<template id="drawer-play-bozicna-posta" data-drawer-size="play">
-  <div class="drawer-panel play-panel"><santa-post>Pripravljamo Božičkove sani …</santa-post></div>
-  <script type="module" src="/igre/bozicna-zracna-posta/game.mjs"></script>
-</template>
 <template id="drawer-play-recipe">
   <div class="drawer-panel play-panel" data-play-root="recipe"></div>
+</template>
+<template id="drawer-play-lok-zivljenja" data-drawer-size="play">
+  <div class="drawer-panel">
+    <life-board>Igra se nalaga.</life-board>
+    <script type="module" src="/igre/lok-zivljenja/game.mjs?v=9"></script>
+  </div>
 </template>
 
 <aside id="loss-ticker" class="loss-ticker" aria-label="Ocenjene povprečne vrednosti izgubljenih življenj">
@@ -329,9 +331,17 @@
   <p class="loss-ticker__note">Ocenjene povprečne vrednosti</p>
   <p class="loss-ticker__help">Potrebuješ <a class="loss-ticker__help-link" href="https://povratnatabletka.si/" target="_blank" rel="noopener">pomoč</a>?</p>
   </div>
-</aside><div id="zz-consent" class="zz-consent" hidden role="dialog" aria-labelledby="zz-consent-title" aria-describedby="zz-consent-text">
-  <div class="zz-consent__scroll">
-  <h2 id="zz-consent-title">Piškotki. <span class="zz-consent__aside">Vendar ne tisti za čaj 🍪</span></h2>
+</aside><div id="zz-consent" class="zz-consent" hidden role="dialog" aria-labelledby="zz-consent-title" aria-describedby="zz-consent-lead">
+  <div class="zz-consent__bar">
+    <h2 id="zz-consent-title">Piškotki. <span class="zz-consent__aside">Vendar ne tisti za čaj 🍪</span></h2>
+    <p id="zz-consent-lead" class="zz-consent__lead">Branje deluje tudi brez njih. Nujno shranimo le nastavitev zasebnosti in barvno temo.</p>
+    <div class="zz-consent__actions">
+      <button type="button" class="zz-consent__btn" id="zz-consent-reject">Samo nujni</button>
+      <button type="button" class="zz-consent__btn zz-consent__btn--yes" id="zz-consent-accept">Sprejmi</button>
+    </div>
+    <button type="button" class="zz-consent__text" id="zz-consent-more">Prilagodi</button>
+  </div>
+  <div class="zz-consent__scroll" id="zz-consent-detail" hidden>
   <div id="zz-consent-text">
     <p>Vsebine na strani lahko nemoteno berete tudi brez izbirnih piškotkov. Nujno shranimo zgolj vašo nastavitev zasebnosti in izbrano barvno temo; čez pol leta vas bomo za soglasje vprašali znova.</p>
     <p><strong>Analitika obiska:</strong> Z vašim dovoljenjem spremljamo oglede in klike, da lažje presodimo, kateri prispevki so za bralce najbolj uporabni. Vaše identitete ne zbiramo – v brskalniku se shrani le naključni identifikator obiska, nam pa se zabeleži naslov odprte strani. Meritve obdeluje Black Sheep Meedia. Isto statistiko zbira tudi Google Analytics.</p>
@@ -366,14 +376,9 @@
     <button type="button" class="zz-consent__text" id="zz-consent-save">Shrani izbiro</button>
   </div>
   </div>
-  <div class="zz-consent__actions">
-    <button type="button" class="zz-consent__btn" id="zz-consent-reject">Samo nujni</button>
-    <button type="button" class="zz-consent__btn zz-consent__btn--yes" id="zz-consent-accept">Sprejmi</button>
-  </div>
-  <button type="button" class="zz-consent__text" id="zz-consent-more">Prilagodi</button>
 </div>
 <script
-  src="/js/consent.js?v=3"
+  src="/js/consent.js?v=4"
   defer
   data-tracker="https://test.blacksheepmeedia.com/tracker.js"
   data-endpoint="https://test.blacksheepmeedia.com/v1/collect"
@@ -382,7 +387,6 @@
   data-desk="/js/home-desk.js?v=desk4"
   data-reader="/js/reader-memory.js?v=1"
 ></script>
-
 <script src="/js/card-teaser.js?v=fill3" defer></script>
 <script src="/js/related-tabs.js?v=cross-apps" defer></script>
 <script src="/js/loss-ticker.js?v=edge" defer></script>
@@ -395,8 +399,8 @@
 <script src="/js/a2hs.js" defer></script>
 <script src="/js/sw-register.js" defer></script>
 <script src="/js/catalog.sealed.js" defer></script>
-<script src="/js/catalog-play.js?v=qwertz" defer></script>
-<script src="/js/stork-delivery.js?v=10" defer></script>
+<script src="/js/catalog-play.js?v=page" defer></script>
+<script src="/js/stork-delivery.js?v=page" defer></script>
 
 
 <script>

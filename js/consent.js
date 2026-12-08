@@ -8,6 +8,7 @@
   var measureBox = document.getElementById("zz-consent-measure");
   var memoryBox = document.getElementById("zz-consent-memory");
   var more = document.getElementById("zz-consent-more");
+  var detail = document.getElementById("zz-consent-detail");
   if (!script || !banner || !measureBox || !memoryBox) return;
 
   var loaded = { measure: false, memory: false, desk: false };
@@ -89,11 +90,17 @@
     pickLine();
     measureBox.checked = !!(saved && saved.measure);
     memoryBox.checked = !!(saved && saved.memory);
+    banner.classList.remove("zz-consent--open");
+    if (detail) detail.hidden = true;
+    if (choices) choices.hidden = true;
+    if (more) more.hidden = false;
     banner.hidden = false;
   }
 
   function hide() {
     banner.hidden = true;
+    banner.classList.remove("zz-consent--open");
+    if (detail) detail.hidden = true;
     if (choices) choices.hidden = true;
     if (more) more.hidden = false;
   }
@@ -125,6 +132,8 @@
   });
   if (more && choices) {
     more.addEventListener("click", function () {
+      banner.classList.add("zz-consent--open");
+      if (detail) detail.hidden = false;
       choices.hidden = false;
       more.hidden = true;
       measureBox.focus();

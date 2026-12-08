@@ -15,6 +15,54 @@
     <lastBuildDate>Tue, 12 Oct 2027 20:00:00 +0200</lastBuildDate>
     <atom:link href="https://zazivljenje.com/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Beseda dneva</title>
+      <link>https://zazivljenje.com/igre/beseda-dneva/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zazivljenje.com/igre/beseda-dneva/</guid>
+      <description>Uganite današnjo besedo. Šest poskusov, nova beseda vsak dan.</description>
+    </item>
+    <item>
+      <title>Štorkljina dostava</title>
+      <link>https://zazivljenje.com/igre/storkljina-dostava/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zazivljenje.com/igre/storkljina-dostava/</guid>
+      <description>Pripelji otroka mimo ovir. Pritisni presledek ali tapni, da štorklja zamahne s krili.</description>
+    </item>
+    <item>
+      <title>Juha črk</title>
+      <link>https://zazivljenje.com/igre/juha-crk/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zazivljenje.com/igre/juha-crk/</guid>
+      <description>Poišči skrite besede. Povlecite črke v ravni črti.</description>
+    </item>
+    <item>
+      <title>Božična zračna pošta</title>
+      <link>https://zazivljenje.com/igre/bozicna-zracna-posta/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zazivljenje.com/igre/bozicna-zracna-posta/</guid>
+      <description>Vodi Božičkove sani nad zasneženo vasjo. Ujemi darila, napolni sani in spusti darila v dimnike.</description>
+    </item>
+    <item>
+      <title>Sudoku</title>
+      <link>https://zazivljenje.com/igre/sudoku/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zazivljenje.com/igre/sudoku/</guid>
+      <description>Dnevna mreža. Vsaka vrstica, stolpec in kvadrat 3×3 vsebuje števila 1–9.</description>
+    </item>
+    <item>
+      <title>Voziček hop!</title>
+      <link>https://zazivljenje.com/igre/vozicek-hop/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zazivljenje.com/igre/vozicek-hop/</guid>
+      <description>Z mamo in dojenčkom se podaj na neskončen tek po parku ter preskakuj luže, veje in stožce.</description>
+    </item>
+    <item>
+      <title>Križanka</title>
+      <link>https://zazivljenje.com/igre/krizanka/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zazivljenje.com/igre/krizanka/</guid>
+      <description>Dnevna križanka. Kliknite polje in vpišite črke.</description>
+    </item>
+    <item>
+      <title>Lok življenja</title>
+      <link>https://zazivljenje.com/igre/lok-zivljenja/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zazivljenje.com/igre/lok-zivljenja/</guid>
+      <description>Združuj enake stopnje na mreži 4×4. Iz celice nastane zarodek, iz otroka najstnik, vse do dedka in babice.</description>
+    </item>
+    <item>
       <title>Debatni klub Usidrani</title>
       <link>https://zazivljenje.com/rubrike/dogodki/dogodek-2027-10-12-debatni-klub-usidrani/</link><pubDate>Tue, 12 Oct 2027 20:00:00 +0200</pubDate>
       <guid>https://zazivljenje.com/rubrike/dogodki/dogodek-2027-10-12-debatni-klub-usidrani/</guid>

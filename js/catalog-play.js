@@ -304,13 +304,17 @@
     return byDate[keys[hashIndex(today + "|quiz", keys.length)]];
   }
 
+  var headingInDrawer = true;
+
   function panelHead(kicker, title, note) {
+    var tag = headingInDrawer ? "h2" : "h1";
+    var idAttr = headingInDrawer ? ' id="site-drawer-title"' : "";
     return (
       '<header class="play-head"><p class="home-kicker">' +
       esc(kicker) +
-      "</p><h2 id=\"site-drawer-title\">" +
+      "</p><" + tag + idAttr + ">" +
       esc(title) +
-      "</h2>" +
+      "</" + tag + ">" +
       (note ? '<p class="play-head__note">' + esc(note) + "</p>" : "") +
       "</header>"
     );
@@ -966,18 +970,22 @@
     recipe: mountRecipe
   };
 
+  function runMount(root, trigger) {
+    if (!root || !catalog) return;
+    var kind = root.getAttribute("data-play-root");
+    var fn = mounts[kind];
+    if (!fn) return;
+    headingInDrawer = !!(root.closest && root.closest("#site-drawer"));
+    fn(root, catalog, trigger);
+  }
+
   function onOpen(ev) {
     if (cleanup) {
       cleanup();
       cleanup = null;
     }
     var mount = ev.detail && ev.detail.mount;
-    var root = mount && mount.querySelector("[data-play-root]");
-    if (!root || !catalog) return;
-    var kind = root.getAttribute("data-play-root");
-    var fn = mounts[kind];
-    if (!fn) return;
-    fn(root, catalog, ev.detail.trigger);
+    runMount(mount && mount.querySelector("[data-play-root]"), ev.detail.trigger);
   }
 
   function onClose() {
@@ -994,6 +1002,9 @@
       window.setInterval(function () {
         showRecipes(data);
       }, 30000);
+      document.querySelectorAll("main [data-play-root]").forEach(function (root) {
+        runMount(root, null);
+      });
       document.addEventListener("site-drawer:open", onOpen);
       document.addEventListener("site-drawer:close", onClose);
     })

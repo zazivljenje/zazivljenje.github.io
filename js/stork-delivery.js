@@ -645,5 +645,6 @@
   });
 
   var openRoot = document.querySelector("#site-drawer [data-play-root='stork']");
+  if (!openRoot) openRoot = document.querySelector("main [data-play-root='stork']");
   if (openRoot) stop = start(openRoot);
 })();

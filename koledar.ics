@@ -25,7 +25,7 @@ END:VTIMEZONE
 
 BEGIN:VEVENT
 UID:dogodek-2026-11-e-priprava@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20270301
 SUMMARY:E-priprava na zakon
@@ -45,29 +45,8 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
-UID:debatni-klub-usidrani@zazivljenje.com
-DTSTAMP:20261208T142008Z
-DTSTART;TZID=Europe/Ljubljana:20261013T200000
-DTEND;TZID=Europe/Ljubljana:20261013T220000
-RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20271012T200000Z
-SUMMARY:Debatni klub Usidrani
-DESCRIPTION:Debatni klub Usidrani se od torka\, 13. oktobra 2026\, srečuje vsak torek ob 20.00 v središču Ljubljane. Natančen kraj udeleženci prejmejo ob prijavi. Vodi ga Peter Merše\, novinar in politični komentator. Vabljeni so predvsem študenti in mladi v poklicih. Enkratni prispevek za sezono 2026–27 je 5 evrov. Srečanje se začne z argumentom\, logičnimi napakami in retoriko\, nato sledi debata v obliki pro et contra in kratek razmislek. Teme so življenje\, zakonska zveza in družina\, spol\, starševske pravice ter svoboda govora in vere. Prijavnica: https://docs.google.com/forms/d/e/1FAIpQLScJuB4h0XJu42L6el4GrA6fpkKs99shstHRrIS-qrVey4Sg6A/viewform https://usidrani.si/prihaja-debatni-klub-usidrani/
-
-LOCATION:Center Ljubljane
-
-
-URL:https://usidrani.si/prihaja-debatni-klub-usidrani/
-
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Debatni klub Usidrani
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-
-BEGIN:VEVENT
 UID:mali-pohod-kurescek@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART;TZID=Europe/Ljubljana:20261008T170000
 DTEND;TZID=Europe/Ljubljana:20261008T190000
 RRULE:FREQ=MONTHLY;BYDAY=2TH
@@ -89,7 +68,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2026-12-logodrama@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART:20261211T150000Z
 DTEND:20261212T163000Z
 SUMMARY:Logodrama
@@ -110,7 +89,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2026-12-13-marijina-sola-ptujska-gora@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART:20261213T150000Z
 DTEND:20261213T180000Z
 SUMMARY:Marijina šola življenja: zaključno srečanje na Ptujski Gori
@@ -129,8 +108,29 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
+UID:debatni-klub-usidrani@zazivljenje.com
+DTSTAMP:20261208T224714Z
+DTSTART;TZID=Europe/Ljubljana:20261013T200000
+DTEND;TZID=Europe/Ljubljana:20261013T220000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20271012T200000Z
+SUMMARY:Debatni klub Usidrani
+DESCRIPTION:Debatni klub Usidrani se od torka\, 13. oktobra 2026\, srečuje vsak torek ob 20.00 v središču Ljubljane. Natančen kraj udeleženci prejmejo ob prijavi. Vodi ga Peter Merše\, novinar in politični komentator. Vabljeni so predvsem študenti in mladi v poklicih. Enkratni prispevek za sezono 2026–27 je 5 evrov. Srečanje se začne z argumentom\, logičnimi napakami in retoriko\, nato sledi debata v obliki pro et contra in kratek razmislek. Teme so življenje\, zakonska zveza in družina\, spol\, starševske pravice ter svoboda govora in vere. Prijavnica: https://docs.google.com/forms/d/e/1FAIpQLScJuB4h0XJu42L6el4GrA6fpkKs99shstHRrIS-qrVey4Sg6A/viewform https://usidrani.si/prihaja-debatni-klub-usidrani/
+
+LOCATION:Center Ljubljane
+
+
+URL:https://usidrani.si/prihaja-debatni-klub-usidrani/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Debatni klub Usidrani
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
 UID:dogodek-2026-12-19-spominska-masa-ljubljana@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART:20261219T090000Z
 DTEND:20261219T100000Z
 SUMMARY:Spominska sv. maša za ozdravljenje po izgubi otroka (Ljubljana)
@@ -150,7 +150,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-19-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART:20270119T163000Z
 DTEND:20270119T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -170,7 +170,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-21-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART:20270121T163000Z
 DTEND:20270121T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -190,7 +190,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-logoterapija-mladostniki-ii@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART:20270129T150000Z
 DTEND:20270130T153000Z
 SUMMARY:Logoterapija in delo z mladostniki II
@@ -211,7 +211,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-05-omame-zasvojenosti-logoterapija@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART:20270521T140000Z
 DTEND:20270522T143000Z
 SUMMARY:Omame in zasvojenosti kot izziv za terapevtsko in preventivno delo
@@ -232,7 +232,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-06-partnerska-terapija-logoterapija@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART:20270604T140000Z
 DTEND:20270605T143000Z
 SUMMARY:Partnerska terapija skozi oči logoterapije
@@ -253,7 +253,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-07-uvod-v-logoterapijo@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART:20270702T140000Z
 DTEND:20270703T133000Z
 SUMMARY:Uvod v logoterapijo
@@ -274,7 +274,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-09-uvod-v-logoterapijo@zazivljenje.com
-DTSTAMP:20261208T142008Z
+DTSTAMP:20261208T224714Z
 DTSTART:20270910T140000Z
 DTEND:20270911T133000Z
 SUMMARY:Uvod v logoterapijo
