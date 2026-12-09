@@ -17,11 +17,11 @@ function shuffle(items, random) {
 }
 
 export function makeShelfOrder(cards, random = Math.random) {
-  const puzzles = shuffle(cards.filter(c => c.dataset.gameKind === "puzzle"), random);
-  const arcade = shuffle(cards.filter(c => c.dataset.gameKind === "arcade"), random);
+  const daily = shuffle(cards.filter(c => c.dataset.shelf === "daily"), random);
+  const rest = shuffle(cards.filter(c => c.dataset.shelf !== "daily"), random);
   return inSeason => {
-    const available = arcade.filter(c => inSeason || !c.hasAttribute("data-christmas"));
-    const [more, fewer] = puzzles.length >= available.length ? [puzzles, available] : [available, puzzles];
+    const available = rest.filter(c => inSeason || !c.hasAttribute("data-christmas"));
+    const [more, fewer] = daily.length >= available.length ? [daily, available] : [available, daily];
     const order = more.slice();
     const total = more.length + fewer.length;
     fewer.forEach((card, i) => order.splice(Math.floor((i + .5) * total / fewer.length), 0, card));
