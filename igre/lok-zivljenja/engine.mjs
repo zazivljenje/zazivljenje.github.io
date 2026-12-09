@@ -1,4 +1,4 @@
-import { cellSpawn, pointsFor } from "../_shared/zivljenjske-faze.mjs";
+import { cellSpawn, pointsFor } from "../shared/zivljenjske-faze.mjs";
 
 const LINES = {
   left: [0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => r * 4 + c)),

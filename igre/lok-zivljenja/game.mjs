@@ -4,7 +4,7 @@ const [
   { canMove, createGame, highestStage, move },
   { icon },
 ] = await Promise.all([
-  import(`../_shared/zivljenjske-faze.mjs${version}`),
+  import(`../shared/zivljenjske-faze.mjs${version}`),
   import(`./engine.mjs${version}`),
   import(`./ikone.mjs${version}`),
 ]);

@@ -2,7 +2,41 @@
   var listings = document.querySelectorAll("[data-catalog]");
   if (!listings.length) return;
 
-  listings.forEach(initListing);
+  listings.forEach(function (root) {
+    var payload = root.querySelector("[data-catalog-json]");
+    var src = payload && payload.getAttribute("data-src");
+    if (!src) {
+      initListing(root);
+      return;
+    }
+    whenNear(root, function () {
+      fetch(src)
+        .then(function (res) {
+          if (!res.ok) throw new Error("catalog " + res.status);
+          return res.text();
+        })
+        .then(function (text) {
+          payload.textContent = text;
+          initListing(root);
+        })
+        .catch(function () {
+          root.setAttribute("data-catalog", "ready");
+        });
+    });
+  });
+
+  function whenNear(node, run) {
+    if (!("IntersectionObserver" in window)) {
+      run();
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      io.disconnect();
+      run();
+    }, { rootMargin: "800px 0px" });
+    io.observe(node);
+  }
 
   function initListing(root) {
     var grid = root.querySelector("[data-catalog-grid]");

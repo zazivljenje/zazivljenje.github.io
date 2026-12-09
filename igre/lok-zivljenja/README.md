@@ -4,7 +4,7 @@ A 4×4 merge puzzle. Two tiles of the same stage slide together and become the n
 
 ## Edit the words
 
-Stage names, the sentence shown when a stage is reached for the first time, tile colours, and the related-article link live in `static/igre/_shared/zivljenjske-faze.mjs`.
+Stage names, the sentence shown when a stage is reached for the first time, tile colours, and the related-article link live in `static/igre/shared/zivljenjske-faze.mjs`. Keep folder names free of a leading underscore: GitHub Pages drops those paths.
 
 The stage icons are small line drawings in `ikone.mjs`, one per stage, on a 24×24 grid.
 

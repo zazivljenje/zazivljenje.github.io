@@ -86,6 +86,50 @@
     }
   });
 
-  document.addEventListener("site-drawer:open", refreshAll);
+  var fetched = {};
+
+  function fetchRelated(src) {
+    if (!fetched[src]) {
+      fetched[src] = fetch(src, { credentials: "same-origin" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("related " + res.status);
+          return res.text();
+        })
+        .then(function (html) {
+          return new DOMParser().parseFromString(html, "text/html").querySelector("aside.related-news");
+        });
+      fetched[src].catch(function () {
+        delete fetched[src];
+      });
+    }
+    return fetched[src];
+  }
+
+  function linkDrawers(root) {
+    root.querySelectorAll(".home-card--related a[href]").forEach(function (link) {
+      var parts = new URL(link.href, location.href).pathname.split("/").filter(Boolean);
+      var slug = parts[parts.length - 1];
+      if (slug && document.getElementById("drawer-" + slug)) link.setAttribute("data-drawer", slug);
+    });
+  }
+
+  function loadRelated(slot) {
+    fetchRelated(slot.getAttribute("data-related-src"))
+      .then(function (aside) {
+        if (!aside || !slot.isConnected) return;
+        var fresh = document.importNode(aside, true);
+        linkDrawers(fresh);
+        slot.replaceWith(fresh);
+        refreshCross(fresh);
+      })
+      .catch(function () {});
+  }
+
+  document.addEventListener("site-drawer:open", function (event) {
+    var mount = event.detail && event.detail.mount;
+    if (mount) mount.querySelectorAll("[data-related-src]").forEach(loadRelated);
+    refreshAll();
+  });
+  document.querySelectorAll("#site-drawer [data-related-src]").forEach(loadRelated);
   refreshAll();
 })();

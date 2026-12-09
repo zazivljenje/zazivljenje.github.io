@@ -2,6 +2,8 @@
   var TZ = "Europe/Ljubljana";
   var catalog = null;
   var cleanup = null;
+  var SEAL_SRC = document.currentScript ? document.currentScript.getAttribute("data-seal") || "" : "";
+  var sealLoad = null;
   var COURSE_SL = {
     soup: "Juha",
     side: "Priloga",
@@ -84,8 +86,26 @@
     return out;
   }
 
+  function loadSeal() {
+    if (window.__ZZ_SEAL || !SEAL_SRC) return Promise.resolve();
+    if (!sealLoad) {
+      sealLoad = new Promise(function (resolve, reject) {
+        var el = document.createElement("script");
+        el.src = SEAL_SRC;
+        el.onload = resolve;
+        el.onerror = function () {
+          sealLoad = null;
+          reject(new Error("seal"));
+        };
+        document.head.appendChild(el);
+      });
+    }
+    return sealLoad;
+  }
+
   async function loadCatalog() {
     if (catalog) return catalog;
+    await loadSeal();
     var seal = window.__ZZ_SEAL;
     if (!seal || !seal.b || !seal.k) return null;
     var xored = xorBytes(b64ToBytes(seal.b), seal.k);
@@ -979,13 +999,22 @@
     fn(root, catalog, trigger);
   }
 
+  function mountWhenReady(root, trigger) {
+    if (!root) return;
+    loadCatalog()
+      .then(function () {
+        if (root.isConnected) runMount(root, trigger);
+      })
+      .catch(function () {});
+  }
+
   function onOpen(ev) {
     if (cleanup) {
       cleanup();
       cleanup = null;
     }
     var mount = ev.detail && ev.detail.mount;
-    runMount(mount && mount.querySelector("[data-play-root]"), ev.detail.trigger);
+    mountWhenReady(mount && mount.querySelector("[data-play-root]"), ev.detail.trigger);
   }
 
   function onClose() {
@@ -995,6 +1024,15 @@
     }
   }
 
+  document.addEventListener("site-drawer:open", onOpen);
+  document.addEventListener("site-drawer:close", onClose);
+  mountWhenReady(document.querySelector("#site-drawer [data-play-root]"), null);
+
+  var pageRoots = document.querySelectorAll("main [data-play-root]");
+  if (!RECIPES_ENABLED && !pageRoots.length) {
+    showRecipes(null);
+    return;
+  }
   loadCatalog()
     .then(function (data) {
       if (!data) return;
@@ -1002,11 +1040,9 @@
       window.setInterval(function () {
         showRecipes(data);
       }, 30000);
-      document.querySelectorAll("main [data-play-root]").forEach(function (root) {
+      pageRoots.forEach(function (root) {
         runMount(root, null);
       });
-      document.addEventListener("site-drawer:open", onOpen);
-      document.addEventListener("site-drawer:close", onClose);
     })
     .catch(function () {});
 })();

@@ -69,7 +69,23 @@
     if (loaded.desk) return;
     loaded.desk = true;
     var src = script.getAttribute("data-desk");
-    if (src) addScript(src);
+    if (!src) return;
+    var node = document.getElementById("home-desk");
+    var data = node && node.getAttribute("data-src");
+    if (!data) {
+      addScript(src);
+      return;
+    }
+    fetch(data)
+      .then(function (res) {
+        if (!res.ok) throw new Error("desk " + res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        node.textContent = text;
+        addScript(src);
+      })
+      .catch(function () {});
   }
 
   function loadMemory() {
