@@ -135,6 +135,13 @@
                         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
                     </svg>
                 </button>
+                <script>
+                    (function () {
+                        var platform = navigator.userAgentData && navigator.userAgentData.platform;
+                        var mac = platform === "macOS" || (/Macintosh/.test(navigator.userAgent || "") && navigator.maxTouchPoints < 2);
+                        if (mac) document.getElementById("theme-toggle").title = "(Ctrl + Option + T)";
+                    })();
+                </script>
             </div>
             <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Odpri meni">
                 <svg class="menu-toggle__icon menu-toggle__icon--open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
