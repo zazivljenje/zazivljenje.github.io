@@ -25,7 +25,7 @@ END:VTIMEZONE
 
 BEGIN:VEVENT
 UID:dogodek-2026-11-e-priprava@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20270301
 SUMMARY:E-priprava na zakon
@@ -45,29 +45,8 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
-UID:dogodek-2026-12-logodrama@zazivljenje.com
-DTSTAMP:20261211T071556Z
-DTSTART:20261211T150000Z
-DTEND:20261212T163000Z
-SUMMARY:Logodrama
-DESCRIPTION:Na intenzivnem dvodnevnem seminarju bomo združili spoznanja logoterapije Viktorja Frankla z izkustvenim učenjem klasične psihodrame po Jakobu Levy Morenu. Udeleženci boste imeli priložnost poglobiti razumevanje smisla kot osrednje človeške motivacije ter raziskati svoje notranje vire v soočanju z izzivi vsakdanjega življenja. Logoterapija in psihodrama imata skupni cilj — pomoč človeku\, da bolje razume samega sebe\, svoje odnose in svoje življenjske možnosti za smiselno odločanje. Med sabo se dopolnjujeta. Logoterapija z logoteorijo ima močno filozofsko in etično podlago: usmerja pozornost na vprašanje smisla\, na odgovornost do lastnega življenja in na prepoznavanje vrednot\, ki človeku dajejo notranjo privlačno motivacijo. Logoterapevtski pogovor je torej usmerjen v razumevanje\, ozaveščanje in smiselno odločanje. Psihodrama omogoča\, da se logoterapevtska spoznanja izrazijo v dejanjih. Pri njej človek v varnem okolju skupine raziskuje svoje notranje konflikte z uporabo igre vlog\, postavitvijo prizorov in simbolnim delom\, pri tem pa preizkuša nove možnosti vedenja in doživlja spremembo na izkustveni ravni. Medtem ko logoterapija pomaga raziskati\, kaj je bistveno in smiselno\, psihodrama ponudi prostor\, da to človek doživi\, preizkusi in ponotranji. Tako se kognitivni uvid poveže z emocionalno in telesno izkušnjo\, kar povečuje moč spremembe. Vsebina seminarja dan\, petek\, 16.00–21.00: Psihodrama v luči logoterapije. dan\, sobota\, 9.00–17.30: Prikaz prepleta logoterapevtskega pogovora in določenih psihodramskih tehnik skozi varno in kreativno izraženje v skupini. Seminar vodi mag. Ksenija Ramovš\, psihoterapevtka z dolgoletno izkušnjo družinskega zdravljenja zasvojenosti\, omam in drugih stisk z uporabo logoterapije in psihodrame. Seminar organizira Inštitut Antona Trstenjaka v sodelovanju z Inštitutom za logoterapijo\, kjer se ta seminar šteje kot izbirni modul pri logoterapevtski specializaciji. Vrednotenje: seminar obsega 64 študijskih ur — 16 ur predavanj\, vaj in osebnih konzultacij ob seminarski nalogi ter osebnih vprašanjih ob učni snovi in 48 ur osebnega dela s študijskim gradivom in izdelavo seminarske naloge ter pripravo na izpit iz učne snovi na seminarju (2 ECTS). Cena: 287 EUR\; možni popusti navedeni spodaj. Plača se po potrjeni prijavi. Popusti (razen za uvodni seminar): Člani društva Logos: 20 % Prostovoljci Slovenske mreže za kakovostno staranje: 50 % Koordinatorji Slovenske mreže starosti prijaznih mest in občin: 50 % Študentje s statusom študenta: 40 % Naročniki revije Kakovostna starost: 10 % Naročniki treh ali več seminarjev v akademskem letu: 20 % Popusti se med seboj ne seštevajo in se obračunajo ob plačilu oziroma se v primeru naročila treh ali več seminarjev obračunajo pri plačilu zadnjega seminarja. Inštitut za logoterapijo organizira seminarje v sodelovanju z Inštitutom Antona Trstenjaka in Inštitutom Stopinje. Za dodatna pojasnila smo vam na voljo na info@iat.si ali na telefonsko številko 01 433 93 01. Lokacija: Resljevi 11\, v Ljubljani. Število mest je omejeno. Prijave do zapolnitve prostih mest najkasneje do 3 tedne pred izvedbo seminarja\, nakar prijavljeni prejme po pošti učno gradivo in navodila za kratko seminarsko nalogo. Prijava: prijavnica · info@iat.si · 01 433 93 01 https://forms.gle/eAuf9xkGZZ4VbdJt7
-
-LOCATION:Resljeva cesta 11\, 1000 Ljubljana
-
-GEO:46.0543108;14.5105528
-
-URL:https://forms.gle/eAuf9xkGZZ4VbdJt7
-
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Logodrama
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-
-BEGIN:VEVENT
 UID:dogodek-2026-12-13-marijina-sola-ptujska-gora@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART:20261213T150000Z
 DTEND:20261213T180000Z
 SUMMARY:Marijina šola življenja: zaključno srečanje na Ptujski Gori
@@ -87,7 +66,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:debatni-klub-usidrani@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART;TZID=Europe/Ljubljana:20261013T200000
 DTEND;TZID=Europe/Ljubljana:20261013T220000
 RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20271012T200000Z
@@ -108,7 +87,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2026-12-19-spominska-masa-ljubljana@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART:20261219T090000Z
 DTEND:20261219T100000Z
 SUMMARY:Spominska sv. maša za ozdravljenje po izgubi otroka (Ljubljana)
@@ -128,7 +107,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:mali-pohod-kurescek@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART;TZID=Europe/Ljubljana:20261008T170000
 DTEND;TZID=Europe/Ljubljana:20261008T190000
 RRULE:FREQ=MONTHLY;BYDAY=2TH
@@ -150,7 +129,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-19-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART:20270119T163000Z
 DTEND:20270119T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -170,7 +149,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-21-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART:20270121T163000Z
 DTEND:20270121T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -190,7 +169,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-logoterapija-mladostniki-ii@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART:20270129T150000Z
 DTEND:20270130T153000Z
 SUMMARY:Logoterapija in delo z mladostniki II
@@ -211,7 +190,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-05-omame-zasvojenosti-logoterapija@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART:20270521T140000Z
 DTEND:20270522T143000Z
 SUMMARY:Omame in zasvojenosti kot izziv za terapevtsko in preventivno delo
@@ -232,7 +211,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-06-partnerska-terapija-logoterapija@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART:20270604T140000Z
 DTEND:20270605T143000Z
 SUMMARY:Partnerska terapija skozi oči logoterapije
@@ -253,7 +232,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-07-uvod-v-logoterapijo@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART:20270702T140000Z
 DTEND:20270703T133000Z
 SUMMARY:Uvod v logoterapijo
@@ -274,7 +253,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-09-uvod-v-logoterapijo@zazivljenje.com
-DTSTAMP:20261211T071556Z
+DTSTAMP:20261213T080827Z
 DTSTART:20270910T140000Z
 DTEND:20270911T133000Z
 SUMMARY:Uvod v logoterapijo

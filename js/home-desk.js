@@ -93,6 +93,11 @@
       shown += 1;
     });
     host.hidden = shown === 0;
+    host.setAttribute("data-count", String(shown));
+    if (shown === 1) {
+      var only = cards.firstElementChild;
+      if (only) only.classList.replace("home-card--tile", "home-card--row");
+    }
   }
 
   function tile(item) {
