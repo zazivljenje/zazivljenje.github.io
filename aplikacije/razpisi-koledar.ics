@@ -8,7 +8,7 @@ X-WR-CALDESC:Odprti razpisi z roki in opomniki (3 dni prej). Koledar se posodobi
 X-WR-TIMEZONE:Europe/Ljubljana
 BEGIN:VEVENT
 UID:pomoci-jssmol-oskrbovana-6-deadline@zazivljenje.com
-DTSTAMP:20261213T080827Z
+DTSTAMP:20261213T103915Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Rok: Ljubljana — oskrbovana najemna stanovanja (6. odprti razpis)
@@ -22,11 +22,57 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pomoci-jssmol-oskrbovana-6-reminder@zazivljenje.com
-DTSTAMP:20261213T080827Z
+DTSTAMP:20261213T103915Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Opomnik (3 dni): Ljubljana — oskrbovana najemna stanovanja (6. odprti razpis)
 DESCRIPTION:JSS MOL tekoče oddaja oskrbovana stanovanja v najem osebam od 65. leta (Trnovo\, Murgle\, Šiška in kasneje sproščena stanovanja). Najem za nedoločen čas po neprofitni najemnini. Oddajte vlogo na obrazcu JSS MOL (spletna stran ali recepcija\, Zarnikova ulica 3). https://www.jssmol.si/javne-objave/razpisi/6-odprti-javni-razpis-za-dodelitev-namenskih-najemnih-oskrbovanih-stanovanj-v-najem
 URL:https://www.jssmol.si/javne-objave/razpisi/6-odprti-javni-razpis-za-dodelitev-namenskih-najemnih-oskrbovanih-stanovanj-v-najem
+END:VEVENT
+BEGIN:VEVENT
+UID:pomoci-ribnica-najem-mlade-druzine-2026-12-deadline@zazivljenje.com
+DTSTAMP:20261213T103915Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Rok: Ribnica — najemna stanovanja za mlade družine
+DESCRIPTION:4. javni razpis Občine Ribnica za namenska najemna stanovanja mladim družinam\, starim 18–34 let. Vloga s prilogami priporočeno na Občina Ribnica\, Gorenjska cesta 3\, 1310 Ribnica\, ali skenirano na obcina@ribnica.si\, pripis »Namenska stanovanja mladi«. Info: jana.bencan@ribnica.si\, 01 837 20 31. https://www.ribnica.si/razpis/1425411
+URL:https://www.ribnica.si/razpis/1425411
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Opomnik: rok razpisa čez 3 dni — Ribnica — najemna stanovanja za mlade družine
+TRIGGER:-P3D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pomoci-ribnica-najem-mlade-druzine-2026-12-reminder@zazivljenje.com
+DTSTAMP:20261213T103915Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Opomnik (3 dni): Ribnica — najemna stanovanja za mlade družine
+DESCRIPTION:4. javni razpis Občine Ribnica za namenska najemna stanovanja mladim družinam\, starim 18–34 let. Vloga s prilogami priporočeno na Občina Ribnica\, Gorenjska cesta 3\, 1310 Ribnica\, ali skenirano na obcina@ribnica.si\, pripis »Namenska stanovanja mladi«. Info: jana.bencan@ribnica.si\, 01 837 20 31. https://www.ribnica.si/razpis/1425411
+URL:https://www.ribnica.si/razpis/1425411
+END:VEVENT
+BEGIN:VEVENT
+UID:pomoci-lendava-javni-najem-2026-12-deadline@zazivljenje.com
+DTSTAMP:20261213T103915Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Rok: Lendava — 4 javna najemna stanovanja
+DESCRIPTION:Občina Lendava oddaja štiri neopremljena javna najemna stanovanja za nedoločen čas po neprofitni najemnini. Dve stanovanji sta na listi A\, dve na listi B. Mlade družine so med prednostnimi prosilci. Vloga z obrazci\, objavljenimi na lendava.si (zadeva 430-0017/2026). Info Snježana Babić\, snjezana.babic@lendava.si\, 02 577 25 00. https://www.lendava.si/razpis/1435047
+URL:https://www.lendava.si/razpis/1435047
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Opomnik: rok razpisa čez 3 dni — Lendava — 4 javna najemna stanovanja
+TRIGGER:-P3D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pomoci-lendava-javni-najem-2026-12-reminder@zazivljenje.com
+DTSTAMP:20261213T103915Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Opomnik (3 dni): Lendava — 4 javna najemna stanovanja
+DESCRIPTION:Občina Lendava oddaja štiri neopremljena javna najemna stanovanja za nedoločen čas po neprofitni najemnini. Dve stanovanji sta na listi A\, dve na listi B. Mlade družine so med prednostnimi prosilci. Vloga z obrazci\, objavljenimi na lendava.si (zadeva 430-0017/2026). Info Snježana Babić\, snjezana.babic@lendava.si\, 02 577 25 00. https://www.lendava.si/razpis/1435047
+URL:https://www.lendava.si/razpis/1435047
 END:VEVENT
 END:VCALENDAR
