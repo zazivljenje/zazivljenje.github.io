@@ -10,7 +10,7 @@
 <meta name="description" content="Filmi z vrednotami za razvedrilo in sproščen pogovor">
 <meta name="author" content="Za življenje!">
 <link rel="canonical" href="https://zazivljenje.com/rubrike/pogovor-ob-filmu/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.70837bf5dfc553ff9b51cabc35cc3f5d572e26941c9acbf35595d1cb51a6e8b5.css" integrity="sha256-cIN79d/FU/&#43;bUcq8Ncw/XVcuJpQcmsvzVZXRy1Gm6LU=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0c2480b28a3018845a6742290731f25e1556a9649e24c1f60dcd2925077ac7e7.css" integrity="sha256-DCSAsoowGIRaZ0IpBzHyXhVWqWSeJMH2Dc0pJQd6x&#43;c=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://zazivljenje.com/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://zazivljenje.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://zazivljenje.com/favicon-32x32.png">
@@ -204,31 +204,69 @@
 <main class="main"><div class="section-listing section-listing--films">
   <section class="home-band">
     <div class="home-inner"><header class="section-listing__header">
-  <h1>Filmi z vrednotami za razvedrilo in sproščen pogovor</h1>
+  <h1>Filmi</h1>
+  <p>Filmi z vrednotami za razvedrilo in sproščen pogovor</p>
 </header>
-<div id="film-browse" class="ml-browse" data-film-browse>
-        <label class="ml-search">
-          <span class="visually-hidden">Iskanje</span>
-          <span class="ml-search__icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="7"/>
-              <path d="M20 20l-3.5-3.5"/>
-            </svg>
-          </span>
-          <input type="search" data-film-q placeholder="Išči po naslovu ali režiserju…" autocomplete="off">
-        </label>
-
-        <details class="ml-filters-panel" data-film-filters-panel>
-          <summary class="ml-filters-panel__summary">
-            <span>Filtri</span>
-            <span class="ml-filters-panel__meta" data-film-filter-count hidden></span>
-            <span class="ml-filters-panel__chev" aria-hidden="true"></span>
-          </summary>
+<div id="film-browse" class="ml-browse" data-film-browse><div class="ml-search">
+  <label class="ml-search__label">
+    <span class="visually-hidden">Iskanje</span>
+    <span class="ml-search__icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M20 20l-3.5-3.5"/>
+      </svg>
+    </span>
+    <input type="search" data-film-q placeholder="Išči po naslovu ali režiserju…" autocomplete="off">
+  </label>
+  <div class="ml-search__actions">
+    <button type="button" class="ml-search__btn ml-search__mic" data-voice-search hidden aria-pressed="false" aria-label="Glasovno iskanje">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="3" width="6" height="11" rx="3"/>
+        <path d="M5 11a7 7 0 0 0 14 0"/>
+        <path d="M12 18v3"/>
+        <path d="M8 21h8"/>
+      </svg>
+    </button>
+    <button type="button" class="ml-search__btn ml-search__filter" data-filters-toggle aria-expanded="false" aria-controls="film-filters-panel" aria-label="Filtri">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 6h16"/>
+        <path d="M4 12h16"/>
+        <path d="M4 18h16"/>
+        <circle cx="8" cy="6" r="1.6" fill="currentColor" stroke="none"/>
+        <circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+        <circle cx="10" cy="18" r="1.6" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="ml-search__badge" data-film-filter-count hidden></span>
+    </button>
+  </div>
+</div>
+<details class="ml-filters-panel" id="film-filters-panel" data-film-filters-panel>
+          <summary hidden>Filtri</summary>
           <div class="ml-filters">
-            <fieldset class="ml-filter-group ml-filter-group--cats">
-              <legend>Tema</legend>
-              <div class="ml-filter-group__list ml-filter-group__list--alpha" data-film-issues></div>
-            </fieldset>
+            <div class="film-filter-deck" data-film-deck>
+              <div class="film-filter-deck__nav" role="tablist" aria-label="Sklop filtrov">
+                <button type="button" role="tab" id="film-filter-tab-tema" aria-selected="true" aria-controls="film-filter-slide-tema" data-film-deck-go="0">Tema</button>
+                <button type="button" role="tab" id="film-filter-tab-zvrst" aria-selected="false" aria-controls="film-filter-slide-zvrst" data-film-deck-go="1">Zvrst</button>
+              </div>
+              <div class="film-filter-deck__track" data-film-deck-track tabindex="0" aria-label="Podrsaj za naslednji sklop filtrov">
+                <div class="film-filter-deck__slide" id="film-filter-slide-tema" data-film-slide role="tabpanel" aria-labelledby="film-filter-tab-tema">
+                  <fieldset class="ml-filter-group ml-filter-group--cats">
+                    <legend>Tema</legend>
+                    <div class="ml-filter-group__list ml-filter-group__list--alpha" data-film-issues></div>
+                  </fieldset>
+                </div>
+                <div class="film-filter-deck__slide" id="film-filter-slide-zvrst" data-film-slide role="tabpanel" aria-labelledby="film-filter-tab-zvrst">
+                  <fieldset class="ml-filter-group">
+                    <legend>Zvrst</legend>
+                    <div class="ml-filter-group__list ml-filter-group__list--alpha" data-film-genres></div>
+                  </fieldset>
+                  <fieldset class="ml-filter-group">
+                    <legend>Tarčna publika</legend>
+                    <div class="ml-filter-group__list ml-filter-group__list--row" data-film-audience></div>
+                  </fieldset>
+                </div>
+              </div>
+            </div>
           </div>
         </details>
 
@@ -236,180 +274,180 @@
           <p class="ml-count" data-film-count></p>
         </div>
 
-        <div class="home-posters section-listing__posters" data-film-shuffle><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-12-moneyball/" data-drawer="film-2026-12-moneyball" data-film-issues="poklicanost|pravičnost|očetovstvo|vrednost-zivljenja|upanje" data-film-search="Moneyball Bennett Miller" data-film-year="2011"><span class="home-poster__media"><img src="/images/films/moneyball_hu_bf5a0fa5a73a58aa.webp" srcset="/images/films/moneyball_hu_6a6f9fe1774dacca.webp 300w, /images/films/moneyball_hu_bf5a0fa5a73a58aa.webp 480w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Moneyball" loading="lazy"><span class="home-card__play" aria-hidden="true">
+        <div class="home-posters section-listing__posters" data-film-shuffle><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-12-moneyball/" data-drawer="film-2026-12-moneyball" data-film-issues="poklicanost|pravičnost|očetovstvo|vrednost-zivljenja|upanje" data-film-genres="biography|drama|sport" data-film-mpaa="PG-13" data-film-search="Moneyball Bennett Miller" data-film-year="2011"><span class="home-poster__media"><img src="/images/films/moneyball_hu_bf5a0fa5a73a58aa.webp" srcset="/images/films/moneyball_hu_6a6f9fe1774dacca.webp 300w, /images/films/moneyball_hu_bf5a0fa5a73a58aa.webp 480w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Moneyball" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Moneyball</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-12-pursuit-of-happyness/" data-drawer="film-2026-12-pursuit-of-happyness" data-film-issues="očetovstvo|poklicanost|trpljenje|vrednost-zivljenja|družina|upanje" data-film-search="The Pursuit of Happyness Gabriele Muccino" data-film-year="2006"><span class="home-poster__media"><img src="/images/films/pursuit-of-happyness_hu_454a48bcfa9c5ddf.webp" srcset="/images/films/pursuit-of-happyness_hu_5644d2e400b8dad4.webp 300w, /images/films/pursuit-of-happyness_hu_454a48bcfa9c5ddf.webp 480w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="The Pursuit of Happyness" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-12-pursuit-of-happyness/" data-drawer="film-2026-12-pursuit-of-happyness" data-film-issues="očetovstvo|poklicanost|trpljenje|vrednost-zivljenja|družina|upanje" data-film-genres="biography|drama" data-film-mpaa="PG-13" data-film-search="The Pursuit of Happyness Gabriele Muccino" data-film-year="2006"><span class="home-poster__media"><img src="/images/films/pursuit-of-happyness_hu_454a48bcfa9c5ddf.webp" srcset="/images/films/pursuit-of-happyness_hu_5644d2e400b8dad4.webp 300w, /images/films/pursuit-of-happyness_hu_454a48bcfa9c5ddf.webp 480w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="The Pursuit of Happyness" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">The Pursuit of Happyness</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-12-life-journey/" data-drawer="film-2026-12-life-journey" data-film-issues="vrednost-zivljenja|resnica|trpljenje|očetovstvo" data-film-search="Life Journey (2026) " data-film-year="2026"><span class="home-poster__media"><img src="/images/films/life-journey-40-days_hu_18ac8091989baaca.webp" srcset="/images/films/life-journey-40-days_hu_68163f249edde378.webp 300w, /images/films/life-journey-40-days_hu_18ac8091989baaca.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Life Journey (2026)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-12-life-journey/" data-drawer="film-2026-12-life-journey" data-film-issues="vrednost-zivljenja|resnica|trpljenje|očetovstvo" data-film-genres="" data-film-mpaa="" data-film-search="Life Journey (2026) " data-film-year="2026"><span class="home-poster__media"><img src="/images/films/life-journey-40-days_hu_18ac8091989baaca.webp" srcset="/images/films/life-journey-40-days_hu_68163f249edde378.webp 300w, /images/films/life-journey-40-days_hu_18ac8091989baaca.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Life Journey (2026)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Serija</span>
             <span class="home-poster__title">Life Journey (2026)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-12-life-journey-2020/" data-drawer="film-2026-12-life-journey-2020" data-film-issues="vrednost-zivljenja|resnica|milost|invalidnost" data-film-search="Life Journey with Shawn Carney (2020) " data-film-year="2020"><span class="home-poster__media"><img src="/images/films/life-journey-40-days_hu_18ac8091989baaca.webp" srcset="/images/films/life-journey-40-days_hu_68163f249edde378.webp 300w, /images/films/life-journey-40-days_hu_18ac8091989baaca.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Life Journey with Shawn Carney (2020)" loading="lazy"></span>
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-12-life-journey-2020/" data-drawer="film-2026-12-life-journey-2020" data-film-issues="vrednost-zivljenja|resnica|milost|invalidnost" data-film-genres="" data-film-mpaa="TV-14" data-film-search="Life Journey with Shawn Carney (2020) " data-film-year="2020"><span class="home-poster__media"><img src="/images/films/life-journey-40-days_hu_18ac8091989baaca.webp" srcset="/images/films/life-journey-40-days_hu_68163f249edde378.webp 300w, /images/films/life-journey-40-days_hu_18ac8091989baaca.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Life Journey with Shawn Carney (2020)" loading="lazy"></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Life Journey with Shawn Carney (2020)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-hacksaw-ridge/" data-drawer="film-2026-10-hacksaw-ridge" data-film-issues="vera|vest|moralni-kompas|poklicanost|trpljenje|vrednost-zivljenja" data-film-search="Hacksaw Ridge Mel Gibson" data-film-year="2016"><span class="home-poster__media"><img src="/images/films/hacksaw-ridge_hu_b6eaa492bfb7a29b.webp" alt="Hacksaw Ridge" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-hacksaw-ridge/" data-drawer="film-2026-10-hacksaw-ridge" data-film-issues="vera|vest|moralni-kompas|poklicanost|trpljenje|vrednost-zivljenja" data-film-genres="biography|drama|war" data-film-mpaa="R" data-film-search="Hacksaw Ridge Mel Gibson" data-film-year="2016"><span class="home-poster__media"><img src="/images/films/hacksaw-ridge_hu_b6eaa492bfb7a29b.webp" alt="Hacksaw Ridge" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Hacksaw Ridge</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-f1/" data-drawer="film-2026-10-f1" data-film-issues="zvestoba|zaveza|poklicanost|upanje" data-film-search="F1 Joseph Kosinski" data-film-year="2025"><span class="home-poster__media"><img src="/images/films/f1_hu_939f7c0c47a81d9b.webp" alt="F1" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-f1/" data-drawer="film-2026-10-f1" data-film-issues="zvestoba|zaveza|poklicanost|upanje" data-film-genres="action|sport" data-film-mpaa="PG-13" data-film-search="F1 Joseph Kosinski" data-film-year="2025"><span class="home-poster__media"><img src="/images/films/f1_hu_939f7c0c47a81d9b.webp" alt="F1" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">F1</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-gladiator/" data-drawer="film-2026-10-gladiator" data-film-issues="maščevanje|odpuščanje|smrt|pravičnost|družina" data-film-search="Gladiator Ridley Scott" data-film-year="2000"><span class="home-poster__media"><img src="/images/films/gladiator_hu_a6200fb7e3a20d6d.webp" alt="Gladiator" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-gladiator/" data-drawer="film-2026-10-gladiator" data-film-issues="maščevanje|odpuščanje|smrt|pravičnost|družina" data-film-genres="action|adventure|drama|history" data-film-mpaa="R" data-film-search="Gladiator Ridley Scott" data-film-year="2000"><span class="home-poster__media"><img src="/images/films/gladiator_hu_a6200fb7e3a20d6d.webp" alt="Gladiator" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Gladiator</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-ready-player-one/" data-drawer="film-2026-10-ready-player-one" data-film-issues="tehnologija|resnica|upanje|spomin" data-film-search="Igralec št. 1 (Ready Player One) Steven Spielberg" data-film-year="2018"><span class="home-poster__media"><img src="/images/films/ready-player-one_hu_efae7cd264b82bb8.webp" alt="Igralec št. 1 (Ready Player One)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-ready-player-one/" data-drawer="film-2026-10-ready-player-one" data-film-issues="tehnologija|resnica|upanje|spomin" data-film-genres="action|adventure|sci-fi" data-film-mpaa="PG-13" data-film-search="Igralec št. 1 (Ready Player One) Steven Spielberg" data-film-year="2018"><span class="home-poster__media"><img src="/images/films/ready-player-one_hu_efae7cd264b82bb8.webp" alt="Igralec št. 1 (Ready Player One)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Igralec št. 1 (Ready Player One)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-oppenheimer/" data-drawer="film-2026-10-oppenheimer" data-film-issues="vest|moralni-kompas|zvestoba|smrt|pravičnost" data-film-search="Oppenheimer Christopher Nolan" data-film-year="2023"><span class="home-poster__media"><img src="/images/films/oppenheimer_hu_dba1192c572ee661.webp" alt="Oppenheimer" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-oppenheimer/" data-drawer="film-2026-10-oppenheimer" data-film-issues="vest|moralni-kompas|zvestoba|smrt|pravičnost" data-film-genres="biography|drama|history|thriller" data-film-mpaa="R" data-film-search="Oppenheimer Christopher Nolan" data-film-year="2023"><span class="home-poster__media"><img src="/images/films/oppenheimer_hu_dba1192c572ee661.webp" alt="Oppenheimer" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Oppenheimer</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-shrek/" data-drawer="film-2026-10-shrek" data-film-issues="ljubezen|zaveza|vrednost-zivljenja" data-film-search="Shrek Andrew Adamson in Vicky Jenson" data-film-year="2001"><span class="home-poster__media"><img src="/images/films/shrek_hu_3aff2146fa6a438c.webp" alt="Shrek" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-shrek/" data-drawer="film-2026-10-shrek" data-film-issues="ljubezen|zaveza|vrednost-zivljenja" data-film-genres="adventure|comedy|fantasy" data-film-mpaa="PG" data-film-search="Shrek Andrew Adamson in Vicky Jenson" data-film-year="2001"><span class="home-poster__media"><img src="/images/films/shrek_hu_3aff2146fa6a438c.webp" alt="Shrek" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Shrek</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-up/" data-drawer="film-2026-10-up" data-film-issues="zakon|družina|spomin|smrt|upanje" data-film-search="V višave (Up) Pete Docter" data-film-year="2009"><span class="home-poster__media"><img src="/images/films/up_hu_792dba5b3d31e5c5.webp" alt="V višave (Up)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-up/" data-drawer="film-2026-10-up" data-film-issues="zakon|družina|spomin|smrt|upanje" data-film-genres="adventure|comedy|fantasy" data-film-mpaa="PG" data-film-search="V višave (Up) Pete Docter" data-film-year="2009"><span class="home-poster__media"><img src="/images/films/up_hu_792dba5b3d31e5c5.webp" alt="V višave (Up)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">V višave (Up)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-inside-out/" data-drawer="film-2026-10-inside-out" data-film-issues="družina|trpljenje|upanje|smisel-zivljenja" data-film-search="Vrvež v moji glavi (Inside Out) Pete Docter" data-film-year="2015"><span class="home-poster__media"><img src="/images/films/inside-out_hu_3cd4c4de4bd409b3.webp" alt="Vrvež v moji glavi (Inside Out)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-inside-out/" data-drawer="film-2026-10-inside-out" data-film-issues="družina|trpljenje|upanje|smisel-zivljenja" data-film-genres="adventure|comedy|drama|family|fantasy" data-film-mpaa="PG" data-film-search="Vrvež v moji glavi (Inside Out) Pete Docter" data-film-year="2015"><span class="home-poster__media"><img src="/images/films/inside-out_hu_3cd4c4de4bd409b3.webp" alt="Vrvež v moji glavi (Inside Out)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Vrvež v moji glavi (Inside Out)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-the-dark-knight-rises/" data-drawer="film-2026-10-the-dark-knight-rises" data-film-issues="resnica|vest|upanje|pravičnost|moralni-kompas" data-film-search="Vzpon viteza teme (The Dark Knight Rises) Christopher Nolan" data-film-group="batman-trilogy" data-film-year="2012"><span class="home-poster__media"><img src="/images/films/the-dark-knight-rises_hu_86df0b6716281914.webp" alt="Vzpon viteza teme (The Dark Knight Rises)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-the-dark-knight-rises/" data-drawer="film-2026-10-the-dark-knight-rises" data-film-issues="resnica|vest|upanje|pravičnost|moralni-kompas" data-film-genres="action|crime|drama|thriller" data-film-mpaa="PG-13" data-film-search="Vzpon viteza teme (The Dark Knight Rises) Christopher Nolan" data-film-group="batman-trilogy" data-film-year="2012"><span class="home-poster__media"><img src="/images/films/the-dark-knight-rises_hu_86df0b6716281914.webp" alt="Vzpon viteza teme (The Dark Knight Rises)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Vzpon viteza teme (The Dark Knight Rises)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-bella/" data-drawer="film-2026-10-bella" data-film-issues="vrednost-zivljenja|starševstvo|družina|upanje" data-film-search="Bella Alejandro Gómez Monteverde" data-film-year="2006"><span class="home-poster__media"><img src="/images/films/bella_hu_5a9ede779b14bb40.webp" alt="Bella" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-bella/" data-drawer="film-2026-10-bella" data-film-issues="vrednost-zivljenja|starševstvo|družina|upanje" data-film-genres="drama|romance" data-film-mpaa="PG-13" data-film-search="Bella Alejandro Gómez Monteverde" data-film-year="2006"><span class="home-poster__media"><img src="/images/films/bella_hu_5a9ede779b14bb40.webp" alt="Bella" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Bella</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-blue-miracle/" data-drawer="film-2026-10-blue-miracle" data-film-issues="očetovstvo|družina|upanje|vrednost-zivljenja" data-film-search="Blue Miracle Julio Quintana" data-film-year="2021"><span class="home-poster__media"><img src="/images/films/blue-miracle_hu_f6947cde5ef9ffb9.webp" alt="Blue Miracle" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-blue-miracle/" data-drawer="film-2026-10-blue-miracle" data-film-issues="očetovstvo|družina|upanje|vrednost-zivljenja" data-film-genres="drama" data-film-mpaa="" data-film-search="Blue Miracle Julio Quintana" data-film-year="2021"><span class="home-poster__media"><img src="/images/films/blue-miracle_hu_f6947cde5ef9ffb9.webp" alt="Blue Miracle" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Blue Miracle</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-its-a-wonderful-life/" data-drawer="film-2026-10-its-a-wonderful-life" data-film-issues="vrednost-zivljenja|smisel-zivljenja|družina|upanje|smrt" data-film-search="Čudovito življenje (It&#39;s a Wonderful Life) Frank Capra" data-film-year="1946"><span class="home-poster__media"><img src="/images/films/its-a-wonderful-life_hu_5cb528ec234b2374.webp" srcset="/images/films/its-a-wonderful-life_hu_2afd7527dc43f51f.webp 300w, /images/films/its-a-wonderful-life_hu_5cb528ec234b2374.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Čudovito življenje (It&#39;s a Wonderful Life)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-its-a-wonderful-life/" data-drawer="film-2026-10-its-a-wonderful-life" data-film-issues="vrednost-zivljenja|smisel-zivljenja|družina|upanje|smrt" data-film-genres="comedy|drama|fantasy|romance" data-film-mpaa="PG" data-film-search="Čudovito življenje (It&#39;s a Wonderful Life) Frank Capra" data-film-year="1946"><span class="home-poster__media"><img src="/images/films/its-a-wonderful-life_hu_5cb528ec234b2374.webp" srcset="/images/films/its-a-wonderful-life_hu_2afd7527dc43f51f.webp 300w, /images/films/its-a-wonderful-life_hu_5cb528ec234b2374.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Čudovito življenje (It&#39;s a Wonderful Life)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Čudovito življenje (It&#39;s a Wonderful Life)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-gattaca/" data-drawer="film-2026-10-gattaca" data-film-issues="vrednost-zivljenja|tehnologija|pravičnost|upanje" data-film-search="Gattaca Andrew Niccol" data-film-year="1997"><span class="home-poster__media"><img src="/images/films/gattaca_hu_77d28be0ce8dc97f.webp" alt="Gattaca" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-gattaca/" data-drawer="film-2026-10-gattaca" data-film-issues="vrednost-zivljenja|tehnologija|pravičnost|upanje" data-film-genres="drama|sci-fi" data-film-mpaa="PG-13" data-film-search="Gattaca Andrew Niccol" data-film-year="1997"><span class="home-poster__media"><img src="/images/films/gattaca_hu_77d28be0ce8dc97f.webp" alt="Gattaca" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Gattaca</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-the-blind-side/" data-drawer="film-2026-10-the-blind-side" data-film-issues="družina|očetovstvo|upanje|vrednost-zivljenja" data-film-search="The Blind Side John Lee Hancock" data-film-year="2009"><span class="home-poster__media"><img src="/images/films/the-blind-side_hu_3f3084cea98a6f7a.webp" alt="The Blind Side" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-the-blind-side/" data-drawer="film-2026-10-the-blind-side" data-film-issues="družina|očetovstvo|upanje|vrednost-zivljenja" data-film-genres="biography|comedy|drama|sport" data-film-mpaa="PG-13" data-film-search="The Blind Side John Lee Hancock" data-film-year="2009"><span class="home-poster__media"><img src="/images/films/the-blind-side_hu_3f3084cea98a6f7a.webp" alt="The Blind Side" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">The Blind Side</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-the-island/" data-drawer="film-2026-10-the-island" data-film-issues="vrednost-zivljenja|tehnologija|resnica" data-film-search="The Island Michael Bay" data-film-year="2005"><span class="home-poster__media"><img src="/images/films/the-island_hu_a20b5596f5e6142f.webp" alt="The Island" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-the-island/" data-drawer="film-2026-10-the-island" data-film-issues="vrednost-zivljenja|tehnologija|resnica" data-film-genres="action|sci-fi" data-film-mpaa="PG-13" data-film-search="The Island Michael Bay" data-film-year="2005"><span class="home-poster__media"><img src="/images/films/the-island_hu_a20b5596f5e6142f.webp" alt="The Island" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">The Island</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-silent-scream/" data-drawer="film-2026-10-silent-scream" data-film-issues="vrednost-zivljenja|resnica" data-film-search="The Silent Scream Jack Duane Dabner" data-film-year="1984"><span class="home-poster__media"><img src="/images/films/silent-scream_hu_2c9a14614bbf4b7e.webp" alt="The Silent Scream" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-10-silent-scream/" data-drawer="film-2026-10-silent-scream" data-film-issues="vrednost-zivljenja|resnica" data-film-genres="documentary" data-film-mpaa="" data-film-search="The Silent Scream Jack Duane Dabner" data-film-year="1984"><span class="home-poster__media"><img src="/images/films/silent-scream_hu_2c9a14614bbf4b7e.webp" alt="The Silent Scream" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">The Silent Scream</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-09-the-dark-knight/" data-drawer="film-2026-09-the-dark-knight" data-film-issues="moralni-kompas|vest|trpljenje|upanje|zvestoba" data-film-search="The Dark Knight Christopher Nolan" data-film-group="batman-trilogy" data-film-year="2008"><span class="home-poster__media"><img src="/images/films/the-dark-knight_hu_fe73323624d52ae9.webp" alt="The Dark Knight" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-09-the-dark-knight/" data-drawer="film-2026-09-the-dark-knight" data-film-issues="moralni-kompas|vest|trpljenje|upanje|zvestoba" data-film-genres="action|crime|drama|thriller" data-film-mpaa="PG-13" data-film-search="The Dark Knight Christopher Nolan" data-film-group="batman-trilogy" data-film-year="2008"><span class="home-poster__media"><img src="/images/films/the-dark-knight_hu_fe73323624d52ae9.webp" alt="The Dark Knight" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">The Dark Knight</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-05-batman-begins/" data-drawer="film-2026-05-batman-begins" data-film-issues="pravičnost|maščevanje|upanje|vest|moralni-kompas" data-film-search="Batman Begins Christopher Nolan" data-film-group="batman-trilogy" data-film-year="2005"><span class="home-poster__media"><img src="/images/films/batman-begins_hu_7f318e9a04ee7741.webp" alt="Batman Begins" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-05-batman-begins/" data-drawer="film-2026-05-batman-begins" data-film-issues="pravičnost|maščevanje|upanje|vest|moralni-kompas" data-film-genres="action|adventure|crime|drama|thriller" data-film-mpaa="PG-13" data-film-search="Batman Begins Christopher Nolan" data-film-group="batman-trilogy" data-film-year="2005"><span class="home-poster__media"><img src="/images/films/batman-begins_hu_7f318e9a04ee7741.webp" alt="Batman Begins" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Batman Begins</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-04-wake-up-dead-man/" data-drawer="film-2026-04-wake-up-dead-man" data-film-issues="resnica|milost|odpuščanje|moralni-kompas|vera" data-film-search="Wake Up Dead Man Rian Johnson" data-film-year="2025"><span class="home-poster__media"><img src="/images/films/wake-up-dead-man_hu_b2404cecdf380518.webp" alt="Wake Up Dead Man" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-04-wake-up-dead-man/" data-drawer="film-2026-04-wake-up-dead-man" data-film-issues="resnica|milost|odpuščanje|moralni-kompas|vera" data-film-genres="comedy|crime|mystery" data-film-mpaa="PG-13" data-film-search="Wake Up Dead Man Rian Johnson" data-film-year="2025"><span class="home-poster__media"><img src="/images/films/wake-up-dead-man_hu_b2404cecdf380518.webp" alt="Wake Up Dead Man" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Wake Up Dead Man</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-03-storklje/" data-drawer="film-2026-03-storklje" data-film-issues="družina|starševstvo|poklicanost|upanje" data-film-search="Štorklje (Storks) Nicholas Stoller in Doug Sweetland" data-film-year="2016"><span class="home-poster__media"><img src="/images/films/storks_hu_1558006062f2a85d.webp" alt="Štorklje (Storks)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-03-storklje/" data-drawer="film-2026-03-storklje" data-film-issues="družina|starševstvo|poklicanost|upanje" data-film-genres="adventure|animation|comedy|family" data-film-mpaa="PG" data-film-search="Štorklje (Storks) Nicholas Stoller in Doug Sweetland" data-film-year="2016"><span class="home-poster__media"><img src="/images/films/storks_hu_1558006062f2a85d.webp" alt="Štorklje (Storks)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Štorklje (Storks)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-02-socialna-dilema/" data-drawer="film-2026-02-socialna-dilema" data-film-issues="tehnologija|zasvojenost|resnica" data-film-search="Socialna dilema (The Social Dilemma) Jeff Orlowski" data-film-year="2020"><span class="home-poster__media"><img src="/images/films/social-dilemma_hu_79a88456ff287046.webp" alt="Socialna dilema (The Social Dilemma)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-02-socialna-dilema/" data-drawer="film-2026-02-socialna-dilema" data-film-issues="tehnologija|zasvojenost|resnica" data-film-genres="documentary|drama" data-film-mpaa="PG-13" data-film-search="Socialna dilema (The Social Dilemma) Jeff Orlowski" data-film-year="2020"><span class="home-poster__media"><img src="/images/films/social-dilemma_hu_79a88456ff287046.webp" alt="Socialna dilema (The Social Dilemma)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Socialna dilema (The Social Dilemma)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-01-coco/" data-drawer="film-2026-01-coco" data-film-issues="družina|poklicanost|spomin|smrt" data-film-search="Coco Lee Unkrich in Adrian Molina" data-film-year="2017"><span class="home-poster__media"><img src="/images/films/coco_hu_ee034f423d356c54.webp" alt="Coco" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2026-01-coco/" data-drawer="film-2026-01-coco" data-film-issues="družina|poklicanost|spomin|smrt" data-film-genres="adventure|comedy|drama|family|fantasy|musical|mystery" data-film-mpaa="PG" data-film-search="Coco Lee Unkrich in Adrian Molina" data-film-year="2017"><span class="home-poster__media"><img src="/images/films/coco_hu_ee034f423d356c54.webp" alt="Coco" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Coco</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-12-skrito-zivljenje/" data-drawer="film-2025-12-skrito-zivljenje" data-film-issues="vest|vera|zvestoba|trpljenje|zakon|upanje" data-film-search="Skrito življenje (A Hidden Life) Terrence Malick" data-film-year="2019"><span class="home-poster__media"><img src="/images/films/hidden-life_hu_51f88e0348f0a434.webp" alt="Skrito življenje (A Hidden Life)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-12-skrito-zivljenje/" data-drawer="film-2025-12-skrito-zivljenje" data-film-issues="vest|vera|zvestoba|trpljenje|zakon|upanje" data-film-genres="biography|drama|romance|war" data-film-mpaa="PG-13" data-film-search="Skrito življenje (A Hidden Life) Terrence Malick" data-film-year="2019"><span class="home-poster__media"><img src="/images/films/hidden-life_hu_51f88e0348f0a434.webp" alt="Skrito življenje (A Hidden Life)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Skrito življenje (A Hidden Life)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-10-prihod/" data-drawer="film-2025-10-prihod" data-film-issues="vrednost-zivljenja|trpljenje|družina|smrt|ljubezen" data-film-search="Prihod (Arrival) Denis Villeneuve" data-film-year="2016"><span class="home-poster__media"><img src="/images/films/arrival_hu_24ad534e241122ee.webp" alt="Prihod (Arrival)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-10-prihod/" data-drawer="film-2025-10-prihod" data-film-issues="vrednost-zivljenja|trpljenje|družina|smrt|ljubezen" data-film-genres="drama|mystery|sci-fi|thriller" data-film-mpaa="PG-13" data-film-search="Prihod (Arrival) Denis Villeneuve" data-film-year="2016"><span class="home-poster__media"><img src="/images/films/arrival_hu_24ad534e241122ee.webp" alt="Prihod (Arrival)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Prihod (Arrival)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-09-superman/" data-drawer="film-2025-09-superman" data-film-issues="vera|moralni-kompas|očetovstvo|družina|upanje" data-film-search="Superman James Gunn" data-film-year="2025"><span class="home-poster__media"><img src="/images/films/superman_hu_450558974291d756.webp" srcset="/images/films/superman_hu_1b5f66734e87d8d2.webp 300w, /images/films/superman_hu_450558974291d756.webp 479w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Superman" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-09-superman/" data-drawer="film-2025-09-superman" data-film-issues="vera|moralni-kompas|očetovstvo|družina|upanje" data-film-genres="action|adventure|fantasy|sci-fi" data-film-mpaa="PG-13" data-film-search="Superman James Gunn" data-film-year="2025"><span class="home-poster__media"><img src="/images/films/superman_hu_450558974291d756.webp" srcset="/images/films/superman_hu_1b5f66734e87d8d2.webp 300w, /images/films/superman_hu_450558974291d756.webp 479w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Superman" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Superman</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-06-najina-zgodba/" data-drawer="film-2025-06-najina-zgodba" data-film-issues="zakon|ločitev|družina|ljubezen" data-film-search="Najina zgodba (The Story of Us) Rob Reiner" data-film-year="1999"><span class="home-poster__media"><img src="/images/films/story-of-us_hu_30df6886810e7b80.webp" srcset="/images/films/story-of-us_hu_f5dca8221824c92a.webp 300w, /images/films/story-of-us_hu_30df6886810e7b80.webp 500w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Najina zgodba (The Story of Us)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-06-najina-zgodba/" data-drawer="film-2025-06-najina-zgodba" data-film-issues="zakon|ločitev|družina|ljubezen" data-film-genres="comedy|drama|romance" data-film-mpaa="R" data-film-search="Najina zgodba (The Story of Us) Rob Reiner" data-film-year="1999"><span class="home-poster__media"><img src="/images/films/story-of-us_hu_30df6886810e7b80.webp" srcset="/images/films/story-of-us_hu_f5dca8221824c92a.webp 300w, /images/films/story-of-us_hu_30df6886810e7b80.webp 500w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Najina zgodba (The Story of Us)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Najina zgodba (The Story of Us)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-03-sepet-srca/" data-drawer="film-2025-03-sepet-srca" data-film-issues="poklicanost|zaveza|ljubezen|smisel-zivljenja" data-film-search="Šepet srca (Če dobro prisluhneš) Yoshifumi Kondō" data-film-year="1995"><span class="home-poster__media"><img src="/images/films/whisper-of-the-heart_hu_5498020fbcc1e619.webp" alt="Šepet srca (Če dobro prisluhneš)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-03-sepet-srca/" data-drawer="film-2025-03-sepet-srca" data-film-issues="poklicanost|zaveza|ljubezen|smisel-zivljenja" data-film-genres="adventure|animation|drama|romance" data-film-mpaa="G" data-film-search="Šepet srca (Če dobro prisluhneš) Yoshifumi Kondō" data-film-year="1995"><span class="home-poster__media"><img src="/images/films/whisper-of-the-heart_hu_5498020fbcc1e619.webp" alt="Šepet srca (Če dobro prisluhneš)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Šepet srca (Če dobro prisluhneš)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-01-sprehod/" data-drawer="film-2025-01-sprehod" data-film-issues="ljubezen|zvestoba|trpljenje|smrt|odpuščanje" data-film-search="Sprehod (A Walk to Remember) Adam Shankman" data-film-year="2002"><span class="home-poster__media"><img src="/images/films/walk-to-remember_hu_6cc21ddb4e0b1c4d.webp" srcset="/images/films/walk-to-remember_hu_965ded0db74b6056.webp 300w, /images/films/walk-to-remember_hu_6cc21ddb4e0b1c4d.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Sprehod (A Walk to Remember)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2025-01-sprehod/" data-drawer="film-2025-01-sprehod" data-film-issues="ljubezen|zvestoba|trpljenje|smrt|odpuščanje" data-film-genres="drama|romance" data-film-mpaa="PG" data-film-search="Sprehod (A Walk to Remember) Adam Shankman" data-film-year="2002"><span class="home-poster__media"><img src="/images/films/walk-to-remember_hu_6cc21ddb4e0b1c4d.webp" srcset="/images/films/walk-to-remember_hu_965ded0db74b6056.webp 300w, /images/films/walk-to-remember_hu_6cc21ddb4e0b1c4d.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Sprehod (A Walk to Remember)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Sprehod (A Walk to Remember)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2024-12-zvezda/" data-drawer="film-2024-12-zvezda" data-film-issues="vera|družina|poklicanost|zaveza" data-film-search="Zvezda (The Star) Timothy Reckart" data-film-year="2017"><span class="home-poster__media"><img src="/images/films/the-star_hu_bbffb164a72cce3a.webp" srcset="/images/films/the-star_hu_d822ba2303b80d96.webp 300w, /images/films/the-star_hu_bbffb164a72cce3a.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Zvezda (The Star)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2024-12-zvezda/" data-drawer="film-2024-12-zvezda" data-film-issues="vera|družina|poklicanost|zaveza" data-film-genres="adventure|comedy|fantasy" data-film-mpaa="PG" data-film-search="Zvezda (The Star) Timothy Reckart" data-film-year="2017"><span class="home-poster__media"><img src="/images/films/the-star_hu_bbffb164a72cce3a.webp" srcset="/images/films/the-star_hu_d822ba2303b80d96.webp 300w, /images/films/the-star_hu_bbffb164a72cce3a.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Zvezda (The Star)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Zvezda (The Star)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2024-11-pogumni/" data-drawer="film-2024-11-pogumni" data-film-issues="očetovstvo|vera|smrt|družina|poklicanost" data-film-search="Pogumni (Courageous) Alex Kendrick" data-film-year="2011"><span class="home-poster__media"><img src="/images/films/61J1aTFWlEL._AC_SY879__hu_53e3a4e9de46d610.webp" srcset="/images/films/61J1aTFWlEL._AC_SY879__hu_30d79d00ccf77769.webp 300w, /images/films/61J1aTFWlEL._AC_SY879__hu_53e3a4e9de46d610.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Pogumni (Courageous)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2024-11-pogumni/" data-drawer="film-2024-11-pogumni" data-film-issues="očetovstvo|vera|smrt|družina|poklicanost" data-film-genres="" data-film-mpaa="PG-13" data-film-search="Pogumni (Courageous) Alex Kendrick" data-film-year="2011"><span class="home-poster__media"><img src="/images/films/61J1aTFWlEL._AC_SY879__hu_53e3a4e9de46d610.webp" srcset="/images/films/61J1aTFWlEL._AC_SY879__hu_30d79d00ccf77769.webp 300w, /images/films/61J1aTFWlEL._AC_SY879__hu_53e3a4e9de46d610.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Pogumni (Courageous)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Pogumni (Courageous)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2024-06-ne-vdam-se/" data-drawer="film-2024-06-ne-vdam-se" data-film-issues="zakon|zvestoba|ljubezen|vera|zaveza" data-film-search="Ne vdam se (Not Easily Broken) Bill Duke" data-film-year="2009"><span class="home-poster__media"><img src="/images/films/51r4bUC3jtL_hu_45ae1ccd47c075f1.webp" srcset="/images/films/51r4bUC3jtL_hu_e4345daa4cd3cd64.webp 300w, /images/films/51r4bUC3jtL_hu_45ae1ccd47c075f1.webp 353w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Ne vdam se (Not Easily Broken)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2024-06-ne-vdam-se/" data-drawer="film-2024-06-ne-vdam-se" data-film-issues="zakon|zvestoba|ljubezen|vera|zaveza" data-film-genres="comedy|drama|romance" data-film-mpaa="PG-13" data-film-search="Ne vdam se (Not Easily Broken) Bill Duke" data-film-year="2009"><span class="home-poster__media"><img src="/images/films/51r4bUC3jtL_hu_45ae1ccd47c075f1.webp" srcset="/images/films/51r4bUC3jtL_hu_e4345daa4cd3cd64.webp 300w, /images/films/51r4bUC3jtL_hu_45ae1ccd47c075f1.webp 353w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Ne vdam se (Not Easily Broken)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
             <span class="home-poster__title">Ne vdam se (Not Easily Broken)</span>
-          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2024-05-ob-tebi/" data-drawer="film-2024-05-ob-tebi" data-film-issues="evtanazija|invalidnost|vrednost-zivljenja|ljubezen|smisel-zivljenja" data-film-search="Ob tebi (Me Before You) Thea Sharrock" data-film-year="2016"><span class="home-poster__media"><img src="/images/films/me-before-you_hu_ca788af5699c4948.webp" srcset="/images/films/me-before-you_hu_7f3e9bfa8551c910.webp 300w, /images/films/me-before-you_hu_ca788af5699c4948.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Ob tebi (Me Before You)" loading="lazy"><span class="home-card__play" aria-hidden="true">
+          </a><a class="home-poster" href="/rubrike/pogovor-ob-filmu/film-2024-05-ob-tebi/" data-drawer="film-2024-05-ob-tebi" data-film-issues="evtanazija|invalidnost|vrednost-zivljenja|ljubezen|smisel-zivljenja" data-film-genres="drama|romance" data-film-mpaa="PG-13" data-film-search="Ob tebi (Me Before You) Thea Sharrock" data-film-year="2016"><span class="home-poster__media"><img src="/images/films/me-before-you_hu_ca788af5699c4948.webp" srcset="/images/films/me-before-you_hu_7f3e9bfa8551c910.webp 300w, /images/films/me-before-you_hu_ca788af5699c4948.webp 600w" sizes="auto, (max-width: 640px) 50vw, 260px" alt="Ob tebi (Me Before You)" loading="lazy"><span class="home-card__play" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span></span>
             <span class="home-kicker">Film</span>
@@ -1734,7 +1772,7 @@
 </div>
   </section>
 </div>
-<script src="/js/catalog-browse.js?v=1" defer></script>
+<script src="/js/catalog-browse.js?v=4" defer></script>
     </main>
     
 <footer class="footer">
@@ -1888,11 +1926,11 @@
   data-endpoint="https://test.blacksheepmeedia.com/v1/collect"
   data-key="wk_HzDA2RE_xr8IEBS6P-Te9qSEGEiPCyiI"
   data-ga="G-GYDERP4592"
-  data-desk="/js/home-desk.js?v=desk5"
+  data-desk="/js/home-desk.js?v=desk7"
   data-reader="/js/reader-memory.js?v=1"
 ></script>
 <script src="/js/card-teaser.js?v=fill3" defer></script>
-<script src="/js/related-tabs.js?v=lazy1" defer></script>
+<script src="/js/related-tabs.js?v=lazy2" defer></script>
 <script src="/js/loss-ticker.js?v=edge" defer></script>
 <script src="/js/events-past.js" defer></script>
 <script src="/js/film-listing.js" defer></script>

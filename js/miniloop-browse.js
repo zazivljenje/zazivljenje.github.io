@@ -218,14 +218,108 @@
 
   function updateFilterCount() {
     if (!filterCountEl) return;
+    var btn = filterCountEl.closest("[data-filters-toggle]");
     var n = activeFilterCount();
     if (!n) {
       filterCountEl.hidden = true;
       filterCountEl.textContent = "";
+      if (btn) btn.setAttribute("aria-label", "Filtri");
       return;
     }
     filterCountEl.hidden = false;
     filterCountEl.textContent = n === 1 ? "1 aktiven" : n + " aktivnih";
+    if (btn) btn.setAttribute("aria-label", "Filtri, " + filterCountEl.textContent);
+  }
+
+  function wireSearchChrome(input) {
+    if (!input) return;
+    var panel = root.querySelector("details.ml-filters-panel");
+    var toggle = root.querySelector("[data-filters-toggle]");
+    if (panel && toggle) {
+      function syncToggle() {
+        toggle.setAttribute("aria-expanded", panel.open ? "true" : "false");
+      }
+      syncToggle();
+      toggle.addEventListener("click", function () {
+        panel.open = !panel.open;
+      });
+      panel.addEventListener("toggle", syncToggle);
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Escape" || !panel.open) return;
+        if (ev.target !== toggle && !panel.contains(ev.target)) return;
+        ev.preventDefault();
+        panel.open = false;
+        toggle.focus();
+      });
+    }
+
+    var mic = root.querySelector("[data-voice-search]");
+    if (!mic) return;
+    var SpeechCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechCtor) {
+      mic.hidden = true;
+      return;
+    }
+    mic.hidden = false;
+
+    var rec = null;
+    var listening = false;
+
+    function setListening(on) {
+      listening = on;
+      mic.setAttribute("aria-pressed", on ? "true" : "false");
+      mic.classList.toggle("is-listening", on);
+      mic.setAttribute("aria-label", on ? "Ustavi glasovno iskanje" : "Glasovno iskanje");
+    }
+
+    function engine() {
+      if (rec) return rec;
+      rec = new SpeechCtor();
+      rec.lang = "sl-SI";
+      rec.interimResults = false;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+      rec.addEventListener("start", function () {
+        setListening(true);
+      });
+      rec.addEventListener("end", function () {
+        setListening(false);
+      });
+      rec.addEventListener("error", function () {
+        setListening(false);
+      });
+      rec.addEventListener("result", function (ev) {
+        var said = "";
+        var results = ev.results;
+        if (results && results.length) {
+          var chunk = results[results.length - 1];
+          if (chunk && chunk[0] && chunk[0].transcript) said = chunk[0].transcript;
+        }
+        said = String(said).replace(/\s+/g, " ").trim();
+        if (!said) return;
+        input.value = said;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      return rec;
+    }
+
+    mic.addEventListener("click", function () {
+      var current = engine();
+      if (listening) {
+        try {
+          current.stop();
+        } catch (err) {
+          setListening(false);
+        }
+        return;
+      }
+      setListening(true);
+      try {
+        current.start();
+      } catch (err) {
+        setListening(false);
+      }
+    });
   }
 
   function selectedKeys(group) {
@@ -513,6 +607,8 @@
     }
     return arr;
   }
+
+  wireSearchChrome(qEl);
 
   var qTimer;
   qEl.addEventListener("input", function () {

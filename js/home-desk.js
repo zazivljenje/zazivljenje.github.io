@@ -94,6 +94,8 @@
     });
     host.hidden = shown === 0;
     host.setAttribute("data-count", String(shown));
+    if (window.zzHomeNote) window.zzHomeNote.missed = shown;
+    if (window.zzPaintHomeNote) window.zzPaintHomeNote();
     if (shown === 1) {
       var only = cards.firstElementChild;
       if (only) only.classList.replace("home-card--tile", "home-card--row");

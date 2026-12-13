@@ -40,16 +40,13 @@
     var panel = root.querySelector("[data-related-panel='cross']");
     if (!panel) return 0;
     var cards = panel.querySelectorAll(".home-card--related");
-    var used = {};
     var shown = 0;
     cards.forEach(function (card) {
-      var kind = card.getAttribute("data-kind") || "other";
-      if (isPast(card) || shown >= DISPLAY_K || (used[kind] && kind !== "aplikacija")) {
+      if (isPast(card) || shown >= DISPLAY_K) {
         card.hidden = true;
         return;
       }
       card.hidden = false;
-      used[kind] = true;
       shown += 1;
     });
     var tab = root.querySelector("[data-related-tab='cross']");
