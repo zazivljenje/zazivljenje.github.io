@@ -11,8 +11,12 @@
   var RECENT = 15;
   var LIMIT = 5;
   var GAP = 30 * 60 * 1000;
-  var STORE = "zz.desk.v1";
+  var STORE = "zz.desk.v2";
+  var STORE_V1 = "zz.desk.v1";
   var SESSION = "zz.desk.session";
+  var missedItems = Array.isArray(data.missed) ? data.missed : items;
+  var KINDS = ["article", "short", "podcast", "testimonial", "conversation"];
+  var HIGH = { short: true, podcast: true, testimonial: true, conversation: true };
 
   function norm(path) {
     if (!path) return "";
@@ -31,12 +35,27 @@
     }
   }
 
-  function byPath(path) {
+  function findIn(list, path) {
     var key = norm(path);
-    for (var i = 0; i < items.length; i++) {
-      if (norm(items[i].path) === key) return items[i];
+    for (var i = 0; i < list.length; i++) {
+      if (norm(list[i].path) === key) return list[i];
     }
     return null;
+  }
+
+  function byPath(path) {
+    return findIn(items, path) || findIn(missedItems, path);
+  }
+
+  function kindOf(item) {
+    if (item && item.kind && HIGH[item.kind]) return item.kind;
+    if (item && item.kind === "article") return "article";
+    var path = norm(item && item.path);
+    if (path.indexOf("/kratki-filmi/") !== -1) return "short";
+    if (path.indexOf("/podkasti/") !== -1) return "podcast";
+    if (path.indexOf("/pricevanja-za-zivljenje/") !== -1) return "testimonial";
+    if (path.indexOf("/pogovori-za-zivljenje/") !== -1) return "conversation";
+    return "article";
   }
 
   function allowMemory() {
@@ -47,6 +66,41 @@
     return !!(window.zzConsent && window.zzConsent.measure);
   }
 
+  function pickMissed(candidates) {
+    var buckets = {};
+    KINDS.forEach(function (kind) { buckets[kind] = []; });
+    candidates.forEach(function (item) {
+      var kind = kindOf(item);
+      if (!buckets[kind]) buckets[kind] = [];
+      buckets[kind].push(item);
+    });
+    var shown = [];
+    var used = {};
+    function take(item) {
+      var key = norm(item.path);
+      if (!key || used[key] || shown.length >= LIMIT) return false;
+      used[key] = true;
+      shown.push(item);
+      return true;
+    }
+    KINDS.forEach(function (kind) {
+      var list = buckets[kind] || [];
+      for (var i = 0; i < list.length; i++) {
+        if (take(list[i])) break;
+      }
+    });
+    candidates.forEach(take);
+    shown.sort(function (a, b) {
+      return String(b.date || "").localeCompare(String(a.date || ""));
+    });
+    var hold = [];
+    candidates.forEach(function (item) {
+      if (!HIGH[kindOf(item)] || used[norm(item.path)]) return;
+      hold.push(item.path);
+    });
+    return { shown: shown, hold: hold };
+  }
+
   function renderMissed() {
     var host = document.getElementById("home-missed");
     var cards = document.getElementById("home-missed-cards");
@@ -54,40 +108,60 @@
     var now = Date.now();
     var session = read(sessionStorage, SESSION);
     var state = read(localStorage, STORE);
-    var ids = items.map(function (item) { return norm(item.path); });
+    var migrated = false;
+    if (!state) {
+      var previous = read(localStorage, STORE_V1);
+      if (previous && Array.isArray(previous.ids)) {
+        state = { at: previous.at || 0, ids: previous.ids, hold: [] };
+        migrated = true;
+      }
+    }
+    var catalogIds = missedItems.map(function (item) { return norm(item.path); });
     var paths;
 
-    function persist(next) {
+    function persist(next, hold) {
       try {
-        localStorage.setItem(STORE, JSON.stringify({ at: now, ids: ids }));
+        localStorage.setItem(STORE, JSON.stringify({ at: now, ids: catalogIds, hold: hold || [] }));
         sessionStorage.setItem(SESSION, JSON.stringify({ at: now, paths: next }));
       } catch (e) {}
     }
 
-    if (session && Array.isArray(session.paths) && now - session.at < GAP) {
+    if (session && Array.isArray(session.paths) && now - session.at < GAP && !migrated) {
       paths = session.paths;
     } else if (!state || !Array.isArray(state.ids)) {
       paths = [];
-      persist(paths);
+      persist(paths, []);
     } else {
       var seen = {};
       var skip = {};
+      var held = {};
       state.ids.forEach(function (id) { seen[norm(id)] = true; });
       (data.skip || []).forEach(function (id) { skip[norm(id)] = true; });
-      paths = [];
-      items.forEach(function (item) {
+      (state.hold || []).forEach(function (id) { held[norm(id)] = true; });
+      if (migrated) {
+        var cutoff = Number(state.at) || 0;
+        missedItems.forEach(function (item) {
+          if (kindOf(item) !== "conversation") return;
+          var stamp = Date.parse(item.date || "");
+          if (!stamp || stamp <= cutoff) seen[norm(item.path)] = true;
+        });
+      }
+      var candidates = [];
+      missedItems.forEach(function (item) {
         var key = norm(item.path);
-        if (!key || seen[key] || skip[key] || paths.length >= LIMIT) return;
-        paths.push(item.path);
+        if (!key || skip[key]) return;
+        if (!seen[key] || held[key]) candidates.push(item);
       });
-      persist(paths);
+      var picked = pickMissed(candidates);
+      paths = picked.shown.map(function (item) { return item.path; });
+      persist(paths, picked.hold);
     }
 
     cards.textContent = "";
     var shown = 0;
     paths.forEach(function (path) {
       if (shown >= LIMIT) return;
-      var item = byPath(path);
+      var item = findIn(missedItems, path) || findIn(items, path);
       if (!item) return;
       cards.appendChild(tile(item));
       shown += 1;

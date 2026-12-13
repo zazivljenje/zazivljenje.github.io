@@ -49,9 +49,7 @@
     return el;
   }
 
-  function loadMeasure() {
-    if (loaded.measure) return;
-    loaded.measure = true;
+  function startTracker() {
     addScript(script.getAttribute("data-tracker"), {
       "data-endpoint": script.getAttribute("data-endpoint") || "",
       "data-key": script.getAttribute("data-key") || ""
@@ -63,6 +61,25 @@
     window.gtag("js", new Date());
     window.gtag("config", ga);
     addScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga));
+  }
+
+  function loadMeasure() {
+    if (loaded.measure) return;
+    loaded.measure = true;
+    var sections = script.getAttribute("data-sections");
+    if (!sections) {
+      startTracker();
+      return;
+    }
+    var node = addScript(sections);
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      startTracker();
+    }
+    node.addEventListener("load", go);
+    node.addEventListener("error", go);
   }
 
   function loadDesk() {
