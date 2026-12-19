@@ -159,16 +159,21 @@
 
     cards.textContent = "";
     var shown = 0;
+    var top = null;
     paths.forEach(function (path) {
       if (shown >= LIMIT) return;
       var item = findIn(missedItems, path) || findIn(items, path);
       if (!item) return;
       cards.appendChild(tile(item));
+      if (!top && item.title) top = { href: item.path, title: item.title };
       shown += 1;
     });
     host.hidden = shown === 0;
     host.setAttribute("data-count", String(shown));
-    if (window.zzHomeNote) window.zzHomeNote.missed = shown;
+    if (window.zzHomeNote) {
+      window.zzHomeNote.missed = shown;
+      window.zzHomeNote.missedTop = top;
+    }
     if (window.zzPaintHomeNote) window.zzPaintHomeNote();
     if (shown === 1) {
       var only = cards.firstElementChild;
