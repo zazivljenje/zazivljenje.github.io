@@ -371,8 +371,77 @@
         });
     }
 
+    var BIRTH_GROUP = "birth-grant-municipal";
+
+    function visible() {
+      var list = filtered();
+      if (state.muni || state.issuer) return list;
+      var grouped = list.filter(function (e) {
+        return e.group === BIRTH_GROUP;
+      });
+      if (grouped.length < 2) return list;
+      var amounts = grouped
+        .map(function (e) {
+          return e.amount_eur;
+        })
+        .filter(function (a) {
+          return typeof a === "number" && a > 0;
+        });
+      var summary = {
+        id: BIRTH_GROUP,
+        _summary: true,
+        status: "ongoing",
+        level: "municipal",
+        count: grouped.length,
+        min: amounts.length ? Math.min.apply(null, amounts) : null,
+        max: amounts.length ? Math.max.apply(null, amounts) : null,
+      };
+      var out = [];
+      var placed = false;
+      list.forEach(function (e) {
+        if (e.group !== BIRTH_GROUP) out.push(e);
+        else if (!placed) {
+          out.push(summary);
+          placed = true;
+        }
+      });
+      return out;
+    }
+
+    function euro(n) {
+      return n.toLocaleString("sl-SI", { maximumFractionDigits: 2 }) + " €";
+    }
+
+    function summaryCardHtml(s) {
+      var range =
+        s.min != null
+          ? s.min === s.max
+            ? " Znesek je " + euro(s.min) + "."
+            : " Zneski za prvega otroka so od " + euro(s.min) + " do " + euro(s.max) + "."
+          : "";
+      return (
+        '<article class="pom-card pom-card--group" data-status="ongoing">' +
+        '<div class="pom-card__top">' +
+        '<span class="pom-badge pom-badge--ongoing">' +
+        escapeHtml(statusLabels.ongoing || "Trajna pravica") +
+        "</span>" +
+        '<span class="pom-level">Občinsko</span>' +
+        "</div>" +
+        "<h3>Občinska pomoč ob rojstvu otroka</h3>" +
+        '<p class="pom-card__summary">Poleg državne pomoči ob rojstvu večina občin izplača še svojo enkratno pomoč. Zbrali smo pravila ' +
+        s.count +
+        " občin." +
+        escapeHtml(range) +
+        "</p>" +
+        '<div class="pom-actions">' +
+        '<button type="button" class="pom-btn pom-btn--primary" data-pom-pick-muni>Izberite svojo občino</button>' +
+        "</div>" +
+        "</article>"
+      );
+    }
+
     function renderStats() {
-      var s = computeStats(filtered(), urgentDays, new Date());
+      var s = computeStats(visible(), urgentDays, new Date());
       var urgentLabel =
         s.urgentDays === 21
           ? "z rokom v 3 tednih"
@@ -466,6 +535,9 @@
         escapeHtml(statusLabels[st] || st) +
         "</span>" +
         urgency +
+        (e.indirect
+          ? '<span class="pom-pill pom-pill--muted" title="Prijavijo se lastniki, ponudniki ali izvajalci; družine imajo od tega korist posredno.">Posredna pomoč</span>'
+          : "") +
         '<span class="pom-level">' +
         escapeHtml(levelLabel(e.level)) +
         "</span>" +
@@ -528,7 +600,7 @@
 
     function renderResults() {
       renderStats();
-      var list = filtered();
+      var list = visible();
       var sel = selectedNeeds();
       var label =
         sel.length === 1
@@ -545,7 +617,11 @@
           '<p class="pom-empty">Ni zadetkov. Poskusite drugo temo ali odstranite filter <em>Samo odprti razpisi</em>.</p>';
         return;
       }
-      resultsEl.innerHTML = list.map(cardHtml).join("");
+      resultsEl.innerHTML = list
+        .map(function (e) {
+          return e._summary ? summaryCardHtml(e) : cardHtml(e);
+        })
+        .join("");
     }
 
     needsEl.addEventListener("change", function (ev) {
@@ -558,6 +634,16 @@
     });
 
     resultsEl.addEventListener("click", function (ev) {
+      if (ev.target.closest("[data-pom-pick-muni]")) {
+        muniEl.scrollIntoView({ block: "center", behavior: "smooth" });
+        muniEl.focus();
+        if (typeof muniEl.showPicker === "function") {
+          try {
+            muniEl.showPicker();
+          } catch (err) {}
+        }
+        return;
+      }
       var btn = ev.target.closest("[data-pom-ics]");
       if (!btn) return;
       var entry = byId[btn.getAttribute("data-pom-ics")];

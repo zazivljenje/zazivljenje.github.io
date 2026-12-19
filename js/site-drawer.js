@@ -113,6 +113,7 @@
       closeDrawer();
       return;
     }
+    if (event.target.closest("[data-tecaj-open]")) return;
     var trigger = event.target.closest("[data-drawer]");
     if (!trigger) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button === 1) return;

@@ -10,6 +10,8 @@
     "indeks-medijske-naravnanosti": "indeks",
     pravo: "pravo",
     predavanja: "predavanja",
+    tecaji: "tecaji",
+    "tecaji-za-zivljenje": "tecaji",
     dokumenti: "dokumenti",
     povzetki: "povzetki",
     vizualizacije: "vizualizacije",
