@@ -8,7 +8,7 @@ X-WR-CALDESC:Odprti razpisi z roki in opomniki (3 dni prej). Koledar se posodobi
 X-WR-TIMEZONE:Europe/Ljubljana
 BEGIN:VEVENT
 UID:pomoci-jssmol-oskrbovana-6-deadline@zazivljenje.com
-DTSTAMP:20261219T211207Z
+DTSTAMP:20261220T174234Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Rok: Ljubljana — oskrbovana najemna stanovanja (6. odprti razpis)
@@ -22,7 +22,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pomoci-jssmol-oskrbovana-6-reminder@zazivljenje.com
-DTSTAMP:20261219T211207Z
+DTSTAMP:20261220T174234Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Opomnik (3 dni): Ljubljana — oskrbovana najemna stanovanja (6. odprti razpis)
@@ -31,7 +31,7 @@ URL:https://www.jssmol.si/javne-objave/razpisi/6-odprti-javni-razpis-za-dodelite
 END:VEVENT
 BEGIN:VEVENT
 UID:pomoci-ribnica-najem-mlade-druzine-2026-12-deadline@zazivljenje.com
-DTSTAMP:20261219T211207Z
+DTSTAMP:20261220T174234Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Rok: Ribnica — najemna stanovanja za mlade družine
@@ -45,7 +45,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pomoci-ribnica-najem-mlade-druzine-2026-12-reminder@zazivljenje.com
-DTSTAMP:20261219T211207Z
+DTSTAMP:20261220T174234Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Opomnik (3 dni): Ribnica — najemna stanovanja za mlade družine
@@ -54,7 +54,7 @@ URL:https://www.ribnica.si/razpis/1425411
 END:VEVENT
 BEGIN:VEVENT
 UID:pomoci-lendava-javni-najem-2026-12-deadline@zazivljenje.com
-DTSTAMP:20261219T211207Z
+DTSTAMP:20261220T174234Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Rok: Lendava — 4 javna najemna stanovanja
@@ -68,7 +68,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pomoci-lendava-javni-najem-2026-12-reminder@zazivljenje.com
-DTSTAMP:20261219T211207Z
+DTSTAMP:20261220T174234Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Opomnik (3 dni): Lendava — 4 javna najemna stanovanja
@@ -77,7 +77,7 @@ URL:https://www.lendava.si/razpis/1435047
 END:VEVENT
 BEGIN:VEVENT
 UID:pomoci-ssrs-nakup-stanovanj-zemljisc-2026-2027-deadline@zazivljenje.com
-DTSTAMP:20261219T211207Z
+DTSTAMP:20261220T174234Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Rok: SSRS — odkup stanovanj in zemljišč za javni najem (2026–2027)
@@ -91,7 +91,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pomoci-ssrs-nakup-stanovanj-zemljisc-2026-2027-reminder@zazivljenje.com
-DTSTAMP:20261219T211207Z
+DTSTAMP:20261220T174234Z
 DTSTART;VALUE=DATE:20271228
 DTEND;VALUE=DATE:20271229
 SUMMARY:Opomnik (3 dni): SSRS — odkup stanovanj in zemljišč za javni najem (2026–2027)
