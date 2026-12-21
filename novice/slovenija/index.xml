@@ -12,8 +12,14 @@
     <generator>Hugo -- 0.145.0</generator>
     <language>sl</language>
     <copyright>Za življenje! Vse pravice pridržane.</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 13:49:49 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://zazivljenje.com/novice/slovenija/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Božič brez otroka</title>
+      <link>https://zazivljenje.com/novice/slovenija/2024-12-13-bozic-brez-otroka/</link><pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zazivljenje.com/novice/slovenija/2024-12-13-bozic-brez-otroka/</guid>
+      <description>Katarina Nzobandora iz Zavoda ŽIV!M piše, da so božični prazniki za družine, ki so izgubile otroka, čas posebej hudega trpljenja. Praznina ostane, okolica pa lahko žalujočim stopi naproti z molitvijo, obiskom ali kratkim sporočilom.</description>
+    </item>
     <item>
       <title>Luč miru letos podpira tudi družine otrok v paliativni oskrbi</title>
       <link>https://zazivljenje.com/novice/slovenija/2026-12-20-luc-miru-druzine-paliativna-oskrba/</link><pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
@@ -241,12 +247,6 @@
       <link>https://zazivljenje.com/novice/slovenija/2026-03-15-vrhovno-sodisce-zavrnilo-pritozbo/</link><pubDate>Sun, 15 Mar 2026 00:00:00 +0000</pubDate>
       <guid>https://zazivljenje.com/novice/slovenija/2026-03-15-vrhovno-sodisce-zavrnilo-pritozbo/</guid>
       <description>Vrhovno sodišče je zavrnilo tožbo zagovornikov asistiranega samomora, ki so zahtevali razveljavitev referenduma, na katerem je večina državljanov podprla svetost življenja.</description>
-    </item>
-    <item>
-      <title>Božič brez otroka</title>
-      <link>https://zazivljenje.com/novice/slovenija/2024-12-13-bozic-brez-otroka/</link><pubDate>Fri, 13 Dec 2024 00:00:00 +0000</pubDate>
-      <guid>https://zazivljenje.com/novice/slovenija/2024-12-13-bozic-brez-otroka/</guid>
-      <description>Katarina Nzobandora iz Zavoda ŽIV!M piše, da so božični prazniki za družine, ki so izgubile otroka, čas posebej hudega trpljenja. Praznina ostane, okolica pa lahko žalujočim stopi naproti z molitvijo, obiskom ali kratkim sporočilom.</description>
     </item>
   </channel>
 </rss>
