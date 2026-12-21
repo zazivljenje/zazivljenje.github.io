@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Za življenje//Koledar//SL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
+X-WR-TIMEZONE:Europe/Ljubljana
+BEGIN:VTIMEZONE
+TZID:Europe/Ljubljana
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+
+BEGIN:VEVENT
+UID:dogodek-2027-05-20-varen-pristan-ljubljana@zazivljenje.com
+DTSTAMP:20261221T132424Z
+DTSTART:20270520T153000Z
+DTEND:20270520T170000Z
+SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
+DESCRIPTION:Varen\, zaupen prostor za žalovanje po izgubi otroka v nosečnosti (spontani ali umetni prekinitvi). Možno samostojno ali v paru. Enkrat mesečno 90 minut. Kdaj? 20. maj 2027\, 17.30–19.00 (tretji četrtek v mesecu\; srečanja od januarja do maja 2027). Kje? Prvomajska ulica 14\, 1000 Ljubljana (ŽIV!M Moste) Cena / kontakt: 30 €/osebo ali 40 €/par\; 041 680 627\, darja@zavod-zivim.si — prijava in podrobnosti\; uradni dogodek https://www.zavod-zivim.si/dogodki/varen-pristan-skupina-za-podporo-po-izgubi-v-nosecnost/
+
+LOCATION:Prvomajska ulica 14\, 1000 Ljubljana
+
+GEO:46.0571996;14.5314515
+
+URL:https://www.zavod-zivim.si/dogodki/varen-pristan-skupina-za-podporo-po-izgubi-v-nosecnost/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+END:VCALENDAR
