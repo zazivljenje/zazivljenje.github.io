@@ -9,7 +9,7 @@
   var STORAGE = "flock_site_session";
   var IDLE = 30 * 60 * 1000;
   var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-  var RELATED = { similar: "priporoceni", mentions: "povezana", cross: "druga-vsebina" };
+  var RELATED = { story: "ista-zgodba", similar: "priporoceni", mentions: "povezana", cross: "druga-vsebina" };
   var BAND = {
     "home-aktualno": "izpostavljeno",
     "home-missed": "missed",

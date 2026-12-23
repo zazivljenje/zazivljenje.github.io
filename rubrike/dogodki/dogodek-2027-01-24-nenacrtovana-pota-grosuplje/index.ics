@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Za življenje//Koledar//SL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Nenačrtovana pota v Grosupljem
+X-WR-TIMEZONE:Europe/Ljubljana
+BEGIN:VTIMEZONE
+TZID:Europe/Ljubljana
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+
+BEGIN:VEVENT
+UID:dogodek-2027-01-24-nenacrtovana-pota-grosuplje@zazivljenje.com
+DTSTAMP:20261223T153959Z
+DTSTART:20270124T160000Z
+DURATION:PT1H30M
+SUMMARY:Nenačrtovana pota v Grosupljem
+DESCRIPTION:Ogled filma Nenačrtovana pota bo v nedeljo\, 24. januarja 2027\, ob 17.00 v Kulturnem domu Grosuplje. Po ogledu sledi okrogla miza. Nakup vstopnice velja kot vstopnica za ogled. Ob vstopu v dvorano navedite svoje ime ali pokažite e-poštno potrdilo o nakupu. Kdaj? 24. januar 2027\, ob 17.00 Kje? Kulturni dom Grosuplje\, Adamičeva cesta 16\, 1290 Grosuplje Cena: 5 EUR — vstopnice https://institut-integrum.com/product/vstopnica-nenacrtovana-pota/
+
+LOCATION:Adamičeva cesta 16\, 1290 Grosuplje
+
+GEO:45.9564746;14.6579518
+
+URL:https://institut-integrum.com/product/vstopnica-nenacrtovana-pota/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Nenačrtovana pota v Grosupljem
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+END:VCALENDAR

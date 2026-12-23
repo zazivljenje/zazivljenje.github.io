@@ -194,7 +194,7 @@
       if (item.id) media.setAttribute("data-drawer", item.id);
       var img = document.createElement("img");
       img.src = item.image;
-      img.alt = "";
+      img.alt = item.alt || item.title || "";
       img.loading = "lazy";
       img.decoding = "async";
       media.appendChild(img);
@@ -272,7 +272,7 @@
     if (item.image) {
       var img = document.createElement("img");
       img.src = item.image;
-      img.alt = "";
+      img.alt = item.alt || item.title || "";
       img.loading = "lazy";
       link.appendChild(img);
     } else {
