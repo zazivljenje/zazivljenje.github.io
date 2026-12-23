@@ -3,7 +3,8 @@
  *
  * Catalog JSON (version 1):
  *   { version, model, generated,
- *     items: [{ id, title, url, image, date, mustSee, embedding }] }
+ *     items: [{ id, kind, title, url, image, date, mustSee, embedding }] }
+ *   kind is news, short, or game. Games have no embedding.
  *   embedding is L2-normalized. Cosine similarity is a dot product.
  *   space "dense": embedding is a float array.
  *   space "sparse": embedding is [termIndex, weight, termIndex, weight, ...].
@@ -14,21 +15,27 @@
  *        data-reader-catalog="/reader/catalog.json"
  *        data-reader-ui
  *        data-reader-read="article-id"
+ *        data-reader-play="game-id"
  *        data-reader-drawers="site-drawer:open"
  *        data-reader-storage="zz.reader.v1"
  *        data-reader-reveal="4"
  *        data-reader-recommend="3"
  *        data-reader-gap="30"></div>
  *   data-reader-ui paints the strip. data-reader-read records that id.
- *   data-reader-drawers is an event whose detail.id is a catalog id.
+ *   data-reader-play records a game. data-reader-drawers is an event whose
+ *   detail.id is a catalog id or a game drawer id.
  *   data-reader-gap is the quiet period, in minutes, that still counts as one visit.
  *
  * localStorage record:
  *   { v, joinedAt, lastVisit, releasedAt, visitMissed, visitQueue,
- *     seen:{id:iso}, shown:{id:iso}, pending:[id] }
- *   seen  = opened (article page or drawer)
+ *     seen:{id:iso}, shown:{id:iso}, pending:[id], played:{id:iso},
+ *     streak:{ current, best, lastDay } }
+ *   seen  = opened (article, short, or drawer)
  *   shown = included in this reader's strip
  *   pending = new since they joined, not yet shown
+ *   played = opened a game
+ *   streak counts a local Europe/Ljubljana day when the reader opens a piece
+ *   or a game. A missed calendar day starts the count again.
  * A new visit (after the quiet period) counts pieces dated after the previous
  * visit, then reveals revealPerVisit of the unshown backlog plus every
  * mustSee item this browser has not been shown yet. The rest waits for a
@@ -37,8 +44,10 @@
  * Programmatic use:
  *   var memory = ReaderMemory.open(catalog, { storage: localStorage });
  *   memory.noteRead(id);
+ *   memory.notePlay(id);
  *   var view = memory.beginVisit();
- *   // view.missed, view.queue, view.recommendations
+ *   // view.missed, view.queue, view.recommendations, view.shorts,
+ *   // view.play, view.streak
  */
 (function (root, factory) {
   var api = factory();
@@ -52,10 +61,12 @@
     sessionKey: "zz.reader.session",
     revealPerVisit: 4,
     recommendCount: 3,
+    shortCount: 2,
     recentCount: 5,
     decay: 0.72,
     visitGapMs: 30 * 60 * 1000,
-    minScore: 0.02
+    minScore: 0.02,
+    timeZone: "Europe/Ljubljana"
   };
 
   function day(value) {
@@ -66,6 +77,25 @@
     var left = day(itemDay);
     var right = day(visitIso);
     return Boolean(left && right && left > right);
+  }
+
+  function localDay(date, timeZone) {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: timeZone || DEFAULTS.timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(date || new Date());
+  }
+
+  function shiftDay(isoDay, delta) {
+    var parts = String(isoDay || "").split("-");
+    var utc = Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + delta);
+    return new Date(utc).toISOString().slice(0, 10);
+  }
+
+  function christmasSeason(isoDay) {
+    return String(isoDay || "").slice(5, 7) === "12" && Number(String(isoDay).slice(8, 10)) <= 25;
   }
 
   function memoryStore(storage, key) {
@@ -95,7 +125,9 @@
       visitQueue: [],
       seen: {},
       shown: {},
-      pending: []
+      pending: [],
+      played: {},
+      streak: { current: 0, best: 0, lastDay: "" }
     };
   }
 
@@ -127,20 +159,42 @@
     return map;
   }
 
+  function kindOf(item) {
+    if (item && item.kind) return item.kind;
+    var url = String((item && item.url) || "");
+    if (url.indexOf("/kratki-filmi/") !== -1) return "short";
+    if (url.indexOf("/igre/") !== -1) return "game";
+    return "news";
+  }
+
+  function hashIndex(text, size) {
+    var hash = 0;
+    var value = String(text || "");
+    for (var i = 0; i < value.length; i++) hash = (hash * 31 + value.charCodeAt(i)) >>> 0;
+    return size ? hash % size : 0;
+  }
+
   function open(catalog, options) {
     var opts = options || {};
     var items = (catalog && catalog.items) || [];
     var sparse = Boolean(catalog && catalog.space === "sparse");
     var byId = {};
+    var aliases = {};
     items.forEach(function (item) {
-      if (item && item.id) byId[item.id] = item;
+      if (!item || !item.id) return;
+      byId[item.id] = item;
+      if (item.drawer) aliases[item.drawer] = item.id;
+      if (item.hash) aliases[item.hash] = item.id;
     });
     var store = memoryStore(opts.storage, opts.storageKey || DEFAULTS.storageKey);
     var session = memoryStore(opts.session, opts.sessionKey || DEFAULTS.sessionKey);
+    var timeZone = opts.timeZone || DEFAULTS.timeZone;
     var now = opts.now || function () { return new Date().toISOString(); };
     var clock = opts.clock || function () { return Date.now(); };
+    var todayFn = opts.today || function () { return localDay(new Date(clock()), timeZone); };
     var revealPerVisit = opts.revealPerVisit || DEFAULTS.revealPerVisit;
     var recommendCount = opts.recommendCount == null ? DEFAULTS.recommendCount : opts.recommendCount;
+    var shortCount = opts.shortCount == null ? DEFAULTS.shortCount : opts.shortCount;
     var recentCount = opts.recentCount || DEFAULTS.recentCount;
     var decay = opts.decay == null ? DEFAULTS.decay : opts.decay;
     var visitGapMs = opts.visitGapMs == null ? DEFAULTS.visitGapMs : opts.visitGapMs;
@@ -150,29 +204,67 @@
       var state = store.read() || blank();
       state.seen = state.seen || {};
       state.shown = state.shown || {};
+      state.played = state.played || {};
       state.pending = Array.isArray(state.pending) ? state.pending : [];
       state.visitQueue = Array.isArray(state.visitQueue) ? state.visitQueue : [];
       state.visitMissed = state.visitMissed || 0;
+      state.streak = state.streak || { current: 0, best: 0, lastDay: "" };
       return state;
     }
 
     function save(state) {
       prune(state.seen, 400);
       prune(state.shown, 400);
+      prune(state.played, 80);
       store.write(state);
     }
 
+    function resolve(id) {
+      if (!id) return "";
+      if (byId[id]) return id;
+      return aliases[id] || "";
+    }
+
     function known(id) {
-      return Boolean(byId[id]);
+      return Boolean(resolve(id));
+    }
+
+    function touchStreak(state) {
+      var today = todayFn();
+      var streak = state.streak || { current: 0, best: 0, lastDay: "" };
+      if (streak.lastDay === today) {
+        state.streak = streak;
+        return streak;
+      }
+      if (streak.lastDay && streak.lastDay === shiftDay(today, -1)) streak.current += 1;
+      else streak.current = 1;
+      streak.lastDay = today;
+      if (streak.current > (streak.best || 0)) streak.best = streak.current;
+      state.streak = streak;
+      return streak;
     }
 
     function noteRead(id) {
-      if (!known(id)) return false;
+      var key = resolve(id);
+      if (!key) return false;
+      var item = byId[key];
+      if (kindOf(item) === "game") return notePlay(key);
       var state = load();
       var stamp = now();
-      if (!state.seen[id]) state.seen[id] = stamp;
-      if (!state.shown[id]) state.shown[id] = stamp;
-      state.pending = state.pending.filter(function (pendingId) { return pendingId !== id; });
+      if (!state.seen[key]) state.seen[key] = stamp;
+      if (!state.shown[key]) state.shown[key] = stamp;
+      state.pending = state.pending.filter(function (pendingId) { return pendingId !== key; });
+      touchStreak(state);
+      save(state);
+      return true;
+    }
+
+    function notePlay(id) {
+      var key = resolve(id);
+      if (!key || kindOf(byId[key]) !== "game") return false;
+      var state = load();
+      state.played[key] = now();
+      touchStreak(state);
       save(state);
       return true;
     }
@@ -182,9 +274,13 @@
       return !item.date || item.date <= today;
     }
 
+    function isNews(item) {
+      return kindOf(item) === "news";
+    }
+
     function arrivedSince(state, visitIso) {
       return items.filter(function (item) {
-        return published(item) && isAfter(item.date, visitIso) && !state.seen[item.id];
+        return isNews(item) && published(item) && isAfter(item.date, visitIso) && !state.seen[item.id];
       });
     }
 
@@ -198,13 +294,15 @@
         return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
       });
       state.pending = fresh.map(function (item) { return item.id; }).concat(
-        state.pending.filter(function (id) { return known(id) && !state.seen[id] && !state.shown[id]; })
+        state.pending.filter(function (id) {
+          return byId[id] && isNews(byId[id]) && !state.seen[id] && !state.shown[id];
+        })
       );
     }
 
     function pickQueue(state) {
       var must = items.filter(function (item) {
-        return published(item) && item.mustSee && !state.shown[item.id] && !state.seen[item.id];
+        return isNews(item) && published(item) && item.mustSee && !state.shown[item.id] && !state.seen[item.id];
       });
       must.sort(function (a, b) {
         return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
@@ -214,7 +312,7 @@
       var room = [];
       var later = [];
       state.pending.forEach(function (id) {
-        if (!known(id) || state.seen[id] || state.shown[id] || mustSet[id]) return;
+        if (!byId[id] || !isNews(byId[id]) || state.seen[id] || state.shown[id] || mustSet[id]) return;
         if (room.length < revealPerVisit) room.push(id);
         else later.push(id);
       });
@@ -222,16 +320,18 @@
       return must.map(function (item) { return item.id; }).concat(room);
     }
 
-    function recommend(state, queueIds) {
-      var skip = {};
-      queueIds.forEach(function (id) { skip[id] = true; });
+    function recentIds(state) {
       var recent = Object.keys(state.seen).filter(function (id) {
         return byId[id] && byId[id].embedding;
       });
       recent.sort(function (a, b) {
         return state.seen[a] < state.seen[b] ? 1 : state.seen[a] > state.seen[b] ? -1 : 0;
       });
-      recent = recent.slice(0, recentCount);
+      return recent.slice(0, recentCount);
+    }
+
+    function scoreItems(state, skip, kind) {
+      var recent = recentIds(state);
       if (!recent.length) return [];
       var scored = [];
       if (sparse) {
@@ -249,7 +349,7 @@
         var scale = Math.sqrt(sum) || 1;
         for (var key in acc) acc[key] /= scale;
         items.forEach(function (item) {
-          if (!published(item) || !item.embedding || state.seen[item.id] || skip[item.id]) return;
+          if (kindOf(item) !== kind || !published(item) || !item.embedding || state.seen[item.id] || skip[item.id]) return;
           var score = 0;
           var embedding = item.embedding;
           for (var i = 0; i < embedding.length; i += 2) {
@@ -269,13 +369,77 @@
         });
         dense = unit(dense);
         items.forEach(function (item) {
-          if (!published(item) || !item.embedding || state.seen[item.id] || skip[item.id]) return;
+          if (kindOf(item) !== kind || !published(item) || !item.embedding || state.seen[item.id] || skip[item.id]) return;
           var score = dot(dense, item.embedding);
           if (score >= minScore) scored.push({ item: item, score: score });
         });
       }
       scored.sort(function (a, b) { return b.score - a.score; });
-      return scored.slice(0, recommendCount);
+      return scored;
+    }
+
+    function recommend(state, queueIds) {
+      var skip = {};
+      queueIds.forEach(function (id) { skip[id] = true; });
+      return scoreItems(state, skip, "news").slice(0, recommendCount);
+    }
+
+    function recommendShorts(state, skipIds) {
+      var skip = {};
+      (skipIds || []).forEach(function (id) { skip[id] = true; });
+      var scored = scoreItems(state, skip, "short").slice(0, shortCount);
+      if (scored.length) return scored;
+      var fallback = items.filter(function (item) {
+        return kindOf(item) === "short" && published(item) && !state.seen[item.id] && !skip[item.id];
+      });
+      fallback.sort(function (a, b) {
+        return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+      });
+      return fallback.slice(0, shortCount).map(function (item) {
+        return { item: item, score: 0 };
+      });
+    }
+
+    function playedToday(state) {
+      var today = todayFn();
+      return Object.keys(state.played).some(function (id) {
+        return localDay(new Date(state.played[id]), timeZone) === today;
+      });
+    }
+
+    function watchedShortToday(state) {
+      var today = todayFn();
+      return Object.keys(state.seen).some(function (id) {
+        return byId[id] && kindOf(byId[id]) === "short" && localDay(new Date(state.seen[id]), timeZone) === today;
+      });
+    }
+
+    function pickPlay(state) {
+      if (playedToday(state)) return null;
+      var today = todayFn();
+      var season = christmasSeason(today);
+      var games = items.filter(function (item) {
+        if (kindOf(item) !== "game") return false;
+        if (item.season === "christmas" && !season) return false;
+        return true;
+      });
+      var daily = games.filter(function (item) { return item.daily; });
+      var pool = daily.length ? daily : games;
+      if (!pool.length) return null;
+      return pool[hashIndex(today + "|play", pool.length)];
+    }
+
+    function streakView(state) {
+      var today = todayFn();
+      var streak = state.streak || { current: 0, best: 0, lastDay: "" };
+      var alive = streak.lastDay === today || streak.lastDay === shiftDay(today, -1);
+      return {
+        current: alive ? streak.current || 0 : 0,
+        best: streak.best || 0,
+        lastDay: streak.lastDay || "",
+        today: streak.lastDay === today,
+        alive: alive
+      };
     }
 
     function pack(state, missed, queueIds) {
@@ -284,10 +448,17 @@
         var item = byId[id];
         if (item && !state.seen[item.id]) queue.push(item);
       });
+      var news = recommend(state, queueIds);
+      var skipShorts = news.map(function (row) { return row.item.id; });
       return {
         missed: missed,
         queue: queue,
-        recommendations: recommend(state, queueIds)
+        recommendations: news,
+        shorts: recommendShorts(state, skipShorts),
+        play: pickPlay(state),
+        streak: streakView(state),
+        watchedShortToday: watchedShortToday(state),
+        playedToday: playedToday(state)
       };
     }
 
@@ -335,6 +506,7 @@
 
     return {
       noteRead: noteRead,
+      notePlay: notePlay,
       beginVisit: beginVisit,
       known: known
     };
@@ -349,11 +521,21 @@
     return count + " novic";
   }
 
+  function streakLabel(view) {
+    if (!view || !view.current) return "";
+    if (view.today) {
+      if (view.current === 1) return "Prvi dan niza.";
+      return view.current + ". dan zapored.";
+    }
+    if (view.current === 1) return "Včerajšnji obisk še šteje.";
+    return "Niz " + view.current + " dni še drži.";
+  }
+
   function card(item) {
     var link = document.createElement("a");
     link.className = "reader-memory__card";
     link.href = item.url;
-    if (item.id) link.setAttribute("data-drawer", item.id);
+    if (item.id) link.setAttribute("data-drawer", item.drawer || item.id);
     if (item.image) {
       var img = document.createElement("img");
       img.src = item.image;
@@ -390,16 +572,53 @@
     return block;
   }
 
+  function offer(view) {
+    if (view.play) {
+      return {
+        href: view.play.url,
+        title: view.play.title,
+        label: "Za oddih",
+        drawer: view.play.drawer || ""
+      };
+    }
+    var short = view.shorts && view.shorts[0] && (view.shorts[0].item || view.shorts[0]);
+    if (short) {
+      return {
+        href: short.url,
+        title: short.title,
+        label: view.watchedShortToday ? "Podoben posnetek" : "Kratek posnetek",
+        drawer: short.id
+      };
+    }
+    var news = view.recommendations && view.recommendations[0] && (view.recommendations[0].item || view.recommendations[0]);
+    if (news) {
+      return { href: news.url, title: news.title, label: "Podobno prebranemu", drawer: news.id };
+    }
+    return null;
+  }
+
   function render(host, view) {
-    host.replaceChildren();
+    var root = host.querySelector(".reader-memory__inner") || host;
+    root.replaceChildren();
     var missed = view.missed || 0;
     var queue = view.queue || [];
     var recs = view.recommendations || [];
-    if (!missed && !queue.length && !recs.length) {
+    var shorts = view.shorts || [];
+    var play = view.play;
+    var streak = view.streak || {};
+    var streakText = streakLabel(streak);
+    if (!missed && !queue.length && !recs.length && !shorts.length && !play && !streakText) {
       host.hidden = true;
       return;
     }
     host.hidden = false;
+    host = root;
+    if (streakText) {
+      var streakLine = document.createElement("p");
+      streakLine.className = "reader-memory__streak";
+      streakLine.textContent = streakText;
+      host.appendChild(streakLine);
+    }
     if (missed > 0) {
       var line = document.createElement("p");
       line.className = "reader-memory__missed";
@@ -408,6 +627,26 @@
     }
     if (queue.length) host.appendChild(row("Novo zate", queue));
     if (recs.length) host.appendChild(row("Podobno prebranemu", recs));
+    if (shorts.length) {
+      host.appendChild(row(view.watchedShortToday ? "Podoben posnetek" : "Kratek posnetek", shorts));
+    }
+    if (play) {
+      var playWrap = document.createElement("p");
+      playWrap.className = "reader-memory__play";
+      var playLink = document.createElement("a");
+      playLink.href = play.url;
+      if (play.drawer) playLink.setAttribute("data-drawer", play.drawer);
+      playLink.textContent = play.daily ? play.title + " za danes" : play.title;
+      playWrap.appendChild(document.createTextNode("Za oddih: "));
+      playWrap.appendChild(playLink);
+      host.appendChild(playWrap);
+    }
+    if (window.zzHomeNote) {
+      var pick = offer(view);
+      window.zzHomeNote.streak = streak.alive ? streak : null;
+      window.zzHomeNote.streakPick = pick;
+    }
+    if (window.zzPaintHomeNote) window.zzPaintHomeNote();
   }
 
   function numberAttr(node, name) {
@@ -453,6 +692,8 @@
           visitGapMs: gapMin == null ? undefined : gapMin * 60 * 1000
         });
         nodes.forEach(function (node) {
+          var playId = node.getAttribute("data-reader-play");
+          if (playId) memory.notePlay(playId);
           var id = node.getAttribute("data-reader-read");
           if (id) memory.noteRead(id);
         });
@@ -466,7 +707,8 @@
         if (drawerEvent) {
           document.addEventListener(drawerEvent, function (event) {
             var id = event.detail && event.detail.id;
-            if (id && memory.noteRead(id)) paint();
+            if (!id || !memory.known(id)) return;
+            if (memory.noteRead(id) || memory.notePlay(id)) paint();
           });
         }
         paint();
@@ -482,5 +724,5 @@
     else mount();
   }
 
-  return { open: open, mount: mount, countLabel: countLabel };
+  return { open: open, mount: mount, countLabel: countLabel, streakLabel: streakLabel, localDay: localDay };
 });

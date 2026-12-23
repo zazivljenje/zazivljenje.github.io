@@ -6,8 +6,32 @@
   margin: 0 0 1.35rem;
 }
 
+.reader-memory--home {
+  margin: 0;
+  padding: 1.15rem 0 0.35rem;
+}
+
+.reader-memory--home .reader-memory__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.reader-memory__streak {
+  margin: 0 0 0.55rem;
+  font-weight: 700;
+}
+
 .reader-memory__missed {
   margin: 0 0 0.85rem;
+  font-weight: 650;
+}
+
+.reader-memory__play {
+  margin: 0.95rem 0 0.2rem;
+}
+
+.reader-memory__play a {
   font-weight: 650;
 }
 
@@ -56,4 +80,8 @@
   margin-top: 0.25rem;
   font-size: 0.72rem;
   font-weight: 650;
+}
+
+.dark .reader-memory__card img {
+  background: rgba(255, 255, 255, 0.08);
 }

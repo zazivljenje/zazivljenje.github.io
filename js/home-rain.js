@@ -27,7 +27,8 @@
     evening: SVG + '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
     sleep: SVG + '<path d="M17 15.5A7 7 0 1 1 8.5 5a5.5 5.5 0 0 0 8.5 10.5z"/><path d="M18 3v3M16.5 4.5h3M21 9v2M20 10h2"/></svg>',
     morning: SVG + '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>',
-    missed: SVG + '<rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/><circle cx="18.5" cy="5.5" r="2.5" fill="currentColor" stroke="none"/></svg>'
+    missed: SVG + '<rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/><circle cx="18.5" cy="5.5" r="2.5" fill="currentColor" stroke="none"/></svg>',
+    streak: SVG + '<path d="M12 3v3M12 18v3M4.9 6.5l2.1 2.1M17 15.4l2.1 2.1M3 12h3M18 12h3M4.9 17.5l2.1-2.1M17 8.6l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg>'
   };
 
   var films = [];
@@ -36,7 +37,7 @@
     films = JSON.parse((raw && raw.textContent) || "[]") || [];
   } catch (e) {}
 
-  var slot = { movie: "pending", missed: 0, missedTop: null, kind: "", hour: -1, film: null };
+  var slot = { movie: "pending", missed: 0, missedTop: null, kind: "", hour: -1, film: null, streak: null, streakPick: null };
   window.zzHomeNote = slot;
 
   function today() {
@@ -227,6 +228,18 @@
       var top = slot.missedTop;
       show("missed", "missed", newCount(slot.missed), "od vašega zadnjega obiska.", "#home-missed", "Preberi novo", false);
       if (top) showPick(slot.missed === 1 ? "" : "Med njimi:", top.href, top.title);
+      else showPick();
+      return;
+    }
+    if (slot.streak && slot.streak.current) {
+      var streak = slot.streak;
+      var lead = streak.today
+        ? (streak.current === 1 ? "Prvi dan niza." : streak.current + ". dan zapored.")
+        : (streak.current === 1 ? "Včerajšnji obisk še šteje." : "Niz " + streak.current + " dni še drži.");
+      var pickItem = slot.streakPick;
+      var body = pickItem ? " " + pickItem.label + "." : " Lepo, da ste spet tu.";
+      show("streak", "streak", lead, body, pickItem ? pickItem.href : "", pickItem ? "Odpri" : "", false);
+      if (pickItem) showPick(pickItem.label + ":", pickItem.href, pickItem.title);
       else showPick();
       return;
     }
