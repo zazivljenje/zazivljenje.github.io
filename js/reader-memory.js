@@ -34,8 +34,8 @@
  *   shown = included in this reader's strip
  *   pending = new since they joined, not yet shown
  *   played = opened a game
- *   streak counts a local Europe/Ljubljana day when the reader opens a piece
- *   or a game. A missed calendar day starts the count again.
+ *   streak still counts a local Europe/Ljubljana day when the reader opens a
+ *   piece or a game. The count stays in localStorage and is not shown.
  * A new visit (after the quiet period) counts pieces dated after the previous
  * visit, then reveals revealPerVisit of the unshown backlog plus every
  * mustSee item this browser has not been shown yet. The rest waits for a
@@ -408,10 +408,41 @@
     }
 
     function watchedShortToday(state) {
+      return Boolean(lastWatchedShortToday(state));
+    }
+
+    function lastWatchedShortToday(state) {
       var today = todayFn();
-      return Object.keys(state.seen).some(function (id) {
-        return byId[id] && kindOf(byId[id]) === "short" && localDay(new Date(state.seen[id]), timeZone) === today;
+      var latest = null;
+      var latestStamp = "";
+      Object.keys(state.seen).forEach(function (id) {
+        var item = byId[id];
+        if (!item || kindOf(item) !== "short") return;
+        var stamp = state.seen[id];
+        if (localDay(new Date(stamp), timeZone) !== today) return;
+        if (!latestStamp || stamp > latestStamp) {
+          latestStamp = stamp;
+          latest = item;
+        }
       });
+      return latest;
+    }
+
+    function lastWatchedShortBeforeToday(state) {
+      var today = todayFn();
+      var latest = null;
+      var latestStamp = "";
+      Object.keys(state.seen).forEach(function (id) {
+        var item = byId[id];
+        if (!item || kindOf(item) !== "short") return;
+        var stamp = state.seen[id];
+        if (localDay(new Date(stamp), timeZone) === today) return;
+        if (!latestStamp || stamp > latestStamp) {
+          latestStamp = stamp;
+          latest = item;
+        }
+      });
+      return latest;
     }
 
     function pickPlay(state) {
@@ -458,6 +489,8 @@
         play: pickPlay(state),
         streak: streakView(state),
         watchedShortToday: watchedShortToday(state),
+        lastWatchedShortToday: lastWatchedShortToday(state),
+        lastWatchedShortBeforeToday: lastWatchedShortBeforeToday(state),
         playedToday: playedToday(state)
       };
     }
@@ -521,14 +554,31 @@
     return count + " novic";
   }
 
-  function streakLabel(view) {
-    if (!view || !view.current) return "";
-    if (view.today) {
-      if (view.current === 1) return "Prvi dan niza.";
-      return view.current + ". dan zapored.";
+  function playInviteParts(title) {
+    var name = String(title || "");
+    if (name === "Juha črk") {
+      return {
+        prefix: "Si danes že preizkusil(a) kakšno igro? Pokusi ",
+        link: "Juho črk",
+        suffix: "!"
+      };
     }
-    if (view.current === 1) return "Včerajšnji obisk še šteje.";
-    return "Niz " + view.current + " dni še drži.";
+    return {
+      prefix: "Si danes že preizkusil(a) kakšno igro? Igraj ",
+      link: name,
+      suffix: /!$/.test(name) ? "" : "!"
+    };
+  }
+
+  function playInvite(title) {
+    var parts = playInviteParts(title);
+    return parts.prefix + parts.link + parts.suffix;
+  }
+
+  function similarShortLead(watched, recommended) {
+    var xxx = watched && watched.title ? watched.title : "";
+    var yyy = recommended && recommended.title ? recommended.title : "";
+    return "Gledal(a) si " + xxx + ". Morda te zanima tudi " + yyy + ".";
   }
 
   function card(item) {
@@ -577,22 +627,25 @@
       return {
         href: view.play.url,
         title: view.play.title,
-        label: "Za oddih",
-        drawer: view.play.drawer || ""
+        label: playInvite(view.play.title),
+        drawer: view.play.drawer || "",
+        kind: "play"
       };
     }
     var short = view.shorts && view.shorts[0] && (view.shorts[0].item || view.shorts[0]);
     if (short) {
+      var watched = view.watchedShortToday
+        ? view.lastWatchedShortToday
+        : view.lastWatchedShortBeforeToday;
       return {
         href: short.url,
         title: short.title,
-        label: view.watchedShortToday ? "Podoben posnetek" : "Kratek posnetek",
-        drawer: short.id
+        label: watched && watched.title
+          ? similarShortLead(watched, short)
+          : "Morda te zanima ta kratek posnetek.",
+        drawer: short.id,
+        kind: "short"
       };
-    }
-    var news = view.recommendations && view.recommendations[0] && (view.recommendations[0].item || view.recommendations[0]);
-    if (news) {
-      return { href: news.url, title: news.title, label: "Podobno prebranemu", drawer: news.id };
     }
     return null;
   }
@@ -605,20 +658,12 @@
     var recs = view.recommendations || [];
     var shorts = view.shorts || [];
     var play = view.play;
-    var streak = view.streak || {};
-    var streakText = streakLabel(streak);
-    if (!missed && !queue.length && !recs.length && !shorts.length && !play && !streakText) {
+    if (!missed && !queue.length && !recs.length && !shorts.length && !play) {
       host.hidden = true;
       return;
     }
     host.hidden = false;
     host = root;
-    if (streakText) {
-      var streakLine = document.createElement("p");
-      streakLine.className = "reader-memory__streak";
-      streakLine.textContent = streakText;
-      host.appendChild(streakLine);
-    }
     if (missed > 0) {
       var line = document.createElement("p");
       line.className = "reader-memory__missed";
@@ -636,15 +681,17 @@
       var playLink = document.createElement("a");
       playLink.href = play.url;
       if (play.drawer) playLink.setAttribute("data-drawer", play.drawer);
-      playLink.textContent = play.daily ? play.title + " za danes" : play.title;
-      playWrap.appendChild(document.createTextNode("Za oddih: "));
+      var invite = playInviteParts(play.title);
+      playLink.textContent = invite.link;
+      playWrap.appendChild(document.createTextNode(invite.prefix));
       playWrap.appendChild(playLink);
+      if (invite.suffix) playWrap.appendChild(document.createTextNode(invite.suffix));
       host.appendChild(playWrap);
     }
     if (window.zzHomeNote) {
-      var pick = offer(view);
-      window.zzHomeNote.streak = streak.alive ? streak : null;
-      window.zzHomeNote.streakPick = pick;
+      window.zzHomeNote.pick = offer(view);
+      window.zzHomeNote.streak = null;
+      window.zzHomeNote.streakPick = null;
     }
     if (window.zzPaintHomeNote) window.zzPaintHomeNote();
   }
@@ -724,5 +771,5 @@
     else mount();
   }
 
-  return { open: open, mount: mount, countLabel: countLabel, streakLabel: streakLabel, localDay: localDay };
+  return { open: open, mount: mount, countLabel: countLabel, playInvite: playInvite, localDay: localDay };
 });

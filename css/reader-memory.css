@@ -17,11 +17,6 @@
   padding: 0 24px;
 }
 
-.reader-memory__streak {
-  margin: 0 0 0.55rem;
-  font-weight: 700;
-}
-
 .reader-memory__missed {
   margin: 0 0 0.85rem;
   font-weight: 650;
@@ -29,6 +24,7 @@
 
 .reader-memory__play {
   margin: 0.95rem 0 0.2rem;
+  line-height: 1.4;
 }
 
 .reader-memory__play a {
