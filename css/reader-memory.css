@@ -8,35 +8,6 @@
 
 .reader-memory--home {
   margin: 0;
-  padding: 1.15rem 0 0.35rem;
-}
-
-.reader-memory--home .reader-memory__inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.reader-memory__missed {
-  margin: 0 0 0.85rem;
-  font-weight: 650;
-}
-
-.reader-memory__play {
-  margin: 0.95rem 0 0.2rem;
-  line-height: 1.4;
-}
-
-.reader-memory__play a {
-  font-weight: 650;
-}
-
-.reader-memory__label {
-  margin: 0.85rem 0 0.45rem;
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .reader-memory__row {
@@ -62,6 +33,12 @@
   object-position: center top;
   border-radius: 0.4rem;
   background: rgba(0, 0, 0, 0.06);
+}
+
+.reader-memory__card--game img {
+  object-fit: contain;
+  object-position: center;
+  padding: 0.45rem;
 }
 
 .reader-memory__title {

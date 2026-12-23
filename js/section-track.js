@@ -14,6 +14,8 @@
     "home-aktualno": "izpostavljeno",
     "home-missed": "missed",
     "home-missed-title": "missed",
+    "home-priporocila-band": "priporocila",
+    "home-priporocila": "priporocila",
     "home-novice": "novice",
     "home-filmi": "filmi",
     "home-kratki-strip": "kratki",

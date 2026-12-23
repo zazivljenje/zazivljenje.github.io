@@ -139,26 +139,38 @@
     return n + " novih prispevkov";
   }
 
-  function showPick(label, href, title, meta, img) {
-    if (posterLink) posterLink.hidden = true;
+  function setDrawer(node, id) {
+    if (!node) return;
+    if (id) node.setAttribute("data-drawer", id);
+    else node.removeAttribute("data-drawer");
+  }
+
+  function showPick(label, href, title, meta, img, drawer) {
+    if (posterLink) {
+      posterLink.hidden = true;
+      setDrawer(posterLink, "");
+    }
     if (!sub || !pick) return;
     if (!href || !title) {
+      setDrawer(pick, "");
       sub.hidden = true;
       return;
     }
     subLabel.textContent = label;
     pick.href = href;
     pick.textContent = title;
+    setDrawer(pick, drawer);
     pickMeta.textContent = meta ? " · " + meta : "";
     if (posterLink && poster && img) {
       poster.src = img;
       posterLink.href = href;
+      setDrawer(posterLink, drawer);
       posterLink.hidden = false;
     }
     sub.hidden = false;
   }
 
-  function show(kind, iconName, leadText, body, href, label, dismissible) {
+  function show(kind, iconName, leadText, body, href, label, dismissible, drawer) {
     note.setAttribute("data-kind", kind);
     if (icon) icon.innerHTML = ICONS[iconName];
     lead.textContent = leadText;
@@ -166,8 +178,10 @@
     if (href) {
       action.href = href;
       action.textContent = label;
+      setDrawer(action, drawer);
       action.hidden = false;
     } else {
+      setDrawer(action, "");
       action.hidden = true;
     }
     if (close) close.hidden = !dismissible;
@@ -233,8 +247,14 @@
     }
     if (slot.pick && slot.pick.href && slot.pick.title) {
       var pickItem = slot.pick;
-      show("pick", "pick", pickItem.label || pickItem.title, "", pickItem.href, "Odpri", false);
-      showPick("", pickItem.href, pickItem.title);
+      var pickLead = pickItem.label || pickItem.title;
+      var pickDrawer = pickItem.drawer || "";
+      show("pick", "pick", pickLead, "", pickItem.href, "Odpri", false, pickDrawer);
+      if (pickLead && pickItem.title && pickLead.indexOf(pickItem.title) !== -1) {
+        showPick();
+      } else {
+        showPick("", pickItem.href, pickItem.title, "", "", pickDrawer);
+      }
       return;
     }
     note.hidden = true;

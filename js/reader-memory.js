@@ -583,7 +583,8 @@
 
   function card(item) {
     var link = document.createElement("a");
-    link.className = "reader-memory__card";
+    var kind = kindOf(item);
+    link.className = "reader-memory__card" + (kind && kind !== "news" ? " reader-memory__card--" + kind : "");
     link.href = item.url;
     if (item.id) link.setAttribute("data-drawer", item.drawer || item.id);
     if (item.image) {
@@ -607,19 +608,25 @@
     return link;
   }
 
-  function row(label, items) {
-    var block = document.createElement("div");
-    var heading = document.createElement("p");
-    heading.className = "reader-memory__label";
-    heading.textContent = label;
-    var scroller = document.createElement("div");
-    scroller.className = "reader-memory__row";
-    items.forEach(function (item) {
-      scroller.appendChild(card(item.item || item));
-    });
-    block.appendChild(heading);
-    block.appendChild(scroller);
-    return block;
+  function unwrap(row) {
+    return row && (row.item || row);
+  }
+
+  function mixStrip(view) {
+    var articles = (view.recommendations || []).map(unwrap).filter(Boolean);
+    var shorts = (view.shorts || []).map(unwrap).filter(Boolean);
+    var games = view.play ? [view.play] : [];
+    var pools = [articles, shorts, games];
+    var mixed = [];
+    var cap = 6;
+    var step = 0;
+    while (mixed.length < cap && step < 24) {
+      var pool = pools[step % pools.length];
+      if (pool.length) mixed.push(pool.shift());
+      step += 1;
+      if (!articles.length && !shorts.length && !games.length) break;
+    }
+    return mixed;
   }
 
   function offer(view) {
@@ -651,42 +658,16 @@
   }
 
   function render(host, view) {
-    var root = host.querySelector(".reader-memory__inner") || host;
-    root.replaceChildren();
-    var missed = view.missed || 0;
-    var queue = view.queue || [];
-    var recs = view.recommendations || [];
-    var shorts = view.shorts || [];
-    var play = view.play;
-    if (!missed && !queue.length && !recs.length && !shorts.length && !play) {
+    var cardsHost = host.querySelector("[data-reader-cards]") || host.querySelector(".reader-memory__row");
+    if (cardsHost) cardsHost.replaceChildren();
+    var mixed = mixStrip(view);
+    if (!mixed.length) {
       host.hidden = true;
-      return;
-    }
-    host.hidden = false;
-    host = root;
-    if (missed > 0) {
-      var line = document.createElement("p");
-      line.className = "reader-memory__missed";
-      line.textContent = "Od zadnjega obiska te čaka " + countLabel(missed) + ".";
-      host.appendChild(line);
-    }
-    if (queue.length) host.appendChild(row("Novo zate", queue));
-    if (recs.length) host.appendChild(row("Podobno prebranemu", recs));
-    if (shorts.length) {
-      host.appendChild(row(view.watchedShortToday ? "Podoben posnetek" : "Kratek posnetek", shorts));
-    }
-    if (play) {
-      var playWrap = document.createElement("p");
-      playWrap.className = "reader-memory__play";
-      var playLink = document.createElement("a");
-      playLink.href = play.url;
-      if (play.drawer) playLink.setAttribute("data-drawer", play.drawer);
-      var invite = playInviteParts(play.title);
-      playLink.textContent = invite.link;
-      playWrap.appendChild(document.createTextNode(invite.prefix));
-      playWrap.appendChild(playLink);
-      if (invite.suffix) playWrap.appendChild(document.createTextNode(invite.suffix));
-      host.appendChild(playWrap);
+    } else {
+      host.hidden = false;
+      mixed.forEach(function (item) {
+        if (cardsHost) cardsHost.appendChild(card(item));
+      });
     }
     if (window.zzHomeNote) {
       window.zzHomeNote.pick = offer(view);
