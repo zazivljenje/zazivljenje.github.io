@@ -170,10 +170,31 @@
     sub.hidden = false;
   }
 
-  function show(kind, iconName, leadText, body, href, label, dismissible, drawer) {
+  function paintLead(leadText, parts) {
+    lead.replaceChildren();
+    if (parts && parts.length) {
+      var painted = false;
+      parts.forEach(function (part) {
+        var value = part && part.text != null ? String(part.text) : "";
+        if (!value) return;
+        painted = true;
+        if (part.italic) {
+          var em = document.createElement("em");
+          em.textContent = value;
+          lead.appendChild(em);
+        } else {
+          lead.appendChild(document.createTextNode(value));
+        }
+      });
+      if (painted) return;
+    }
+    lead.textContent = leadText || "";
+  }
+
+  function show(kind, iconName, leadText, body, href, label, dismissible, drawer, leadParts) {
     note.setAttribute("data-kind", kind);
     if (icon) icon.innerHTML = ICONS[iconName];
-    lead.textContent = leadText;
+    paintLead(leadText, leadParts);
     text.textContent = body;
     if (href) {
       action.href = href;
@@ -249,7 +270,7 @@
       var pickItem = slot.pick;
       var pickLead = pickItem.label || pickItem.title;
       var pickDrawer = pickItem.drawer || "";
-      show("pick", "pick", pickLead, "", pickItem.href, "Odpri", false, pickDrawer);
+      show("pick", "pick", pickLead, "", pickItem.href, "Odpri", false, pickDrawer, pickItem.leadParts);
       if (pickLead && pickItem.title && pickLead.indexOf(pickItem.title) !== -1) {
         showPick();
       } else {

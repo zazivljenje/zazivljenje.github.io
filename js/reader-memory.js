@@ -575,10 +575,31 @@
     return parts.prefix + parts.link + parts.suffix;
   }
 
+  function playInviteLeadParts(title) {
+    var parts = playInviteParts(title);
+    return [
+      { text: parts.prefix },
+      { text: parts.link, italic: true },
+      { text: parts.suffix }
+    ];
+  }
+
   function similarShortLead(watched, recommended) {
     var xxx = watched && watched.title ? watched.title : "";
     var yyy = recommended && recommended.title ? recommended.title : "";
     return "Gledal(a) si " + xxx + ". Morda te zanima tudi " + yyy + ".";
+  }
+
+  function similarShortLeadParts(watched, recommended) {
+    var xxx = watched && watched.title ? watched.title : "";
+    var yyy = recommended && recommended.title ? recommended.title : "";
+    return [
+      { text: "Gledal(a) si " },
+      { text: xxx, italic: true },
+      { text: ". Morda te zanima tudi " },
+      { text: yyy, italic: true },
+      { text: "." }
+    ];
   }
 
   function card(item) {
@@ -635,6 +656,7 @@
         href: view.play.url,
         title: view.play.title,
         label: playInvite(view.play.title),
+        leadParts: playInviteLeadParts(view.play.title),
         drawer: view.play.drawer || "",
         kind: "play"
       };
@@ -650,6 +672,9 @@
         label: watched && watched.title
           ? similarShortLead(watched, short)
           : "Morda te zanima ta kratek posnetek.",
+        leadParts: watched && watched.title
+          ? similarShortLeadParts(watched, short)
+          : null,
         drawer: short.id,
         kind: "short"
       };
