@@ -11,8 +11,6 @@
   var playing = false;
   var frame = 0;
   var started = 0;
-  var hovering = false;
-  var focused = false;
 
   var HOP_MS = 520;
   var EXIT_MS = 640;
@@ -22,10 +20,6 @@
 
   function reduced() {
     return motion.matches;
-  }
-
-  function active() {
-    return hovering || focused;
   }
 
   function clamp(value, min, max) {
@@ -160,7 +154,7 @@
   }
 
   function tick() {
-    if (!playing || !active() || reduced()) {
+    if (!playing || reduced()) {
       stop();
       return;
     }
@@ -221,7 +215,7 @@
   }
 
   function start() {
-    if (reduced() || playing || !active()) return;
+    if (reduced() || playing) return;
     playing = true;
     started = performance.now();
     frame = requestAnimationFrame(tick);
@@ -237,35 +231,18 @@
   }
 
   function sync() {
-    if (active() && !reduced()) start();
+    if (!reduced()) start();
     else stop();
   }
-
-  function enter() {
-    hovering = true;
-    sync();
-  }
-  function leave() {
-    hovering = false;
-    sync();
-  }
-
-  title.addEventListener("pointerenter", enter);
-  title.addEventListener("pointerleave", leave);
-  title.addEventListener("mouseenter", enter);
-  title.addEventListener("mouseleave", leave);
-  link.addEventListener("focusin", function () {
-    focused = true;
-    sync();
-  });
-  link.addEventListener("focusout", function () {
-    focused = false;
-    sync();
-  });
 
   if (motion.addEventListener) {
     motion.addEventListener("change", sync);
   } else if (motion.addListener) {
     motion.addListener(sync);
   }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(sync);
+  }
+  sync();
 })();

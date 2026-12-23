@@ -17,6 +17,7 @@
     "home-novice": "novice",
     "home-filmi": "filmi",
     "home-kratki-strip": "kratki",
+    "home-kratki-pause": "kratki",
     "home-podkasti-strip": "podkasti",
     "home-pogovori": "pogovori",
     "home-pricevanja-strip": "pricevanja",

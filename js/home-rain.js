@@ -132,7 +132,7 @@
   }
 
   function newCount(n) {
-    if (n === 1) return "1 nov prispevek";
+    if (n === 1) return "Nov prispevek";
     if (n === 2) return "2 nova prispevka";
     if (n < 5) return n + " novi prispevki";
     return n + " novih prispevkov";
@@ -226,7 +226,7 @@
     if (slot.missed > 0) {
       var top = slot.missedTop;
       show("missed", "missed", newCount(slot.missed), "od vašega zadnjega obiska.", "#home-missed", "Preberi novo", false);
-      if (top) showPick("Med njimi:", top.href, top.title);
+      if (top) showPick(slot.missed === 1 ? "" : "Med njimi:", top.href, top.title);
       else showPick();
       return;
     }

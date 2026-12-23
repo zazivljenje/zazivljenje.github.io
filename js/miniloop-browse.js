@@ -7,14 +7,40 @@
   var dataNode = document.getElementById("ml-data");
   if (!dataNode) return;
 
-  var items;
-  try {
-    items = JSON.parse(dataNode.textContent || "[]");
+  function parseItems(text) {
+    var items = JSON.parse(text || "[]");
     if (typeof items === "string") items = JSON.parse(items);
-  } catch (err) {
+    return items;
+  }
+
+  function start(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    boot(items);
+  }
+
+  var src = dataNode.getAttribute("data-src");
+  if (src) {
+    fetch(src)
+      .then(function (res) {
+        if (!res.ok) throw new Error("miniloop " + res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        dataNode.textContent = text;
+        start(parseItems(text));
+      })
+      .catch(function () {});
     return;
   }
-  if (!Array.isArray(items) || !items.length) return;
+
+  try {
+    start(parseItems(dataNode.textContent));
+  } catch (err) {}
+})();
+
+function boot(items) {
+  var root = document.getElementById("ml-browse");
+  if (!root) return;
 
   var qEl = root.querySelector("[data-ml-q]");
   var gpcEl = root.querySelector("[data-ml-gpc]");
@@ -639,4 +665,4 @@
   }
 
   render();
-})();
+}

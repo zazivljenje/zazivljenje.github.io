@@ -4,6 +4,7 @@
   var backdrop = document.getElementById("site-drawer-backdrop");
   var mount = drawer.querySelector(".site-drawer__mount");
   var closeTimer;
+  var pending = {};
 
   function fillMount(tpl) {
     if (tpl.content) {
@@ -11,6 +12,55 @@
     } else {
       mount.innerHTML = tpl.innerHTML;
     }
+  }
+
+  function drawerSelector(id) {
+    var safe = window.CSS && CSS.escape ? CSS.escape(id) : String(id).replace(/"/g, "");
+    return '[data-drawer="' + safe + '"]';
+  }
+
+  function fragmentUrl(id, trigger) {
+    var href = trigger && trigger.getAttribute && trigger.getAttribute("href");
+    if (!href) {
+      var node = document.querySelector(drawerSelector(id) + "[href]");
+      href = node && node.getAttribute("href");
+    }
+    if (!href || href.charAt(0) === "#") return "";
+    try {
+      var url = new URL(href, location.href);
+      if (url.origin !== location.origin) return "";
+      var path = url.pathname;
+      if (path.slice(-1) !== "/") path += "/";
+      return path + "drawer.html";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function ensureTemplate(id, trigger) {
+    var existing = document.getElementById("drawer-" + id);
+    if (existing) return Promise.resolve(existing);
+    if (pending[id]) return pending[id];
+    var src = fragmentUrl(id, trigger);
+    if (!src) return Promise.reject(new Error("no drawer"));
+    pending[id] = fetch(src, { credentials: "same-origin" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("drawer " + res.status);
+        return res.text();
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var tpl = doc.getElementById("drawer-" + id) || doc.querySelector("template");
+        if (!tpl) throw new Error("missing template");
+        var imported = document.importNode(tpl, true);
+        imported.id = "drawer-" + id;
+        document.body.appendChild(imported);
+        return imported;
+      });
+    pending[id].catch(function () {
+      delete pending[id];
+    });
+    return pending[id];
   }
 
   function openDrawer(id, trigger) {
@@ -66,6 +116,12 @@
     }
   }
 
+  function openWhenReady(id, trigger) {
+    return ensureTemplate(id, trigger).then(function () {
+      openDrawer(id, trigger);
+    });
+  }
+
   document.addEventListener("click", function (event) {
     var copyBtn = event.target.closest("[data-copy]");
     if (copyBtn) {
@@ -118,9 +174,11 @@
     if (!trigger) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button === 1) return;
     var id = trigger.getAttribute("data-drawer");
-    if (!id || !document.getElementById("drawer-" + id)) return;
+    if (!id) return;
     event.preventDefault();
-    openDrawer(id, trigger);
+    openWhenReady(id, trigger).catch(function () {
+      if (trigger.href) location.href = trigger.href;
+    });
   });
 
   document.addEventListener("keydown", function (event) {
@@ -129,8 +187,9 @@
 
   function openFromHash() {
     var hash = location.hash.replace(/^#/, "");
-    if (hash && document.getElementById("drawer-" + hash)) {
-      openDrawer(hash);
+    if (hash) {
+      var trigger = document.querySelector(drawerSelector(hash));
+      openWhenReady(hash, trigger).catch(function () {});
       return;
     }
     var fallback = document.querySelector("template[data-drawer-default]");

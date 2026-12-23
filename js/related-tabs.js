@@ -105,9 +105,11 @@
   function linkDrawers(root) {
     root.querySelectorAll(".home-card--related a[href]").forEach(function (link) {
       if (link.hasAttribute("data-tecaj-open")) return;
-      var parts = new URL(link.href, location.href).pathname.split("/").filter(Boolean);
+      var href = new URL(link.href, location.href);
+      if (href.origin !== location.origin) return;
+      var parts = href.pathname.split("/").filter(Boolean);
       var slug = parts[parts.length - 1];
-      if (slug && document.getElementById("drawer-" + slug)) link.setAttribute("data-drawer", slug);
+      if (slug) link.setAttribute("data-drawer", slug);
     });
   }
 
