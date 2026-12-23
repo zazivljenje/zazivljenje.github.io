@@ -249,6 +249,50 @@
     }
   }
 
+  function fold(value) {
+    return String(value || "").toLocaleLowerCase("sl");
+  }
+
+  function titleWords(text) {
+    return fold(text).split(/[^a-zčćđšž0-9]+/).filter(Boolean);
+  }
+
+  function stem(word) {
+    var value = fold(word).replace(/[^a-zčćđšž0-9]/g, "");
+    if (value.length >= 4) return value.slice(0, -1);
+    return value;
+  }
+
+  function sameTitle(hay, name) {
+    var wanted = titleWords(name);
+    var found = titleWords(hay);
+    if (!wanted.length) return false;
+    return wanted.every(function (word) {
+      var root = stem(word);
+      return found.some(function (bit) {
+        return bit === word || stem(bit) === root;
+      });
+    });
+  }
+
+  /* Exact title, italic lead parts, or an inflected form such as Juho črk. */
+  function leadHasTitle(lead, title, parts) {
+    var name = fold(title);
+    if (!name) return false;
+    var hay = fold(lead);
+    if (hay.indexOf(name) !== -1) return true;
+    if (parts && parts.length) {
+      for (var i = 0; i < parts.length; i++) {
+        var part = parts[i];
+        if (!part || !part.italic || part.text == null) continue;
+        var bit = fold(part.text);
+        if (!bit) continue;
+        if (bit === name || hay.indexOf(bit) !== -1 || sameTitle(bit, name)) return true;
+      }
+    }
+    return sameTitle(hay, name);
+  }
+
   function paint() {
     note.removeAttribute("data-rain");
     if (slot.movie === "pending") {
@@ -271,7 +315,7 @@
       var pickLead = pickItem.label || pickItem.title;
       var pickDrawer = pickItem.drawer || "";
       show("pick", "pick", pickLead, "", pickItem.href, "Odpri", false, pickDrawer, pickItem.leadParts);
-      if (pickLead && pickItem.title && pickLead.indexOf(pickItem.title) !== -1) {
+      if (leadHasTitle(pickLead, pickItem.title, pickItem.leadParts)) {
         showPick();
       } else {
         showPick("", pickItem.href, pickItem.title, "", "", pickDrawer);

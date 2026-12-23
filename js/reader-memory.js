@@ -657,7 +657,7 @@
         title: view.play.title,
         label: playInvite(view.play.title),
         leadParts: playInviteLeadParts(view.play.title),
-        drawer: view.play.drawer || "",
+        drawer: view.play.drawer || view.play.id || "",
         kind: "play"
       };
     }
