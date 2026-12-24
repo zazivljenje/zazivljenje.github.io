@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Za življenje//Koledar//SL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Svetopisemski maraton – Za življenje! (četrtek)
+X-WR-TIMEZONE:Europe/Ljubljana
+BEGIN:VTIMEZONE
+TZID:Europe/Ljubljana
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+
+BEGIN:VEVENT
+UID:dogodek-2027-01-21-svetopisemski-maraton@zazivljenje.com
+DTSTAMP:20261224T074343Z
+DTSTART:20270121T160000Z
+DTEND:20270121T200000Z
+SUMMARY:Svetopisemski maraton – Za življenje! (četrtek)
+DESCRIPTION:Svetopisemski maraton – Za življenje! Letos ponovno skupaj beremo Sveto pismo za življenje. V rezerviranih terminih bomo molili za življenje. Kdaj? Četrtek\, 21. januar 2027\, med 17. in 21. uro. Drugo srečanje: sobota\, 23. januar 2027\, med 17. in 20. uro. Prijava: Pridruži se nam! https://forms.gle/7BqaYwMvZGf47aoS8
+
+
+
+URL:https://forms.gle/7BqaYwMvZGf47aoS8
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Svetopisemski maraton – Za življenje! (četrtek)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+END:VCALENDAR

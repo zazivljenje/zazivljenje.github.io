@@ -25,7 +25,7 @@ END:VTIMEZONE
 
 BEGIN:VEVENT
 UID:dogodek-2026-11-e-priprava@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20270301
 SUMMARY:E-priprava na zakon
@@ -46,7 +46,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:debatni-klub-usidrani@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART;TZID=Europe/Ljubljana:20261013T200000
 DTEND;TZID=Europe/Ljubljana:20261013T220000
 RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20271012T200000Z
@@ -67,7 +67,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:mali-pohod-kurescek@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART;TZID=Europe/Ljubljana:20261008T170000
 DTEND;TZID=Europe/Ljubljana:20261008T190000
 RRULE:FREQ=MONTHLY;BYDAY=2TH
@@ -89,7 +89,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-19-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270119T163000Z
 DTEND:20270119T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -108,8 +108,27 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
+UID:dogodek-2027-01-21-svetopisemski-maraton@zazivljenje.com
+DTSTAMP:20261224T074343Z
+DTSTART:20270121T160000Z
+DTEND:20270121T200000Z
+SUMMARY:Svetopisemski maraton – Za življenje! (četrtek)
+DESCRIPTION:Svetopisemski maraton – Za življenje! Letos ponovno skupaj beremo Sveto pismo za življenje. V rezerviranih terminih bomo molili za življenje. Kdaj? Četrtek\, 21. januar 2027\, med 17. in 21. uro. Drugo srečanje: sobota\, 23. januar 2027\, med 17. in 20. uro. Prijava: Pridruži se nam! https://forms.gle/7BqaYwMvZGf47aoS8
+
+
+
+URL:https://forms.gle/7BqaYwMvZGf47aoS8
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Svetopisemski maraton – Za življenje! (četrtek)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
 UID:dogodek-2027-01-21-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270121T163000Z
 DTEND:20270121T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -128,8 +147,27 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
+UID:dogodek-2027-01-23-svetopisemski-maraton@zazivljenje.com
+DTSTAMP:20261224T074343Z
+DTSTART:20270123T160000Z
+DTEND:20270123T190000Z
+SUMMARY:Svetopisemski maraton – Za življenje! (sobota)
+DESCRIPTION:Svetopisemski maraton – Za življenje! Letos ponovno skupaj beremo Sveto pismo za življenje. V rezerviranih terminih bomo molili za življenje. Kdaj? Sobota\, 23. januar 2027\, med 17. in 20. uro. Prvo srečanje: četrtek\, 21. januar 2027\, med 17. in 21. uro. Prijava: Pridruži se nam! https://forms.gle/7BqaYwMvZGf47aoS8
+
+
+
+URL:https://forms.gle/7BqaYwMvZGf47aoS8
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Svetopisemski maraton – Za življenje! (sobota)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
 UID:dogodek-2027-01-24-nenacrtovana-pota-grosuplje@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270124T160000Z
 DURATION:PT1H30M
 SUMMARY:Nenačrtovana pota v Grosupljem
@@ -150,7 +188,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-logoterapija-mladostniki-ii@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270129T150000Z
 DTEND:20270130T153000Z
 SUMMARY:Logoterapija in delo z mladostniki II
@@ -171,7 +209,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-02-16-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270216T163000Z
 DTEND:20270216T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -192,7 +230,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-02-18-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270218T163000Z
 DTEND:20270218T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -213,7 +251,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-03-16-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270316T163000Z
 DTEND:20270316T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -234,7 +272,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-03-18-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270318T163000Z
 DTEND:20270318T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -255,7 +293,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-04-15-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270415T153000Z
 DTEND:20270415T170000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -276,7 +314,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-04-20-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270420T153000Z
 DTEND:20270420T170000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -297,7 +335,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-05-18-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270518T153000Z
 DTEND:20270518T170000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -318,7 +356,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-05-20-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270520T153000Z
 DTEND:20270520T170000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -339,7 +377,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-05-omame-zasvojenosti-logoterapija@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270521T140000Z
 DTEND:20270522T143000Z
 SUMMARY:Omame in zasvojenosti kot izziv za terapevtsko in preventivno delo
@@ -360,7 +398,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-06-partnerska-terapija-logoterapija@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270604T140000Z
 DTEND:20270605T143000Z
 SUMMARY:Partnerska terapija skozi oči logoterapije
@@ -381,7 +419,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-07-uvod-v-logoterapijo@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270702T140000Z
 DTEND:20270703T133000Z
 SUMMARY:Uvod v logoterapijo
@@ -402,7 +440,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-09-uvod-v-logoterapijo@zazivljenje.com
-DTSTAMP:20261224T064531Z
+DTSTAMP:20261224T074343Z
 DTSTART:20270910T140000Z
 DTEND:20270911T133000Z
 SUMMARY:Uvod v logoterapijo

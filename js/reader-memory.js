@@ -554,18 +554,27 @@
     return count + " novic";
   }
 
+  var PLAY_ACCUSATIVE = {
+    "Križanka": "Križanko",
+    "Juha črk": "Juho črk",
+    "Beseda dneva": "Besedo dneva",
+    "Štorkljina dostava": "Štorkljino dostavo",
+    "Božična zračna pošta": "Božično zračno pošto"
+  };
+
   function playInviteParts(title) {
     var name = String(title || "");
+    var inflected = PLAY_ACCUSATIVE[name] || name;
     if (name === "Juha črk") {
       return {
         prefix: "Si danes že preizkusil(a) kakšno igro? Pokusi ",
-        link: "Juho črk",
+        link: inflected,
         suffix: "!"
       };
     }
     return {
       prefix: "Si danes že preizkusil(a) kakšno igro? Igraj ",
-      link: name,
+      link: inflected,
       suffix: /!$/.test(name) ? "" : "!"
     };
   }
