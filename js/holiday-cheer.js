@@ -2,7 +2,7 @@
   var root = document.getElementById("holiday-cheer");
   if (!root) return;
 
-  var STORE = "zz.holiday.closed.2026";
+  var STORE = "zz.holiday.closed";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var textEl = document.getElementById("holiday-cheer-text");
   var closeBtn = document.getElementById("holiday-cheer-close");
@@ -20,29 +20,55 @@
     }).format(now);
   }
 
+  function isLocalPreview() {
+    return location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  }
+
   function previewPhase() {
-    var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-    if (!local) return "";
+    if (!isLocalPreview()) return "";
     var preview = new URLSearchParams(location.search).get("prazniki");
     if (preview === "bozic" || preview === "novo") return preview;
     return "";
+  }
+
+  function previewNow() {
+    if (!isLocalPreview()) return null;
+    var raw = new URLSearchParams(location.search).get("danes");
+    if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
+    return new Date(raw + "T12:00:00+01:00");
+  }
+
+  function ljubljanaParts(now) {
+    var ymd = ljubljanaYmd(now);
+    return {
+      year: Number(ymd.slice(0, 4)),
+      month: ymd.slice(5, 7),
+      day: ymd.slice(8, 10)
+    };
+  }
+
+  function newYearFor(now) {
+    var parts = ljubljanaParts(now);
+    if (parts.month === "01") return parts.year;
+    return parts.year + 1;
   }
 
   function phaseFor(now) {
     var preview = previewPhase();
     if (preview === "bozic") return "christmas";
     if (preview === "novo") return "newyear";
-    var ymd = ljubljanaYmd(now);
-    if (ymd >= "2026-12-24" && ymd <= "2026-12-26") return "christmas";
-    if (ymd >= "2026-12-27" && ymd <= "2027-01-01") return "newyear";
+    var parts = ljubljanaParts(now);
+    if (parts.month === "12" && parts.day >= "24" && parts.day <= "26") return "christmas";
+    if (parts.month === "12" && parts.day >= "27") return "newyear";
+    if (parts.month === "01" && parts.day === "01") return "newyear";
     return "";
   }
 
-  function copyFor(phase) {
+  function copyFor(phase, year) {
     if (phase === "christmas") {
-      return "Hvala, da nas spremljate! Vesel božič in srečno novo leto 2027!";
+      return "Hvala, da nas spremljate! Vesel božič in srečno novo leto " + year + "!";
     }
-    return "Hvala, da nas spremljate! Srečno novo leto 2027!";
+    return "Hvala, da nas spremljate! Srečno novo leto " + year + "!";
   }
 
   function greeted() {
@@ -383,15 +409,19 @@
     if (sparkCanvas) resizeCardCanvas(sparkCanvas);
   }
 
-  var phase = phaseFor(new Date());
+  var now = previewNow() || new Date();
+  var phase = phaseFor(now);
   if (!phase) return;
+
+  var year = newYearFor(now);
+  STORE = "zz.holiday.closed." + year;
 
   if (!reduceMotion) startSnow();
   window.addEventListener("resize", onResize);
 
   if (greeted() && !previewPhase()) return;
 
-  textEl.textContent = copyFor(phase);
+  textEl.textContent = copyFor(phase, year);
   root.hidden = false;
   root.classList.add("is-in");
   if (!reduceMotion) window.requestAnimationFrame(startSparks);
