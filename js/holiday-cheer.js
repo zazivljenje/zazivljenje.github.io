@@ -11,15 +11,6 @@
   var snowRaf = 0;
   var sparkRaf = 0;
 
-  function ljubljanaYmd(now) {
-    return new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Europe/Ljubljana",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    }).format(now);
-  }
-
   function isLocalPreview() {
     return location.hostname === "localhost" || location.hostname === "127.0.0.1";
   }
@@ -35,20 +26,21 @@
     if (!isLocalPreview()) return null;
     var raw = new URLSearchParams(location.search).get("danes");
     if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
-    return new Date(raw + "T12:00:00+01:00");
+    return new Date(raw + "T12:00:00");
   }
 
-  function ljubljanaParts(now) {
-    var ymd = ljubljanaYmd(now);
+  function localParts(now) {
+    var month = now.getMonth() + 1;
+    var day = now.getDate();
     return {
-      year: Number(ymd.slice(0, 4)),
-      month: ymd.slice(5, 7),
-      day: ymd.slice(8, 10)
+      year: now.getFullYear(),
+      month: month < 10 ? "0" + month : String(month),
+      day: day < 10 ? "0" + day : String(day)
     };
   }
 
   function newYearFor(now) {
-    var parts = ljubljanaParts(now);
+    var parts = localParts(now);
     if (parts.month === "01") return parts.year;
     return parts.year + 1;
   }
@@ -57,7 +49,7 @@
     var preview = previewPhase();
     if (preview === "bozic") return "christmas";
     if (preview === "novo") return "newyear";
-    var parts = ljubljanaParts(now);
+    var parts = localParts(now);
     if (parts.month === "12" && parts.day >= "24" && parts.day <= "26") return "christmas";
     if (parts.month === "12" && parts.day >= "27") return "newyear";
     if (parts.month === "01" && parts.day === "01") return "newyear";
