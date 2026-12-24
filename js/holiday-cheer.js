@@ -65,13 +65,16 @@
 
   function greeted() {
     try {
-      return sessionStorage.getItem(STORE) === "1";
+      return localStorage.getItem(STORE) === "1" || sessionStorage.getItem(STORE) === "1";
     } catch (e) {
       return false;
     }
   }
 
   function markGreeted() {
+    try {
+      localStorage.setItem(STORE, "1");
+    } catch (e) {}
     try {
       sessionStorage.setItem(STORE, "1");
     } catch (e) {}
