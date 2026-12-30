@@ -94,7 +94,7 @@
       setTickerOpen(box.classList.contains("is-collapsed"));
     });
     try {
-      if (localStorage.getItem("loss-ticker-open") === "0") setTickerOpen(false);
+      if (localStorage.getItem("loss-ticker-open") === "1") setTickerOpen(true);
     } catch (err) {}
   }
 

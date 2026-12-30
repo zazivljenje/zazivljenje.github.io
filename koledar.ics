@@ -24,29 +24,8 @@ END:STANDARD
 END:VTIMEZONE
 
 BEGIN:VEVENT
-UID:dogodek-2026-11-e-priprava@zazivljenje.com
-DTSTAMP:20261224T093143Z
-DTSTART;VALUE=DATE:20261107
-DTEND;VALUE=DATE:20270301
-SUMMARY:E-priprava na zakon
-DESCRIPTION:Trimesečna e-priprava na zakon z voditelji zakoncema. Vključuje spletne skupine\, uvodno srečanje 7. novembra 2026 in skupni zaključni vikend v Domu duhovnosti Nazarje. https://www.iskreni.net/programi/e-priprava-na-zakon/
-
-LOCATION:Nazarje\, Slovenija
-
-GEO:46.285886;14.9203922
-
-URL:https://www.iskreni.net/programi/e-priprava-na-zakon/
-
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:E-priprava na zakon
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-
-BEGIN:VEVENT
 UID:debatni-klub-usidrani@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART;TZID=Europe/Ljubljana:20261013T200000
 DTEND;TZID=Europe/Ljubljana:20261013T220000
 RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20271012T200000Z
@@ -66,8 +45,29 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
+UID:dogodek-2026-11-e-priprava@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20270301
+SUMMARY:E-priprava na zakon
+DESCRIPTION:Trimesečna e-priprava na zakon z voditelji zakoncema. Vključuje spletne skupine\, uvodno srečanje 7. novembra 2026 in skupni zaključni vikend v Domu duhovnosti Nazarje. https://www.iskreni.net/programi/e-priprava-na-zakon/
+
+LOCATION:Nazarje\, Slovenija
+
+GEO:46.285886;14.9203922
+
+URL:https://www.iskreni.net/programi/e-priprava-na-zakon/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:E-priprava na zakon
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
 UID:mali-pohod-kurescek@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART;TZID=Europe/Ljubljana:20261008T170000
 DTEND;TZID=Europe/Ljubljana:20261008T190000
 RRULE:FREQ=MONTHLY;BYDAY=2TH
@@ -89,7 +89,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-19-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270119T163000Z
 DTEND:20270119T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -109,7 +109,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-21-svetopisemski-maraton@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270121T160000Z
 DTEND:20270121T200000Z
 SUMMARY:Svetopisemski maraton – Za življenje! (četrtek)
@@ -128,7 +128,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-21-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270121T163000Z
 DTEND:20270121T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -148,7 +148,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-23-svetopisemski-maraton@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270123T160000Z
 DTEND:20270123T190000Z
 SUMMARY:Svetopisemski maraton – Za življenje! (sobota)
@@ -167,7 +167,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-01-24-nenacrtovana-pota-grosuplje@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270124T160000Z
 DURATION:PT1H30M
 SUMMARY:Nenačrtovana pota v Grosupljem
@@ -187,8 +187,29 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
+UID:dogodek-2027-01-28-modra-zenska@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART:20270128T163000Z
+DTEND:20270128T193000Z
+SUMMARY:Modra ženska
+DESCRIPTION:Delavnica za ženske v perimenopavzi ali menopavzi. V varnem okolju obravnava telesne\, čustvene in psihološke spremembe tega življenjskega obdobja. Traja tri ure. Cena: 79 €. Natančne informacije o lokaciji prejmete v tednu pred izvedbo. Kdaj? 28. januar 2027 ob 17.30 Kje? Brezovica pri Ljubljani Prijava: iskreni.net https://www.iskreni.net/programi/modra-zenska/
+
+LOCATION:Brezovica pri Ljubljani\, Slovenija
+
+GEO:46.0242349;14.4179373
+
+URL:https://www.iskreni.net/programi/modra-zenska/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Modra ženska
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
 UID:dogodek-2027-01-logoterapija-mladostniki-ii@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270129T150000Z
 DTEND:20270130T153000Z
 SUMMARY:Logoterapija in delo z mladostniki II
@@ -208,8 +229,90 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
+UID:dogodek-2027-01-30-drzni-pustolovec@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART:20270130T080000Z
+DURATION:PT1H30M
+SUMMARY:Drzni pustolovec (oče in sin\, 9–12 let)
+DESCRIPTION:Štiriurna delavnica na prostem za fante med 9. in 12. letom ter njihove očete: skupne aktivnosti\, pogovor in krepitev zaupanja. Cena: 79 € za par. Udeležba na lastno odgovornost. Natančne informacije o lokaciji prejmete v tednu pred izvedbo. Prijava: iskreni.net. https://www.iskreni.net/programi/drzni-pustolovec/
+
+LOCATION:Preska\, Medvode\, Slovenija
+
+GEO:46.1379153;14.4121788
+
+URL:https://www.iskreni.net/programi/drzni-pustolovec/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Drzni pustolovec (oče in sin\, 9–12 let)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dogodek-2027-02-05-cudovita-princesa@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART:20270205T163000Z
+DURATION:PT1H30M
+SUMMARY:Čudovita princesa (mama in hči\, 9–12 let)
+DESCRIPTION:Zabavna in poučna delavnica za deklice med 9. in 12. letom ter njihove mame. Starosti primerna predstavitev odraščanja in voden pogovor mama–hči. Cena: 79 € za par. Natančno lokacijo prejmete v tednu pred izvedbo. Prijava in podrobnosti: iskreni.net. https://www.iskreni.net/programi/cudovita-princesa/
+
+LOCATION:Ljubljana\, Slovenija
+
+
+URL:https://www.iskreni.net/programi/cudovita-princesa/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Čudovita princesa (mama in hči\, 9–12 let)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dogodek-2027-02-06-e-priprava@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270531
+SUMMARY:E-priprava na zakon (pomlad 2027)
+DESCRIPTION:Trimesečna e-priprava na zakon z voditelji zakoncema. Vključuje spletne skupine\, uvodno srečanje 6. februarja 2027 in skupni zaključni vikend od 28. do 30. maja 2027 v Domu duhovnosti Nazarje. Uvodno srečanje običajno poteka dopoldne v Ljubljani\, na Brezovici ali prek spleta. Cena: 120 € za par\, če sta oba študenta\; 160 €\, če sta oba zaposlena\; sicer 140 €. Namestitev in polni penzion zaključnega vikenda se doplačata v domu. Prijava: iskreni.net. https://www.iskreni.net/programi/e-priprava-na-zakon/
+
+LOCATION:Nazarje\, Slovenija
+
+GEO:46.285886;14.9203922
+
+URL:https://www.iskreni.net/programi/e-priprava-na-zakon/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:E-priprava na zakon (pomlad 2027)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dogodek-2027-02-12-nepopolno-starsevstvo-verzej@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270215
+SUMMARY:(Ne)popolno starševstvo
+DESCRIPTION:Tematski seminar o tem\, kakšno dediščino sta prejela od svojih staršev\, kaj največ lahko data svojim otrokom\, kako vzgajati in kakšna je vloga staršev skozi različna starostna obdobja otrok. Na tej izvedbi bo organizirano tudi varstvo za otroke. Kdaj? 12.–14. februar 2027 Kje? Penzion Mavrica\, Veržej Cena / prijava: kotizacija DiŽ 85\,00 € za par oziroma 115\,00 €\, če pridejo tudi otroci\; namestitev in dva polna penziona za dve osebi 186\,00 €. Prijava in podrobnosti: diz.si. Dodatne informacije: brigita@diz.si\, 070 410 555. https://www.diz.si/dogodek/nepopolno-starsevstvo-12-14-2-2027-verzej/
+
+LOCATION:Veržej\, Slovenija
+
+
+URL:https://www.diz.si/dogodek/nepopolno-starsevstvo-12-14-2-2027-verzej/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:(Ne)popolno starševstvo
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
 UID:dogodek-2027-02-16-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270216T163000Z
 DTEND:20270216T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -230,7 +333,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-02-18-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270218T163000Z
 DTEND:20270218T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -250,8 +353,88 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
+UID:dogodek-2027-03-05-sredi-hrupa-catez@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:Sredi hrupa prepoznati Božji glas (Čatež)
+DESCRIPTION:Nadaljevalni seminar\, ki ga vodita Dani in Vilma Siter\, ustanovitelja Družine in Življenja. Seminarja se lahko udeležita le zakonca\, ki sta se že udeležila temeljnega seminarja Nepozabni trenutki za naju. Kdaj? 5.–7. marec 2027 Kje? Hotel Terme\, Čatež Cena / prijava: kotizacija DiŽ 85\,00 € za par\; namestitev\, dva polna penziona\, turistična taksa in prijavnina za dve osebi 327\,00 €. Prijava in podrobnosti: diz.si. Dodatne informacije: brigita@diz.si\, 070 410 555. https://www.diz.si/dogodek/sredi-hrupa-prepoznati-bozji-glas-5-7-3-2027-catez/
+
+LOCATION:Čatež ob Savi\, Slovenija
+
+
+URL:https://www.diz.si/dogodek/sredi-hrupa-prepoznati-bozji-glas-5-7-3-2027-catez/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sredi hrupa prepoznati Božji glas (Čatež)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dogodek-2027-03-05-ta-mladi-in-ta-stari-kancevci@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:Ta mladi in ta stari
+DESCRIPTION:Tematski seminar z medgeneracijsko tematiko za mlade in stare\, za tiste\, ki živijo skupaj\, in za tiste\, ki so se odselili. Obravnava sobivanje generacij\, vpliv na zakon in družino ter vprašanje\, kako »zapustiti starše«. Na tej izvedbi bo organizirano tudi varstvo za otroke. Poleg pričevalskih parov sodeluje zakonski in družinski terapevt Miha Ruparčič. Kdaj? 5.–7. marec 2027 Kje? Dom duhovnosti Kančevci Cena / prijava: kotizacija DiŽ 115\,00 € za par oziroma 145\,00 €\, če pridejo tudi otroci\; namestitev in dva polna penziona za dve osebi 140\,00 €. Prijava in podrobnosti: diz.si. Dodatne informacije: brigita@diz.si\, 070 410 555. https://www.diz.si/dogodek/ta-mladi-in-ta-stari-5-7-3-2027-kancevci/
+
+LOCATION:Kančevci\, Slovenija
+
+
+URL:https://www.diz.si/dogodek/ta-mladi-in-ta-stari-5-7-3-2027-kancevci/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ta mladi in ta stari
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dogodek-2027-03-06-cudovita-princesa@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART:20270306T083000Z
+DURATION:PT1H30M
+SUMMARY:Čudovita princesa (mama in hči\, 9–12 let)
+DESCRIPTION:Zabavna in poučna delavnica za deklice med 9. in 12. letom ter njihove mame. Starosti primerna predstavitev odraščanja in voden pogovor mama–hči. Cena: 79 € za par. Natančno lokacijo prejmete v tednu pred izvedbo. Prijava in podrobnosti: iskreni.net. https://www.iskreni.net/programi/cudovita-princesa/
+
+LOCATION:Ljubljana\, Slovenija
+
+
+URL:https://www.iskreni.net/programi/cudovita-princesa/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Čudovita princesa (mama in hči\, 9–12 let)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dogodek-2027-03-12-nepozabni-trenutki-izola@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270315
+SUMMARY:Nepozabni trenutki za naju (Izola)
+DESCRIPTION:Temeljni seminar za zakonce. Nekaj dni samo za vajin zakonski odnos: pasti življenja v dvoje\, pogovor in reševanje sporov\, kaj mora žena vedeti o možu in mož o ženi ter kako vzpostaviti in vzdrževati intimnost. Kdaj? 12.–14. marec 2027 Kje? Izola Cena / prijava: kotizacija DiŽ 95\,00 € za par. Namestitev poravnata na recepciji\; podrobnosti so na strani dogodka. Prijava: diz.si. Dodatne informacije: brigita@diz.si\, 070 410 555. https://www.diz.si/dogodek/nepozabni-trenutki-za-naju-12-14-3-2027-izola/
+
+LOCATION:Izola\, Slovenija
+
+
+URL:https://www.diz.si/dogodek/nepozabni-trenutki-za-naju-12-14-3-2027-izola/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Nepozabni trenutki za naju (Izola)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
 UID:dogodek-2027-03-16-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270316T163000Z
 DTEND:20270316T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -272,7 +455,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-03-18-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270318T163000Z
 DTEND:20270318T180000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -292,8 +475,69 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
+UID:dogodek-2027-03-19-sredi-hrupa-izola@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270322
+SUMMARY:Sredi hrupa prepoznati Božji glas (Izola)
+DESCRIPTION:Nadaljevalni seminar\, ki ga vodita Dani in Vilma Siter\, ustanovitelja Družine in Življenja. Seminarja se lahko udeležita le zakonca\, ki sta se že udeležila temeljnega seminarja Nepozabni trenutki za naju. Kdaj? 19.–21. marec 2027 Kje? Hotel Belvedere\, Izola Cena / prijava: kotizacija DiŽ 85\,00 € za par\; namestitev\, dva polna penziona\, turistična taksa in prijavnina za dve osebi 285\,00 €. Prijava in podrobnosti: diz.si. Dodatne informacije: brigita@diz.si\, 070 410 555. https://www.diz.si/dogodek/sredi-hrupa-prepoznati-bozji-glas-19-21-3-2027-izola/
+
+LOCATION:Izola\, Slovenija
+
+
+URL:https://www.diz.si/dogodek/sredi-hrupa-prepoznati-bozji-glas-19-21-3-2027-izola/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sredi hrupa prepoznati Božji glas (Izola)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dogodek-2027-04-09-najin-zakon-zrelih-letih-rogla@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:Najin zakon v zrelih letih
+DESCRIPTION:Tematski seminar za zakonce\, ki so poročeni dlje časa\, katerih otroci počasi odhajajo od doma in ki so na prehodu iz službe v upokojitev. Dobrodošli so tudi zakonci\, ki se želijo pripraviti na čas\, ko bodo otroci odšli. Teme vključujejo odhajanje otrok\, skrb za ostarele starše\, dediščino in spolnost v zrelih letih. Kdaj? 9.–11. april 2027 Kje? Hotel Rogla Cena / prijava: kotizacija DiŽ 85\,00 € za par\; namestitev\, dva polna penziona\, turistična taksa in prijavnina za dve osebi 338\,00 €. Prijava in podrobnosti: diz.si. Dodatne informacije: brigita@diz.si\, 070 410 555. https://www.diz.si/dogodek/najin-zakon-v-zrelih-letih-9-11-4-2027-rogla/
+
+LOCATION:Rogla\, Slovenija
+
+
+URL:https://www.diz.si/dogodek/najin-zakon-v-zrelih-letih-9-11-4-2027-rogla/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Najin zakon v zrelih letih
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dogodek-2027-04-09-divji-bojevnik@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART:20270409T153000Z
+DTEND:20270409T183000Z
+SUMMARY:Divji bojevnik
+DESCRIPTION:Triurna delavnica za očete in sinove v puberteti (približno 12–15 let) o spremljanju sina v odraščanju. Del vsebine imajo fantje in očetje ločeno\, del skupaj. Cena: 79 € za oba. Prijava: iskreni.net. https://www.iskreni.net/programi/delavnica-za-ocete-in-sinove/
+
+LOCATION:Brezovica pri Ljubljani\, Slovenija
+
+GEO:46.0242349;14.4179373
+
+URL:https://www.iskreni.net/programi/delavnica-za-ocete-in-sinove/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Divji bojevnik
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
 UID:dogodek-2027-04-15-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270415T153000Z
 DTEND:20270415T170000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -313,8 +557,28 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
+UID:dogodek-2027-04-16-skrivnostna-lepotica@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART:20270416T153000Z
+DURATION:PT1H30M
+SUMMARY:Skrivnostna lepotica (mama in hči\, 13–15 let)
+DESCRIPTION:Aktivna delavnica za dekleta med 13. in 15. letom ter njihove mame: odraščanje\, spolno dozorevanje in voden pogovor. Cena: 79 € za par. Prijava: iskreni.net. https://www.iskreni.net/programi/skrivnostna-lepotica/
+
+LOCATION:Ljubljana\, Slovenija
+
+
+URL:https://www.iskreni.net/programi/skrivnostna-lepotica/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Skrivnostna lepotica (mama in hči\, 13–15 let)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
 UID:dogodek-2027-04-20-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270420T153000Z
 DTEND:20270420T170000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -334,8 +598,29 @@ END:VALARM
 END:VEVENT
 
 BEGIN:VEVENT
+UID:dogodek-2027-05-15-drzni-pustolovec@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART:20270515T070000Z
+DURATION:PT1H30M
+SUMMARY:Drzni pustolovec (oče in sin\, 9–12 let)
+DESCRIPTION:Štiriurna delavnica na prostem za fante med 9. in 12. letom ter njihove očete: skupne aktivnosti\, pogovor in krepitev zaupanja. Cena: 79 € za par. Udeležba na lastno odgovornost. Natančne informacije o lokaciji prejmete v tednu pred izvedbo. Prijava: iskreni.net. https://www.iskreni.net/programi/drzni-pustolovec/
+
+LOCATION:Preska\, Medvode\, Slovenija
+
+GEO:46.1379153;14.4121788
+
+URL:https://www.iskreni.net/programi/drzni-pustolovec/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Drzni pustolovec (oče in sin\, 9–12 let)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
 UID:dogodek-2027-05-18-varen-pristan-maribor@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270518T153000Z
 DTEND:20270518T170000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Maribor)
@@ -356,7 +641,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-05-20-varen-pristan-ljubljana@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270520T153000Z
 DTEND:20270520T170000Z
 SUMMARY:Varen pristan: skupina za podporo po izgubi v nosečnosti (Ljubljana)
@@ -377,7 +662,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-05-omame-zasvojenosti-logoterapija@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270521T140000Z
 DTEND:20270522T143000Z
 SUMMARY:Omame in zasvojenosti kot izziv za terapevtsko in preventivno delo
@@ -398,7 +683,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-06-partnerska-terapija-logoterapija@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270604T140000Z
 DTEND:20270605T143000Z
 SUMMARY:Partnerska terapija skozi oči logoterapije
@@ -419,7 +704,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-07-uvod-v-logoterapijo@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270702T140000Z
 DTEND:20270703T133000Z
 SUMMARY:Uvod v logoterapijo
@@ -440,7 +725,7 @@ END:VEVENT
 
 BEGIN:VEVENT
 UID:dogodek-2027-09-uvod-v-logoterapijo@zazivljenje.com
-DTSTAMP:20261224T093143Z
+DTSTAMP:20261230T173347Z
 DTSTART:20270910T140000Z
 DTEND:20270911T133000Z
 SUMMARY:Uvod v logoterapijo

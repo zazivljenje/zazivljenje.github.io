@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Za življenje//Koledar//SL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sredi hrupa prepoznati Božji glas (Izola)
+X-WR-TIMEZONE:Europe/Ljubljana
+BEGIN:VTIMEZONE
+TZID:Europe/Ljubljana
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+
+BEGIN:VEVENT
+UID:dogodek-2027-03-19-sredi-hrupa-izola@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270322
+SUMMARY:Sredi hrupa prepoznati Božji glas (Izola)
+DESCRIPTION:Nadaljevalni seminar\, ki ga vodita Dani in Vilma Siter\, ustanovitelja Družine in Življenja. Seminarja se lahko udeležita le zakonca\, ki sta se že udeležila temeljnega seminarja Nepozabni trenutki za naju. Kdaj? 19.–21. marec 2027 Kje? Hotel Belvedere\, Izola Cena / prijava: kotizacija DiŽ 85\,00 € za par\; namestitev\, dva polna penziona\, turistična taksa in prijavnina za dve osebi 285\,00 €. Prijava in podrobnosti: diz.si. Dodatne informacije: brigita@diz.si\, 070 410 555. https://www.diz.si/dogodek/sredi-hrupa-prepoznati-bozji-glas-19-21-3-2027-izola/
+
+LOCATION:Izola\, Slovenija
+
+
+URL:https://www.diz.si/dogodek/sredi-hrupa-prepoznati-bozji-glas-19-21-3-2027-izola/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sredi hrupa prepoznati Božji glas (Izola)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+END:VCALENDAR

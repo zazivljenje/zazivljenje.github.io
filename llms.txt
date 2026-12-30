@@ -55,7 +55,7 @@ Linking and quotation remain available to the extent permitted by law. Third-par
 - [Igre](https://zazivljenje.com/igre/): Vzemi si trenutek za kratek oddih in igro
 - [Vizualizacije](https://zazivljenje.com/vizualizacije/): Podatkovne zgodbe o kulturi življenja
 - [Tečaji](https://zazivljenje.com/tecaji/): Brezplačni spletni tečaji o življenju, družini in demografiji
-- [Razpisi in pravice za družine](https://zazivljenje.com/aplikacije/razpisi-in-pravice-za-druzine/): Odprti razpisi in trajne pravice z roki
+- [Razpisi in pravice za družine](https://zazivljenje.com/aplikacije/razpisi-in-pravice-za-druzine/): Otroški dodatek, starševski dopust, subvencija najemnine, pomoč ob rojstvu po občinah in odprti razpisi z roki
 - [Pričakujemo otroka](https://zazivljenje.com/aplikacije/pricakujemo-otroka/): Kalkulator otroškega dodatka in družinskih prejemkov
 - [Izračun dohodnine](https://zazivljenje.com/aplikacije/izracun-dohodnine/): Davčne olajšave za vzdrževane otroke
 - [Druge vsebine](https://zazivljenje.com/druge-vsebine/): Mednarodno pravo, dokumenti, predavanja, tečaji in povzetki knjig za kulturo življenja

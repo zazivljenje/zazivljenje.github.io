@@ -10,7 +10,7 @@
 <meta name="description" content="Resnična zgodba o sirotišnici v Cabu, ki se z ribiškim turnirjem bori za preživetje">
 <meta name="author" content="Za življenje!">
 <link rel="canonical" href="https://zazivljenje.com/rubrike/pogovor-ob-filmu/film-2026-10-blue-miracle/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.22e54b14c265a8065eed01509abc4d767a272a6827835f559290afdc822d846a.css" integrity="sha256-IuVLFMJlqAZe7QFQmrxNdnonKmgng19VkpCv3IIthGo=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.63226a0a8db124315d06f84b24930665b3c20ff374d73fca888b4c503a0c1e66.css" integrity="sha256-YyJqCo2xJDFdBvhLJJMGZbPCD/N01z/KiItMUDoMHmY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://zazivljenje.com/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://zazivljenje.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://zazivljenje.com/favicon-32x32.png">
@@ -153,33 +153,23 @@
         </div>
         <ul id="menu">
             <li>
-                <a href="https://zazivljenje.com/rubrike/pogovori-za-zivljenje/" title="Pogovori">
-                    <span>Pogovori</span>
+                <a href="https://zazivljenje.com/novice/" title="Novice">
+                    <span>Novice</span>
                 </a>
             </li>
             <li>
-                <a href="https://zazivljenje.com/rubrike/pricevanja-za-zivljenje/" title="Pričevanja">
-                    <span>Pričevanja</span>
+                <a href="https://zazivljenje.com/novice/slovenija/" title="Slovenija">
+                    <span>Slovenija</span>
                 </a>
             </li>
             <li>
-                <a href="https://zazivljenje.com/rubrike/pogovor-ob-filmu/" title="Filmi">
-                    <span>Filmi</span>
+                <a href="https://zazivljenje.com/aplikacije/razpisi-in-pravice-za-druzine/" title="Razpisi in pravice">
+                    <span>Razpisi in pravice</span>
                 </a>
             </li>
             <li>
-                <a href="https://zazivljenje.com/igre/" title="Igre">
-                    <span>Igre</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://zazivljenje.com/knjige/" title="Knjige">
-                    <span>Knjige</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://zazivljenje.com/izdelki/" title="Izdelki">
-                    <span>Izdelki</span>
+                <a href="https://zazivljenje.com/rubrike/dogodki/" title="Dogodki">
+                    <span>Dogodki</span>
                 </a>
             </li>
             <li>
@@ -187,15 +177,21 @@
                     <span>Aplikacije</span>
                 </a>
             </li>
-            <li>
-                <a href="https://zazivljenje.com/druge-vsebine/" title="Druge vsebine">
-                    <span>Druge vsebine</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://zazivljenje.com/archive/" title="Arhiv">
-                    <span>Arhiv</span>
-                </a>
+            <li class="menu-more">
+                <details>
+                    <summary>Več</summary>
+                    <ul>
+                        <li><a href="https://zazivljenje.com/rubrike/pogovori-za-zivljenje/"><span>Pogovori</span></a></li>
+                        <li><a href="https://zazivljenje.com/rubrike/pricevanja-za-zivljenje/"><span>Pričevanja</span></a></li>
+                        <li><a href="https://zazivljenje.com/rubrike/podkasti/"><span>Podkasti</span></a></li>
+                        <li><a href="https://zazivljenje.com/rubrike/pogovor-ob-filmu/"><span>Filmi</span></a></li>
+                        <li><a href="https://zazivljenje.com/knjige/"><span>Knjige</span></a></li>
+                        <li><a href="https://zazivljenje.com/igre/"><span>Igre</span></a></li>
+                        <li><a href="https://zazivljenje.com/izdelki/"><span>Izdelki</span></a></li>
+                        <li><a href="https://zazivljenje.com/druge-vsebine/"><span>Druge vsebine</span></a></li>
+                        <li><a href="https://zazivljenje.com/archive/"><span>Arhiv novičnikov</span></a></li>
+                    </ul>
+                </details>
             </li>
         </ul>
     </nav>
@@ -419,9 +415,9 @@
   </div>
 </template>
 
-<aside id="loss-ticker" class="loss-ticker" aria-label="Ocenjene povprečne vrednosti izgubljenih življenj">
-  <button type="button" class="loss-ticker__toggle" aria-expanded="true" aria-controls="loss-ticker-body">
-    <span class="visually-hidden">Skrij številke</span>
+<aside id="loss-ticker" class="loss-ticker is-collapsed" aria-label="Ocenjene povprečne vrednosti izgubljenih življenj">
+  <button type="button" class="loss-ticker__toggle" aria-expanded="false" aria-controls="loss-ticker-body">
+    <span class="visually-hidden">Pokaži številke</span>
   </button>
   <div id="loss-ticker-body">
   <p class="loss-ticker__row">
@@ -440,7 +436,6 @@
     <span class="loss-ticker__unit">evtanazij in asistiranih samomorov</span>
   </p>
   <p class="loss-ticker__note">Ocenjene povprečne vrednosti</p>
-  <p class="loss-ticker__help">Potrebuješ <a class="loss-ticker__help-link" href="https://povratnatabletka.si/" target="_blank" rel="noopener">pomoč</a>?</p>
   </div>
 </aside><div id="zz-consent" class="zz-consent" hidden role="dialog" aria-labelledby="zz-consent-title" aria-describedby="zz-consent-lead">
   <div class="zz-consent__bar">
@@ -499,11 +494,15 @@
   data-desk="/js/home-desk.js?v=desk11"
   data-reader="/js/reader-memory.js?v=rec9"
 ></script>
-<script src="/js/card-teaser.js?v=fill3" defer></script>
+
+<script id="countdown-data" type="application/json">[{"event":"Pohoda za življenje 2027 v ZDA","title":"Pohod za življenje 2027 v ZDA: 22. januar","to":"2027-01-22","today":"Danes je Pohod za življenje 2027 v ZDA"}]</script>
+<script src="/js/countdown-title.js?v=1" defer></script>
+<script src="/js/followup-state.js?v=2" defer></script>
+<script src="/js/card-teaser.js?v=fill5" defer></script>
 <script src="/js/related-tabs.js?v=ondemand1" defer></script>
-<script src="/js/loss-ticker.js?v=edge" defer></script>
+<script src="/js/loss-ticker.js?v=closed1" defer></script>
 <script src="/js/film-listing.js" defer></script>
-<script src="/js/menu-toggle.js?v=1" defer></script>
+<script src="/js/menu-toggle.js?v=2" defer></script>
 <script src="/js/article-gallery.js" defer></script>
 <script src="/js/a2hs.js" defer></script>
 <script src="/js/sw-register.js" defer></script>

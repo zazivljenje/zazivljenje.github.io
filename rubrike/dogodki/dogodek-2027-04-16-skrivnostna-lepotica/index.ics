@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Za življenje//Koledar//SL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Skrivnostna lepotica (mama in hči, 13–15 let)
+X-WR-TIMEZONE:Europe/Ljubljana
+BEGIN:VTIMEZONE
+TZID:Europe/Ljubljana
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+
+BEGIN:VEVENT
+UID:dogodek-2027-04-16-skrivnostna-lepotica@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART:20270416T153000Z
+DURATION:PT1H30M
+SUMMARY:Skrivnostna lepotica (mama in hči\, 13–15 let)
+DESCRIPTION:Aktivna delavnica za dekleta med 13. in 15. letom ter njihove mame: odraščanje\, spolno dozorevanje in voden pogovor. Cena: 79 € za par. Prijava: iskreni.net. https://www.iskreni.net/programi/skrivnostna-lepotica/
+
+LOCATION:Ljubljana\, Slovenija
+
+
+URL:https://www.iskreni.net/programi/skrivnostna-lepotica/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Skrivnostna lepotica (mama in hči\, 13–15 let)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+END:VCALENDAR

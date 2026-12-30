@@ -19,8 +19,19 @@
     if (event.target.closest("a")) setOpen(false);
   });
 
+  var more = menu.querySelector(".menu-more details");
+
+  document.addEventListener("click", function (event) {
+    if (more && more.open && !more.contains(event.target)) more.open = false;
+  });
+
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") setOpen(false);
+    if (event.key !== "Escape") return;
+    setOpen(false);
+    if (more && more.open) {
+      more.open = false;
+      more.querySelector("summary").focus();
+    }
   });
 
   window.addEventListener("resize", function () {

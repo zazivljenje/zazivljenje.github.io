@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Za življenje//Koledar//SL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Drzni pustolovec (oče in sin, 9–12 let)
+X-WR-TIMEZONE:Europe/Ljubljana
+BEGIN:VTIMEZONE
+TZID:Europe/Ljubljana
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+
+BEGIN:VEVENT
+UID:dogodek-2027-05-15-drzni-pustolovec@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART:20270515T070000Z
+DURATION:PT1H30M
+SUMMARY:Drzni pustolovec (oče in sin\, 9–12 let)
+DESCRIPTION:Štiriurna delavnica na prostem za fante med 9. in 12. letom ter njihove očete: skupne aktivnosti\, pogovor in krepitev zaupanja. Cena: 79 € za par. Udeležba na lastno odgovornost. Natančne informacije o lokaciji prejmete v tednu pred izvedbo. Prijava: iskreni.net. https://www.iskreni.net/programi/drzni-pustolovec/
+
+LOCATION:Preska\, Medvode\, Slovenija
+
+GEO:46.1379153;14.4121788
+
+URL:https://www.iskreni.net/programi/drzni-pustolovec/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Drzni pustolovec (oče in sin\, 9–12 let)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+END:VCALENDAR

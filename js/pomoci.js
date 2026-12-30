@@ -227,6 +227,12 @@
       return;
     }
 
+    var guides = {};
+    try {
+      var guidesNode = root.querySelector("#pomoci-guides") || document.getElementById("pomoci-guides");
+      guides = JSON.parse((guidesNode && guidesNode.textContent) || "{}") || {};
+    } catch (e) {}
+
     var entries = data.entries || [];
     var uiNeeds = data.ui_needs || {};
     var statusLabels = data.status_labels || {};
@@ -247,7 +253,37 @@
       muni: "",
       level: "",
       openOnly: false,
+      words: [],
     };
+
+    /* "Otroški" finds "otroski"; every typed word must appear, Slovenian endings cut off. */
+    function fold(text) {
+      return String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    function toWords(text) {
+      return fold(text).split(/[^a-z0-9]+/).filter(Boolean).map(function (word) {
+        return word.length > 5 ? word.slice(0, -2) : word.length > 4 ? word.slice(0, -1) : word;
+      });
+    }
+    var haystack = {};
+    entries.forEach(function (e) {
+      haystack[e.id] = " " + fold(
+        [e.title_sl, e.summary_sl, e.eligibility_sl, e.issuer]
+          .concat((e.needs || []).map(function (n) { return uiNeeds[n]; }))
+          .join(" ")
+      ).replace(/[^a-z0-9]+/g, " ");
+    });
+    function titleHit(e) {
+      var title = " " + fold(e.title_sl).replace(/[^a-z0-9]+/g, " ");
+      return state.words.every(function (word) {
+        return title.indexOf(" " + word) !== -1;
+      });
+    }
+    function matchesWords(e) {
+      return state.words.every(function (word) {
+        return haystack[e.id].indexOf(" " + word) !== -1;
+      });
+    }
 
     var needsEl = $("[data-pom-needs]", root);
     var resultsEl = $("[data-pom-results]", root);
@@ -349,6 +385,7 @@
         .filter(function (e) {
           if (!matchesStatus(e)) return false;
           if (!matchesNeeds(e)) return false;
+          if (!matchesWords(e)) return false;
           if (state.level && e.level !== state.level) return false;
           if (state.issuer && e.issuer !== state.issuer) return false;
           if (state.muni) {
@@ -359,6 +396,7 @@
           return true;
         })
         .sort(function (a, b) {
+          if (state.words.length && titleHit(a) !== titleHit(b)) return titleHit(a) ? -1 : 1;
           var pa = STATUS_PRIORITY[a.status] != null ? STATUS_PRIORITY[a.status] : 9;
           var pb = STATUS_PRIORITY[b.status] != null ? STATUS_PRIORITY[b.status] : 9;
           if (pa !== pb) return pa - pb;
@@ -379,7 +417,8 @@
       var grouped = list.filter(function (e) {
         return e.group === BIRTH_GROUP;
       });
-      if (grouped.length < 2) return list;
+      /* A search for one place should show that place, not the summary of all of them. */
+      if (grouped.length < (state.words.length ? 6 : 2)) return list;
       var amounts = grouped
         .map(function (e) {
           return e.amount_eur;
@@ -408,6 +447,21 @@
       return out;
     }
 
+    /* A plain link to the guide page; site-drawer.js opens it on top of the app. */
+    function guideLink(id, label) {
+      var guide = guides[id];
+      if (!guide) return "";
+      return (
+        '<p class="pom-card__guide"><a href="' +
+        escapeHtml(guide.href) +
+        '" data-drawer="' +
+        escapeHtml(guide.id) +
+        '">' +
+        escapeHtml(label) +
+        "</a></p>"
+      );
+    }
+
     function euro(n) {
       return n.toLocaleString("sl-SI", { maximumFractionDigits: 2 }) + " €";
     }
@@ -433,6 +487,7 @@
         " občin." +
         escapeHtml(range) +
         "</p>" +
+        guideLink("rs-pomoc-ob-rojstvu", "Zneski po občinah") +
         '<div class="pom-actions">' +
         '<button type="button" class="pom-btn pom-btn--primary" data-pom-pick-muni>Izberite svojo občino</button>' +
         "</div>" +
@@ -556,6 +611,7 @@
           : "") +
         (needs ? "<li><strong>Tema:</strong> " + escapeHtml(needs) + "</li>" : "") +
         "</ul>" +
+        guideLink(e.id, "Preberi vodnik") +
         calBlock +
         '<details class="pom-details">' +
         "<summary>Kako se prijaviti</summary>" +
@@ -653,6 +709,14 @@
       downloadIcs((entry.id || "razpis") + "-rok.ics", ics);
     });
 
+    var searchEl = $("[data-pom-search]", root);
+    if (searchEl) {
+      searchEl.addEventListener("input", function () {
+        state.words = toWords(searchEl.value);
+        renderResults();
+      });
+    }
+
     issuerEl.addEventListener("change", function () {
       state.issuer = issuerEl.value;
       renderResults();
@@ -669,6 +733,16 @@
       state.openOnly = !!openOnlyEl.checked;
       renderResults();
     });
+
+    /* ?tema=family_cash,parental_leave&obcina=ljubljana opens the app already filtered. */
+    var query = new URLSearchParams(window.location.search);
+    (query.get("tema") || "").split(",").forEach(function (id) {
+      if (uiNeeds[id]) state.needs[id] = true;
+    });
+    if (munis[query.get("obcina")]) {
+      state.muni = query.get("obcina");
+      muniEl.value = state.muni;
+    }
 
     root.dataset.ready = "1";
     renderNeeds();

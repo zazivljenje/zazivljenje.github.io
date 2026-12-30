@@ -15,7 +15,6 @@
 
   var STORE = "zz.rain.dismissed";
   var FILMS = "/rubrike/pogovor-ob-filmu/";
-  var RAIN = { 51: 1, 53: 1, 55: 1, 56: 1, 57: 1, 61: 1, 63: 1, 65: 1, 66: 1, 67: 1, 80: 1, 81: 1, 82: 1, 95: 1, 96: 1, 99: 1 };
   /* Films after 21:00 must end by 23:00; from 22:00 to 05:00 the note says good night instead. */
   var FILM_END = 23 * 60;
   var SLEEP_FROM = 22;
@@ -23,7 +22,6 @@
   var MORNING_UNTIL = 9;
   var SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
   var ICONS = {
-    rain: SVG + '<path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5a4 4 0 0 1 .5 8"/><path d="M8 18l-1 2.5M12 17l-1 2.5M16 18l-1 2.5"/></svg>',
     evening: SVG + '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
     sleep: SVG + '<path d="M17 15.5A7 7 0 1 1 8.5 5a5.5 5.5 0 0 0 8.5 10.5z"/><path d="M18 3v3M16.5 4.5h3M21 9v2M20 10h2"/></svg>',
     morning: SVG + '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>',
@@ -37,7 +35,7 @@
     films = JSON.parse((raw && raw.textContent) || "[]") || [];
   } catch (e) {}
 
-  var slot = { movie: "pending", missed: 0, missedTop: null, kind: "", hour: -1, film: null, pick: null };
+  var slot = { movie: "pending", missed: 0, missedTop: null, kind: "", film: null, pick: null };
   window.zzHomeNote = slot;
 
   function today() {
@@ -79,30 +77,10 @@
     return day === 0 || day === 6;
   }
 
-  function raining(code) {
-    return !!RAIN[Number(code)];
-  }
-
-  function rainToday(data, now) {
-    if (raining(data && data.current && data.current.weather_code)) return { kind: "now", hour: -1 };
-    var hourly = data && data.hourly;
-    if (!hourly || !hourly.time) return null;
-    var codes = hourly.weather_code || [];
-    var probs = hourly.precipitation_probability || [];
-    for (var i = 0; i < hourly.time.length; i++) {
-      var at = new Date(hourly.time[i]);
-      if (at.getFullYear() !== now.getFullYear() || at.getMonth() !== now.getMonth() || at.getDate() !== now.getDate()) continue;
-      if (at.getTime() + 3600000 <= now.getTime()) continue;
-      if (raining(codes[i]) || Number(probs[i]) >= 50) return { kind: "later", hour: at.getHours() };
-    }
-    return null;
-  }
-
-  function afterSunset(data, now) {
-    var daily = data && data.daily;
-    if (!daily || !daily.sunset || !daily.sunset[0]) return false;
-    var sunset = new Date(daily.sunset[0]);
-    return !isNaN(sunset.getTime()) && now >= sunset;
+  /* Clock only. The note must never look up where a visitor is or call another server. */
+  function eveningFrom(now) {
+    var month = now.getMonth() + 1;
+    return month >= 4 && month <= 9 ? 20 : 17;
   }
 
   function filmFor(now) {
@@ -116,18 +94,16 @@
     return pool[n % pool.length];
   }
 
-  /* Order: good night, evening film, rain, good morning. */
-  function decide(weather, now) {
+  /* Order: good night, evening film, good morning. */
+  function decide(now) {
     var h = now.getHours();
     if (h >= SLEEP_FROM || h < SLEEP_UNTIL) return { kind: "sleep" };
-    if (afterSunset(weather, now)) {
+    if (h >= eveningFrom(now)) {
       var film = filmFor(now);
       if (film) return { kind: "evening", film: film };
       if (h >= 21) return { kind: "sleep" };
       return { kind: "evening" };
     }
-    var rain = rainToday(weather, now);
-    if (rain) return { kind: rain.kind, hour: rain.hour, film: filmFor(now) };
     if (h < MORNING_UNTIL) return { kind: "morning" };
     return null;
   }
@@ -227,21 +203,8 @@
       return;
     }
     var label;
-    if (slot.kind === "evening") {
-      label = "Predlog za nocoj:";
-      show("evening", "evening", sat ? "Sobotni večer." : "Nedeljski večer.", "Čas za dober film.", FILMS, "Vsi predlogi", true);
-    } else {
-      if (slot.kind === "now") {
-        body = "Pri vas zunaj dežuje.";
-      } else if (slot.hour >= 0 && slot.hour > now.getHours()) {
-        body = "Dež pri vas pričakujemo okoli " + slot.hour + ". ure.";
-      } else {
-        body = "Pri vas bo kmalu deževalo.";
-      }
-      label = "Predlog za danes:";
-      show("rain", "rain", sat ? "Deževna sobota." : "Deževna nedelja.", body, FILMS, "Vsi predlogi", true);
-      note.setAttribute("data-rain", slot.kind === "now" ? "now" : "later");
-    }
+    label = "Predlog za nocoj:";
+    show("evening", "evening", sat ? "Sobotni večer." : "Nedeljski večer.", "Čas za dober film.", FILMS, "Vsi predlogi", true);
     if (film) {
       showPick(label, film.href, film.title, film.year + " · " + film.mins + " min", film.poster);
     } else {
@@ -294,7 +257,6 @@
   }
 
   function paint() {
-    note.removeAttribute("data-rain");
     if (slot.movie === "pending") {
       note.hidden = true;
       return;
@@ -339,7 +301,6 @@
   function finish(result) {
     slot.movie = result ? "yes" : "no";
     slot.kind = (result && result.kind) || "";
-    slot.hour = result && typeof result.hour === "number" ? result.hour : -1;
     slot.film = (result && result.film) || null;
     paint();
   }
@@ -361,32 +322,5 @@
     return;
   }
 
-  fetch("https://get.geojs.io/v1/ip/geo.json")
-    .then(function (res) {
-      if (!res.ok) throw new Error("geo");
-      return res.json();
-    })
-    .then(function (ip) {
-      var lat = Number(ip.latitude);
-      var lon = Number(ip.longitude);
-      if (!isFinite(lat) || !isFinite(lon)) throw new Error("coords");
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat +
-        "&longitude=" + lon +
-        "&current=weather_code&hourly=weather_code,precipitation_probability&daily=sunrise,sunset&forecast_days=1&timezone=auto";
-      return fetch(url).then(function (res) {
-        if (!res.ok) throw new Error("weather");
-        return res.json();
-      });
-    })
-    .then(function (weather) {
-      var at = new Date();
-      if (!weekend(at)) {
-        finish(null);
-        return;
-      }
-      finish(decide(weather, at));
-    })
-    .catch(function () {
-      finish(null);
-    });
+  finish(decide(now));
 })();

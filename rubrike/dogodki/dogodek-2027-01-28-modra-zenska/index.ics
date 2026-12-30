@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Za življenje//Koledar//SL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Modra ženska
+X-WR-TIMEZONE:Europe/Ljubljana
+BEGIN:VTIMEZONE
+TZID:Europe/Ljubljana
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+
+BEGIN:VEVENT
+UID:dogodek-2027-01-28-modra-zenska@zazivljenje.com
+DTSTAMP:20261230T173347Z
+DTSTART:20270128T163000Z
+DTEND:20270128T193000Z
+SUMMARY:Modra ženska
+DESCRIPTION:Delavnica za ženske v perimenopavzi ali menopavzi. V varnem okolju obravnava telesne\, čustvene in psihološke spremembe tega življenjskega obdobja. Traja tri ure. Cena: 79 €. Natančne informacije o lokaciji prejmete v tednu pred izvedbo. Kdaj? 28. januar 2027 ob 17.30 Kje? Brezovica pri Ljubljani Prijava: iskreni.net https://www.iskreni.net/programi/modra-zenska/
+
+LOCATION:Brezovica pri Ljubljani\, Slovenija
+
+GEO:46.0242349;14.4179373
+
+URL:https://www.iskreni.net/programi/modra-zenska/
+
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Modra ženska
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+END:VCALENDAR
